@@ -5,7 +5,7 @@ from django.contrib.auth import get_user_model
 from django.utils.translation import gettext_lazy as _
 
 from locations.models import Building
-from main.forms import save_button
+from main.forms import form_footer
 from users.models import Role
 
 from .models import Machine
@@ -60,5 +60,5 @@ class MachineForm(forms.ModelForm):
                 Column("technicians", css_class="form-group col-md-12 mb-0"),
                 css_class="form-row",
             ),
-            save_button(),
+            form_footer(),
         )

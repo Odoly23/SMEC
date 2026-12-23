@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 15:46+0900\n"
+"POT-Creation-Date: 2026-12-23 15:54+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: id\n"
@@ -164,8 +164,8 @@ msgstr "Saring"
 
 #: ai/templates/ai/analysis.html:30
 msgid ""
-"An hour is unusual when its energy is far from the same hour in the previous"
-" 4 weeks. The score is how many typical deviations it is away."
+"An hour is unusual when its energy is far from the same hour in the previous "
+"4 weeks. The score is how many typical deviations it is away."
 msgstr ""
 "Satu jam tidak biasa jika energinya jauh dari jam yang sama dalam 4 minggu "
 "sebelumnya. Skor menunjukkan berapa simpangan khas jaraknya."
@@ -180,7 +180,7 @@ msgstr "Jam"
 #: iot/templates/iot/device_detail.html:25
 #: iot/templates/iot/device_list.html:37
 #: maintenance/templates/maintenance/work_orders.html:34
-#: maintenance/templates/maintenance/work_orders.html:86
+#: maintenance/templates/maintenance/work_orders.html:85
 #: monitoring/templates/monitoring/energy.html:53
 #: monitoring/templates/monitoring/monitoring.html:66 monitoring/views.py:115
 #: reports/catalog.py:82 reports/catalog.py:109 reports/catalog.py:138
@@ -444,11 +444,11 @@ msgstr "Hanya simulasi."
 
 #: control/templates/control/control.html:13
 msgid ""
-"An approved command changes the machine status in SMEC. No signal is sent to"
-" the equipment."
+"An approved command changes the machine status in SMEC. No signal is sent to "
+"the equipment."
 msgstr ""
-"Perintah yang disetujui mengubah status mesin di SMEC. Tidak ada sinyal yang"
-" dikirim ke peralatan."
+"Perintah yang disetujui mengubah status mesin di SMEC. Tidak ada sinyal yang "
+"dikirim ke peralatan."
 
 #: control/templates/control/control.html:18
 msgid "Request a command"
@@ -668,11 +668,11 @@ msgstr "kontrol diizinkan"
 
 #: iot/models.py:102
 msgid ""
-"Administrators only. Approved commands may then change this machine's status"
-" in SMEC."
+"Administrators only. Approved commands may then change this machine's status "
+"in SMEC."
 msgstr ""
-"Hanya administrator. Perintah yang disetujui dapat mengubah status mesin ini"
-" di SMEC."
+"Hanya administrator. Perintah yang disetujui dapat mengubah status mesin ini "
+"di SMEC."
 
 #: iot/models.py:106 locations/models.py:27 locations/models.py:52
 #: machines/models.py:67 maintenance/models.py:58
@@ -770,8 +770,7 @@ msgstr "Hapus perangkat"
 #: iot/templates/iot/device_confirm_delete.html:8
 #, python-format
 msgid ""
-"Are you sure you want to delete the device “%(name)s”? This cannot be "
-"undone."
+"Are you sure you want to delete the device “%(name)s”? This cannot be undone."
 msgstr ""
 "Yakin ingin menghapus perangkat “%(name)s”? Tindakan ini tidak dapat "
 "dibatalkan."
@@ -790,16 +789,10 @@ msgid "Delete"
 msgstr "Hapus"
 
 #: iot/templates/iot/device_confirm_delete.html:12
-#: iot/templates/iot/device_form.html:16
 #: iot/templates/iot/sensor_confirm_delete.html:12
-#: iot/templates/iot/sensor_form.html:17
 #: locations/templates/locations/building_confirm_delete.html:12
-#: locations/templates/locations/building_form.html:17
 #: locations/templates/locations/location_confirm_delete.html:12
-#: locations/templates/locations/location_form.html:9
-#: machines/templates/machines/machine_confirm_delete.html:12
-#: machines/templates/machines/machine_form.html:16
-#: maintenance/templates/maintenance/work_orders.html:72
+#: machines/templates/machines/machine_confirm_delete.html:12 main/forms.py:22
 msgid "Cancel"
 msgstr "Batal"
 
@@ -820,7 +813,7 @@ msgstr "Jejak navigasi"
 #: locations/templates/locations/location_list.html:46
 #: machines/templates/machines/machine_detail.html:15
 #: machines/templates/machines/machine_list.html:62
-#: maintenance/templates/maintenance/work_orders.html:81
+#: maintenance/templates/maintenance/work_orders.html:80
 msgid "Edit"
 msgstr "Ubah"
 
@@ -966,11 +959,9 @@ msgstr "Belum ada perangkat. Daftarkan yang pertama."
 #: iot/templates/iot/sensor_confirm_delete.html:8
 #, python-format
 msgid ""
-"Are you sure you want to delete the sensor “%(name)s”? This cannot be "
-"undone."
+"Are you sure you want to delete the sensor “%(name)s”? This cannot be undone."
 msgstr ""
-"Yakin ingin menghapus sensor “%(name)s”? Tindakan ini tidak dapat "
-"dibatalkan."
+"Yakin ingin menghapus sensor “%(name)s”? Tindakan ini tidak dapat dibatalkan."
 
 #: iot/views.py:102
 msgid "Device updated successfully."
@@ -1072,8 +1063,7 @@ msgid ""
 "Are you sure you want to delete the building “%(name)s”? This cannot be "
 "undone."
 msgstr ""
-"Yakin ingin menghapus gedung “%(name)s”? Tindakan ini tidak dapat "
-"dibatalkan."
+"Yakin ingin menghapus gedung “%(name)s”? Tindakan ini tidak dapat dibatalkan."
 
 #: locations/templates/locations/location_confirm_delete.html:7
 msgid "Delete location"
@@ -1082,8 +1072,7 @@ msgstr "Hapus lokasi"
 #: locations/templates/locations/location_confirm_delete.html:8
 #, python-format
 msgid "Are you sure you want to delete “%(name)s”? This cannot be undone."
-msgstr ""
-"Yakin ingin menghapus “%(name)s”? Tindakan ini tidak dapat dibatalkan."
+msgstr "Yakin ingin menghapus “%(name)s”? Tindakan ini tidak dapat dibatalkan."
 
 #: locations/templates/locations/location_detail.html:23
 #: locations/templates/locations/location_list.html:23
@@ -1100,8 +1089,7 @@ msgstr "Zona waktu"
 msgid "Buildings"
 msgstr "Gedung"
 
-#: locations/templates/locations/location_detail.html:31
-#: locations/views.py:120
+#: locations/templates/locations/location_detail.html:31 locations/views.py:120
 msgid "New building"
 msgstr "Gedung baru"
 
@@ -1367,9 +1355,14 @@ msgstr "Mesin “%(name)s” telah dihapus."
 msgid "Main"
 msgstr "Utama"
 
-#: main/forms.py:9
+#: main/forms.py:16
 msgid "Save"
 msgstr "Simpan"
+
+#: main/forms.py:29 main/templates/home/home.html:21
+#: main/templates/main/navbar.html:70 users/templates/auth/login.html:6
+msgid "Log in"
+msgstr "Masuk"
 
 #: main/templates/home/403.html:5
 msgid "You do not have permission to view this page."
@@ -1405,11 +1398,6 @@ msgstr "Sistem Pemantauan dan Kontrol Energi Pintar"
 #: main/templates/home/home.html:17 main/templates/main/navbar.html:5
 msgid "SMEC logo"
 msgstr "Logo SMEC"
-
-#: main/templates/home/home.html:21 main/templates/main/navbar.html:70
-#: users/forms.py:28 users/templates/auth/login.html:6
-msgid "Log in"
-msgstr "Masuk"
 
 #: main/templates/home/home.html:31
 msgid "Overview"
@@ -1495,7 +1483,7 @@ msgid "See all notifications"
 msgstr "Lihat semua notifikasi"
 
 #: main/templates/main/navbar.html:60
-#: users/templates/auth/change_password.html:6
+#: users/templates/auth/change_password.html:7
 msgid "Change password"
 msgstr "Ubah kata sandi"
 
@@ -1509,8 +1497,8 @@ msgstr "Bahasa tidak didukung."
 
 #: maintenance/forms.py:21
 #: maintenance/templates/maintenance/work_orders.html:37
-#: maintenance/templates/maintenance/work_orders.html:90
-#: reports/catalog.py:138 users/models.py:9
+#: maintenance/templates/maintenance/work_orders.html:89 reports/catalog.py:138
+#: users/models.py:9
 msgid "Technician"
 msgstr "Teknisi"
 
@@ -1591,26 +1579,22 @@ msgstr "PEMELIHARAAN"
 msgid "New work order"
 msgstr "Perintah kerja baru"
 
-#: maintenance/templates/maintenance/work_orders.html:33
-#: reports/catalog.py:138
+#: maintenance/templates/maintenance/work_orders.html:33 reports/catalog.py:138
 msgid "Title"
 msgstr "Judul"
 
 #: maintenance/templates/maintenance/work_orders.html:35
-#: maintenance/templates/maintenance/work_orders.html:88
-#: reports/catalog.py:138
+#: maintenance/templates/maintenance/work_orders.html:87 reports/catalog.py:138
 msgid "Priority"
 msgstr "Prioritas"
 
 #: maintenance/templates/maintenance/work_orders.html:38
-#: maintenance/templates/maintenance/work_orders.html:92
-#: reports/catalog.py:139
+#: maintenance/templates/maintenance/work_orders.html:91 reports/catalog.py:139
 msgid "Scheduled for"
 msgstr "Dijadwalkan untuk"
 
 #: maintenance/templates/maintenance/work_orders.html:47
-#: maintenance/templates/maintenance/work_orders.html:79
-#: reports/catalog.py:141
+#: maintenance/templates/maintenance/work_orders.html:78 reports/catalog.py:141
 msgid "Overdue"
 msgstr "Terlambat"
 
@@ -1618,24 +1602,23 @@ msgstr "Terlambat"
 msgid "No work orders yet."
 msgstr "Belum ada perintah kerja."
 
-#: maintenance/templates/maintenance/work_orders.html:94
-#: reports/catalog.py:139
+#: maintenance/templates/maintenance/work_orders.html:93 reports/catalog.py:139
 msgid "Completed at"
 msgstr "Selesai pada"
 
-#: maintenance/templates/maintenance/work_orders.html:96
+#: maintenance/templates/maintenance/work_orders.html:95
 msgid "Description"
 msgstr "Deskripsi"
 
-#: maintenance/templates/maintenance/work_orders.html:103
+#: maintenance/templates/maintenance/work_orders.html:102
 msgid "Change status"
 msgstr "Ubah status"
 
-#: maintenance/templates/maintenance/work_orders.html:107
+#: maintenance/templates/maintenance/work_orders.html:106
 msgid "Update"
 msgstr "Perbarui"
 
-#: maintenance/templates/maintenance/work_orders.html:112
+#: maintenance/templates/maintenance/work_orders.html:111
 msgid "Back to the list"
 msgstr "Kembali ke daftar"
 
@@ -1999,8 +1982,8 @@ msgstr "“%(title)s” pada %(machine)s sudah selesai."
 #: notifications/catalog.py:26
 #, python-format
 msgid ""
-"%(user)s asked for “%(command)s” on %(machine)s (device %(device)s). Approve"
-" or reject it."
+"%(user)s asked for “%(command)s” on %(machine)s (device %(device)s). Approve "
+"or reject it."
 msgstr ""
 "%(user)s meminta “%(command)s” pada %(machine)s (perangkat %(device)s). "
 "Setujui atau tolak."
@@ -2184,8 +2167,8 @@ msgstr "Semua notifikasi"
 
 #: notifications/templates/notifications/notifications.html:80
 msgid ""
-"Notifications always appear in the app. Choose whether to also get a copy by"
-" email or Telegram."
+"Notifications always appear in the app. Choose whether to also get a copy by "
+"email or Telegram."
 msgstr ""
 "Notifikasi selalu muncul di aplikasi. Pilih apakah juga ingin menerima "
 "salinan lewat email atau Telegram."
@@ -2313,8 +2296,8 @@ msgstr "Buat laporan"
 
 #: reports/templates/reports/reports.html:14
 msgid ""
-"Dates are local time, both days included. Files are kept for a limited time,"
-" then removed."
+"Dates are local time, both days included. Files are kept for a limited time, "
+"then removed."
 msgstr ""
 "Tanggal menurut waktu lokal, kedua hari termasuk. Berkas disimpan untuk "
 "waktu terbatas, lalu dihapus."

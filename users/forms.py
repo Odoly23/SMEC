@@ -1,9 +1,9 @@
 from crispy_forms.helper import FormHelper
-from crispy_forms.layout import Column, HTML, Layout, Row, Submit
+from crispy_forms.layout import Column, HTML, Layout, Row
 from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
 from django.utils.translation import gettext_lazy as _
 
-from main.forms import save_button
+from main.forms import form_footer, login_button
 
 
 class LoginForm(AuthenticationForm):
@@ -25,7 +25,7 @@ class LoginForm(AuthenticationForm):
             Row(Column("password", css_class="form-group col-md-12 mb-0"), css_class="form-row"),
             # LoginView reads the page to return to from this hidden field.
             HTML('<input type="hidden" name="next" value="{{ next|default:\'\' }}">'),
-            Submit("login", _("Log in"), css_class="btn btn-primary btn-block"),
+            login_button(),
         )
 
 
@@ -40,5 +40,5 @@ class SMECPasswordChangeForm(PasswordChangeForm):
             Row(Column("old_password", css_class="form-group col-md-12 mb-0"), css_class="form-row"),
             Row(Column("new_password1", css_class="form-group col-md-6 mb-0"),
                 Column("new_password2", css_class="form-group col-md-6 mb-0"), css_class="form-row"),
-            save_button(),
+            form_footer(),
         )

@@ -12,9 +12,12 @@
 
 <div class="row justify-content-center">
 	<div class="col-md-8 col-lg-6">
-		<h3 class="mb-3">{{ title }}</h3>
-		{% crispy form %}
-		<a class="btn btn-link" href="{{ device.get_absolute_url }}">{% translate "Cancel" %}</a>
+		<div class="card shadow-lg rounded">
+			<div class="card-header">{{ title|upper }}</div>
+			<div class="card-body">
+				{% crispy form %}
+			</div>
+		</div>
 	</div>
 </div>
 {% endblock %}

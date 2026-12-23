@@ -17,10 +17,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/static/main/js/app.js:8
 msgid "Loading…"
 msgstr "Karga…"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/static/main/js/app.js:9
 msgid "Something went wrong. Please try again."
 msgstr "Iha problema. Favor koko fali."

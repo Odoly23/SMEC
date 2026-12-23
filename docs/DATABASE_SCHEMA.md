@@ -1,8 +1,8 @@
-# DATABASE_SCHEMA — SMEC (rancangan awal)
+# DATABASE_SCHEMA — SMEC
 
-> **Status: usulan, belum diterapkan.** Repository belum berisi model Django.
-> Nama tabel dan kolom mengikuti konvensi Django (`<app>_<model>`). Setelah struktur
-> proyek disetujui, dokumen ini harus disesuaikan dengan `models.py` yang sebenarnya.
+> **Status: sesuai implementasi (Phase 22).** Nama tabel mengikuti konvensi Django `<app>_<model>`
+> (tanpa garis bawah di dalam nama model, misalnya `reports_exportjob`). `models.py` adalah sumber utama.
+> Test `main/test_docs.py` memeriksa bahwa setiap tabel dan kolom yang tertulis di sini ada di model.
 
 Database: MySQL 8.x dengan `utf8mb4` dan collation `utf8mb4_unicode_ci`.
 Semua timestamp disimpan dalam UTC (`USE_TZ = True`) dan ditampilkan dalam `Asia/Dili`.
@@ -15,16 +15,16 @@ Konvensi umum (berlaku untuk semua tabel):
 - Tidak ada teks antarmuka yang disimpan di database kecuali data yang diinput pengguna.
   Pesan sistem memakai kunci terjemahan.
 
-## 1. Pengguna dan peran (`accounts`)
+## 1. Pengguna dan peran (`users`)
 
-### `accounts_user` (custom user, turunan `AbstractUser`)
+### `users_user` (custom user, turunan `AbstractUser`)
+
+Pengaturan notifikasi (email, Telegram) ada di `notifications_notificationpreference`, bukan di sini.
 | Kolom | Tipe | Keterangan |
 |-------|------|------------|
 | username, email, password, first_name, last_name, is_active, is_staff, last_login | sesuai `AbstractUser` | |
 | role | VARCHAR(20) | `administrator`, `manager`, `technician`, `operator` |
 | preferred_language | VARCHAR(10), nullable | `tet`, `id`, `en`, `pt`; kosong = ikut cookie/default |
-| phone | VARCHAR(30), nullable | Untuk notifikasi |
-| telegram_chat_id | VARCHAR(64), nullable | Untuk notifikasi Telegram |
 
 Tabel Allauth (`account_*`, `socialaccount_*`) dikelola oleh Allauth.
 
@@ -57,7 +57,7 @@ Tabel Allauth (`account_*`, `socialaccount_*`) dikelola oleh Allauth.
 | status | VARCHAR(20) | `running`, `idle`, `stopped`, `maintenance`, `fault` |
 | installed_at | DATE, nullable | |
 
-Relasi: `machines_machine` ↔ `accounts_user` (teknisi penanggung jawab) melalui
+Relasi: `machines_machine` ↔ `users_user` (teknisi penanggung jawab) melalui
 `machines_machine_technicians` (many-to-many).
 
 ## 4. Perangkat IoT dan sensor (`iot`)
@@ -99,7 +99,7 @@ UNIQUE (`device_id`, `sensor_type`).
   retensi dan agregasi per jam/hari ditentukan di Phase 15.
 - UNIQUE (`sensor_id`, `measured_at`) untuk mencegah duplikasi saat perangkat mengirim ulang.
 
-### `monitoring_energy_summary`
+### `monitoring_energysummary`
 Agregasi per mesin per periode (dihitung di Phase 15 agar dashboard cepat).
 
 | Kolom | Tipe | Keterangan |
@@ -140,7 +140,7 @@ UNIQUE (`machine_id`, `period_type`, `period_start`).
 ### `notifications_notification`
 | Kolom | Tipe | Keterangan |
 |-------|------|------------|
-| recipient_id | FK → accounts_user | |
+| recipient_id | FK → users_user | |
 | channel | VARCHAR(20) | `in_app`, `email`, `telegram` |
 | title_key | VARCHAR(80) | Kunci terjemahan |
 | message_params | JSON | Parameter untuk pesan terjemahan |
@@ -154,19 +154,19 @@ UNIQUE (`machine_id`, `period_type`, `period_start`).
 ### `notifications_notificationpreference`
 | Kolom | Tipe | Keterangan |
 |-------|------|------------|
-| user_id | FK → accounts_user, UNIQUE | |
+| user_id | FK → users_user, UNIQUE | |
 | email_enabled | BOOLEAN | Default false |
 | telegram_enabled | BOOLEAN | Default false |
 | telegram_chat_id | VARCHAR(20) | Angka, boleh negatif (grup) |
 
 ## 8. Pemeliharaan dan kontrol (`maintenance`, `control`)
 
-### `maintenance_work_order`
+### `maintenance_workorder`
 | Kolom | Tipe | Keterangan |
 |-------|------|------------|
 | machine_id | FK → machines_machine | |
-| assigned_to_id | FK → accounts_user, NULL | Teknisi |
-| created_by_id | FK → accounts_user | |
+| assigned_to_id | FK → users_user, NULL | Teknisi |
+| created_by_id | FK → users_user | |
 | title | VARCHAR(150) | |
 | description | TEXT | |
 | priority | VARCHAR(10) | `low`, `medium`, `high`, `critical` |
@@ -175,13 +175,13 @@ UNIQUE (`machine_id`, `period_type`, `period_start`).
 | completed_at | DATETIME, NULL | |
 | created_at, updated_at | DATETIME | |
 
-### `control_command`
+### `control_controlcommand`
 Perintah kontrol hanya untuk simulasi dan peralatan yang diotorisasi.
 
 | Kolom | Tipe | Keterangan |
 |-------|------|------------|
 | device_id | FK → iot_device | |
-| requested_by_id | FK → accounts_user | |
+| requested_by_id | FK → users_user | |
 | command | VARCHAR(40) | Daftar perintah yang diizinkan, ditentukan di Phase 18 |
 | payload | JSON | |
 | status | VARCHAR(20) | `requested`, `approved`, `sent`, `acknowledged`, `failed`, `rejected` |
@@ -189,7 +189,7 @@ Perintah kontrol hanya untuk simulasi dan peralatan yang diotorisasi.
 | reason | VARCHAR(255) | Alasan permintaan |
 | result_code | VARCHAR(20) | `ok`, `not_allowed`, `disabled`, `wrong_state`, `rejected` |
 | requested_at | DATETIME | |
-| decided_by_id | FK → accounts_user, NULL | Penyetuju (berbeda dari pengaju) |
+| decided_by_id | FK → users_user, NULL | Penyetuju (berbeda dari pengaju) |
 | decided_at | DATETIME, NULL | |
 | executed_at | DATETIME, NULL | |
 
@@ -197,10 +197,10 @@ Tambahan di `iot_device`: `control_allowed` (BOOLEAN, default false). Hanya admi
 
 ## 9. Laporan (`reports`)
 
-### `reports_export_job`
+### `reports_exportjob`
 | Kolom | Tipe | Keterangan |
 |-------|------|------------|
-| requested_by_id | FK → accounts_user | |
+| requested_by_id | FK → users_user | |
 | report_type | VARCHAR(40) | |
 | file_format | VARCHAR(10) | `pdf`, `xlsx` |
 | language | VARCHAR(10) | Bahasa laporan |
@@ -216,14 +216,14 @@ Tambahan di `iot_device`: `control_allowed` (BOOLEAN, default false). Hanya admi
 ```
 locations_location 1─n locations_building 1─n machines_machine
 machines_machine 1─n iot_device (nullable) 1─n iot_sensor 1─n monitoring_reading
-machines_machine 1─n monitoring_energy_summary
+machines_machine 1─n monitoring_energysummary
 machines_machine 1─n ai_anomaly, ai_forecast
-machines_machine 1─n maintenance_work_order
-accounts_user 1─n notifications_notification, maintenance_work_order, control_command
+machines_machine 1─n maintenance_workorder
+users_user 1─n notifications_notification, maintenance_workorder, control_controlcommand
 ```
 
-## Hal yang perlu diputuskan sebelum implementasi
+## Keputusan yang sudah dibuat dan yang masih terbuka
 
-1. Apakah `monitoring_reading` memakai partisi MySQL berdasarkan bulan (Phase 15).
-2. Tarif listrik per lokasi atau global.
-3. Apakah kunci API perangkat dibuat per perangkat atau per gateway.
+1. **Partisi `monitoring_reading` berdasarkan bulan: tidak dipakai.** Pembacaan mentah dihapus sesuai `READING_RETENTION_DAYS` oleh `purge_readings` (Phase 15). Total per jam tetap disimpan di `monitoring_energysummary`.
+2. **Tarif listrik: masih global** (`ENERGY_TARIFF_USD_PER_KWH`). Tarif per lokasi belum dibuat.
+3. **Kunci API perangkat: per perangkat** (Phase 10). Gateway yang melayani banyak perangkat belum punya kunci sendiri.

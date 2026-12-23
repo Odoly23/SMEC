@@ -69,7 +69,6 @@
 	<div class="card-header">{{ title }}</div>
 	<div class="card-body">
 		{% crispy form %}
-			<a class="btn btn-outline-secondary" href="{% if order %}{{ order.get_absolute_url }}{% else %}{% url 'maintenance:list' %}{% endif %}">{% translate "Cancel" %}</a>
 	</div>
 </div>
 

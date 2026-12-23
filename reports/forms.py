@@ -9,7 +9,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from locations.models import Location
-from main.forms import save_button
+from main.forms import form_footer
 
 from .models import FileFormat, ReportType
 from .services import allowed_for
@@ -52,7 +52,7 @@ class ReportRequestForm(forms.Form):
                 Column("date_to", css_class="form-group col-md-3 mb-0"),
                 css_class="form-row",
             ),
-            save_button(_("Make report"), css_class="btn btn-primary"),
+            form_footer(_("Make report"), cancel=False),
         )
 
     def clean(self):

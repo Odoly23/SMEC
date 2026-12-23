@@ -7,7 +7,7 @@ from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from machines.models import Machine
-from main.forms import save_button
+from main.forms import form_footer
 
 from .models import Device, RegisterType, Sensor
 
@@ -65,7 +65,7 @@ class DeviceForm(forms.ModelForm):
                                          _("A device key is created when you save. It is shown only once."))))
         self.helper = FormHelper()
         self.helper.form_method = "post"
-        self.helper.layout = Layout(*rows, save_button())
+        self.helper.layout = Layout(*rows, form_footer())
 
     def clean_unit_id(self):
         return self.cleaned_data.get("unit_id") or 1
@@ -101,7 +101,7 @@ class SensorForm(forms.ModelForm):
                 Column("scale", css_class="form-group col-md-4 mb-0"),
                 css_class="form-row",
             ),
-            save_button(),
+            form_footer(),
         )
 
     def clean_data_type(self):

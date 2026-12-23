@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 15:46+0900\n"
+"POT-Creation-Date: 2026-12-23 15:54+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: tet\n"
@@ -13,104 +13,128 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/apps.py:9 ai/views.py:34 ai/views.py:35 ai/views.py:63 ai/views.py:64
 #: monitoring/templates/monitoring/monitoring.html:52
 msgid "AI analysis"
 msgstr "Análize AI"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:7 maintenance/models.py:16
 #: notifications/templates/notifications/notifications.html:50
 msgid "Open"
 msgstr "Loke"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:8
 msgid "Acknowledged"
 msgstr "Hatene ona"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:9 ai/templates/ai/analysis.html:61
 msgid "Resolved"
 msgstr "Rezolvidu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:10 ai/templates/ai/analysis.html:62
 msgid "False alarm"
 msgstr "Alarme falsu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:18 iot/models.py:182 monitoring/models.py:20
 msgid "sensor"
 msgstr "sensor"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:22 ai/models.py:50 control/models.py:35 iot/models.py:81
 #: machines/models.py:71 maintenance/models.py:34 monitoring/models.py:61
 msgid "machine"
 msgstr "mesin"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:25 ai/models.py:52
 msgid "hour"
 msgstr "oras"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:26
 msgid "score"
 msgstr "skor"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:26
 msgid "Robust z-score."
 msgstr "Skor z robustu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:27 control/models.py:42
 msgid "reason"
 msgstr "razaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:29 control/models.py:45 iot/models.py:84 machines/models.py:52
 #: maintenance/models.py:54 notifications/models.py:33 reports/models.py:34
 msgid "status"
 msgstr "estadu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:32
 msgid "measured (kWh)"
 msgstr "medidu (kWh)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:33
 msgid "expected (kWh)"
 msgstr "espera (kWh)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:34 ai/models.py:56 iot/models.py:105 locations/models.py:26
 #: locations/models.py:51 machines/models.py:66 maintenance/models.py:57
 #: notifications/models.py:37 reports/models.py:38
 msgid "created at"
 msgstr "kria iha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:38
 msgid "anomaly"
 msgstr "anomalia"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:39
 msgid "anomalies"
 msgstr "anomalia sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:52
 msgid "Start of the forecast hour, UTC."
 msgstr "Hahu oras previzaun, UTC."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:53
 msgid "hour end"
 msgstr "fim oras"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:54
 msgid "predicted (kWh)"
 msgstr "prevé (kWh)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:55
 msgid "model version"
 msgstr "versaun modelu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:60
 msgid "forecast"
 msgstr "previzaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/models.py:61
 msgid "forecasts"
 msgstr "previzaun sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:6 control/templates/control/control.html:6
 #: maintenance/templates/maintenance/work_orders.html:6
 #: monitoring/templates/monitoring/energy.html:6
@@ -120,18 +144,22 @@ msgstr "previzaun sira"
 msgid "HOME"
 msgstr "VARANDA"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:7
 msgid "AI ANALYSIS"
 msgstr "ANÁLIZE AI"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:11 reports/catalog.py:108
 msgid "Unusual use"
 msgstr "Uza ne'ebé la normal"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:12 ai/templates/ai/analysis.html:114
 msgid "Forecast"
 msgstr "Previzaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:19 ai/templates/ai/analysis.html:41
 #: control/templates/control/control.html:39
 #: iot/templates/iot/device_detail.html:62
@@ -148,11 +176,13 @@ msgstr "Previzaun"
 msgid "Status"
 msgstr "Estadu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:21
 #: maintenance/templates/maintenance/work_orders.html:17
 msgid "All"
 msgstr "Hotu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:26 iot/templates/iot/device_list.html:25
 #: machines/templates/machines/machine_list.html:34
 #: maintenance/templates/maintenance/work_orders.html:22
@@ -162,68 +192,81 @@ msgstr "Hotu"
 msgid "Filter"
 msgstr "Filtra"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:30
 msgid ""
-"An hour is unusual when its energy is far from the same hour in the previous"
-" 4 weeks. The score is how many typical deviations it is away."
+"An hour is unusual when its energy is far from the same hour in the previous "
+"4 weeks. The score is how many typical deviations it is away."
 msgstr ""
 "Oras ida la normal bainhira ninia enerjia la hanesan oras ida nian iha "
 "semana 4 liu ba. Skor hatudu kuantu desviasaun tipiku mak ninia distánsia."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:35 monitoring/models.py:49
 #: reports/catalog.py:109
 msgid "Hour"
 msgstr "Oras"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:36 ai/templates/ai/analysis.html:88
 #: control/templates/control/control.html:35 iot/forms.py:24
 #: iot/templates/iot/device_detail.html:25
 #: iot/templates/iot/device_list.html:37
 #: maintenance/templates/maintenance/work_orders.html:34
-#: maintenance/templates/maintenance/work_orders.html:86
+#: maintenance/templates/maintenance/work_orders.html:85
 #: monitoring/templates/monitoring/energy.html:53
 #: monitoring/templates/monitoring/monitoring.html:66 monitoring/views.py:115
 #: reports/catalog.py:82 reports/catalog.py:109 reports/catalog.py:138
 msgid "Machine"
 msgstr "Mesin"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:37 reports/catalog.py:109
 msgid "Measured (kWh)"
 msgstr "Medidu (kWh)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:38 reports/catalog.py:109
 msgid "Expected (kWh)"
 msgstr "Espera (kWh)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:39 reports/catalog.py:109
 msgid "Score"
 msgstr "Skor"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:40 control/forms.py:23
 #: control/templates/control/control.html:37 reports/catalog.py:109
 msgid "Reason"
 msgstr "Razaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:42 control/templates/control/control.html:41
 msgid "Decision"
 msgstr "Desizaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:53 reports/catalog.py:92
 msgid "Higher than usual"
 msgstr "Aas liu normál"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:53 reports/catalog.py:93
 msgid "Lower than usual"
 msgstr "Ki'ik liu normál"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:60
 msgid "Seen"
 msgstr "Hare ona"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:69
 msgid "No unusual energy use found."
 msgstr "La hetan uza enerjia ne'ebé la normal."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:78 iot/templates/iot/device_list.html:65
 #: locations/templates/locations/location_list.html:58
 #: machines/templates/machines/machine_list.html:74
@@ -234,6 +277,7 @@ msgstr "La hetan uza enerjia ne'ebé la normal."
 msgid "Previous"
 msgstr "Anterior"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:79
 #: maintenance/templates/maintenance/work_orders.html:61
 #: monitoring/templates/monitoring/monitoring.html:108
@@ -243,6 +287,7 @@ msgstr "Anterior"
 msgid "Page %(number)s of %(total)s."
 msgstr "Pájina %(number)s husi %(total)s."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:80 iot/templates/iot/device_list.html:69
 #: locations/templates/locations/location_list.html:62
 #: machines/templates/machines/machine_list.html:78
@@ -253,22 +298,27 @@ msgstr "Pájina %(number)s husi %(total)s."
 msgid "Next"
 msgstr "Tuir mai"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:94
 msgid "Show"
 msgstr "Hatudu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:96
 msgid "Model"
 msgstr "Modelu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:104
 msgid "No machine yet."
 msgstr "Seidauk iha mesin."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:113
 msgid "Measured"
 msgstr "Medidu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:115
 msgid ""
 "No forecast yet. The forecast job has not run, or there is not enough "
@@ -277,183 +327,226 @@ msgstr ""
 "Seidauk iha previzaun. Tarefa previzaun seidauk halo, ka istóriu la to'o "
 "(semana 3)."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:116
 msgid "Mean error over the last 7 days:"
 msgstr "Erru médiu iha loron 7 ikus:"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:117
 msgid "not enough history"
 msgstr "istóriu la to'o"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: ai/templates/ai/analysis.html:118
 #: monitoring/templates/monitoring/energy.html:86
 #: monitoring/templates/monitoring/monitoring.html:224
 msgid "The chart could not be loaded. Try again."
 msgstr "Grafiku la loke. Tenta fali."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/apps.py:8 control/views.py:30 control/views.py:31
 msgid "Simulated control"
 msgstr "Kontrolu simulasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/forms.py:19 control/templates/control/control.html:34
 #: monitoring/templates/monitoring/monitoring.html:22
 #: monitoring/templates/monitoring/monitoring.html:65 monitoring/views.py:115
 msgid "Device"
 msgstr "Perangkat"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/forms.py:22 control/templates/control/control.html:36
 msgid "Command"
 msgstr "Komandu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/forms.py:23
 msgid "Why this command is needed."
 msgstr "Tanba sa komandu ne'e presiza."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/forms.py:41
 msgid "Send for approval"
 msgstr "Haruka ba aprovasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/forms.py:52
 #, python-format
 msgid "This command cannot be requested now: %(reason)s."
 msgstr "Komandu ne'e la bele pede agora: %(reason)s."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:8
 msgid "Start"
 msgstr "Hahu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:9
 msgid "Stop"
 msgstr "Para"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:10
 msgid "Reset fault"
 msgstr "Hadia falla"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:14
 msgid "Waiting for approval"
 msgstr "Hein aprovasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:15
 msgid "Approved"
 msgstr "Aprova ona"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:16 notifications/models.py:15
 msgid "Sent"
 msgstr "Haruka ona"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:17
 msgid "Done in simulation"
 msgstr "Halo ona iha simulasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:18
 msgid "Not carried out"
 msgstr "La halo"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:19 control/models.py:27
 msgid "Rejected"
 msgstr "Rejeita ona"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:23
 msgid "Carried out"
 msgstr "Halo ona"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:24
 msgid "Not allowed"
 msgstr "La permiti"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:25
 msgid "Device disabled"
 msgstr "Perangkat nonaktivu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:26
 msgid "Wrong machine state"
 msgstr "Estadu makina la loos"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:32 iot/models.py:110 iot/models.py:153
 msgid "device"
 msgstr "perangkat"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:39 reports/models.py:27
 msgid "requested by"
 msgstr "pede husi"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:41
 msgid "command"
 msgstr "komandu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:43
 msgid "payload"
 msgstr "karga"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:47
 msgid "result"
 msgstr "resultadu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:48
 msgid "requested at"
 msgstr "pede iha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:51
 msgid "decided by"
 msgstr "deside husi"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:53
 msgid "decided at"
 msgstr "deside iha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:54
 msgid "executed at"
 msgstr "halo iha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:58
 msgid "control command"
 msgstr "komandu kontrolu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/models.py:59
 msgid "control commands"
 msgstr "komandu kontrolu sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/rules.py:22
 msgid "carried out in simulation"
 msgstr "halo ona iha simulasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/rules.py:23
 msgid "not allowed for this equipment"
 msgstr "la permiti ba ekipamentu ne'e"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/rules.py:24
 msgid "the device is disabled"
 msgstr "perangkat ne'e nonaktivu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/rules.py:25
 msgid "the machine is not in a state where this command applies"
 msgstr "makina la iha estadu ne'ebé komandu ne'e aplika"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/rules.py:26
 msgid "rejected by an approver"
 msgstr "rejeita husi aprovadór"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/templates/control/control.html:7
 msgid "SIMULATED CONTROL"
 msgstr "KONTROLU SIMULASAUN"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/templates/control/control.html:12
 msgid "Simulation only."
 msgstr "Simulasaun deit."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/templates/control/control.html:13
 msgid ""
-"An approved command changes the machine status in SMEC. No signal is sent to"
-" the equipment."
+"An approved command changes the machine status in SMEC. No signal is sent to "
+"the equipment."
 msgstr ""
 "Komandu aprova ona muda estadu makina iha SMEC. Sinal la haruka ba "
 "ekipamentu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/templates/control/control.html:18
 msgid "Request a command"
 msgstr "Pede komandu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/templates/control/control.html:21
 msgid ""
 "Only devices an administrator has allowed are listed. You cannot approve "
@@ -462,63 +555,78 @@ msgstr ""
 "Perangkat ne'ebé administradór permiti deit mak hatudu. Ita la bele aprova "
 "ita-nia pedidu rasik."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/templates/control/control.html:27
 msgid "Commands"
 msgstr "Komandu sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/templates/control/control.html:33
 #: reports/templates/reports/reports.html:25
 msgid "Requested"
 msgstr "Pede ona"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/templates/control/control.html:38
 msgid "Requested by"
 msgstr "Pede husi"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/templates/control/control.html:40
 msgid "Result"
 msgstr "Resultadu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/templates/control/control.html:59
 msgid "Approve"
 msgstr "Aprova"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/templates/control/control.html:60
 msgid "Reject"
 msgstr "Rejeita"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/templates/control/control.html:63
 msgid "Waiting for another approver"
 msgstr "Hein aprovadór seluk"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/templates/control/control.html:70
 msgid "No commands yet."
 msgstr "Seidauk iha komandu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/views.py:57
 msgid "The request was sent for approval."
 msgstr "Pedidu ne'e haruka ona ba aprovasaun."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/views.py:67
 msgid "This request was already decided."
 msgstr "Pedidu ne'e deside ona."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/views.py:69
 msgid "You cannot approve or reject your own request."
 msgstr "Ita la bele aprova ka rejeita ita-nia pedidu rasik."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/views.py:72
 msgid "The command was carried out in simulation."
 msgstr "Komandu halo ona iha simulasaun."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/views.py:75
 msgid "The request was rejected."
 msgstr "Pedidu rejeita ona."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: control/views.py:77
 msgid "Choose approve or reject."
 msgstr "Hili aprova ka rejeita."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/apps.py:8 iot/templates/iot/device_detail.html:7
 #: iot/templates/iot/device_form.html:7 iot/templates/iot/device_list.html:6
 #: iot/templates/iot/sensor_form.html:7 iot/views.py:47
@@ -526,224 +634,277 @@ msgstr "Hili aprova ka rejeita."
 msgid "IoT devices"
 msgstr "Perangkat IoT"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/forms.py:25 iot/templates/iot/device_detail.html:30
 #: iot/templates/iot/device_list.html:48
 #: monitoring/templates/monitoring/monitoring.html:126
 msgid "Not installed yet"
 msgstr "Seidauk instala iha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/forms.py:65
 msgid "A device key is created when you save. It is shown only once."
 msgstr "Kódigu perangkat kria bainhira ita salva. Hatudu de'it dala ida."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/forms.py:120 iot/models.py:188
 msgid "This device already has a sensor of this type."
 msgstr "Perangkat ne'e iha ona sensor ho tipu ida ne'e."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:20
 msgid "Energy meter"
 msgstr "Kontador enerjia"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:21
 msgid "Gateway"
 msgstr "Gateway"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:22
 msgid "Simulator"
 msgstr "Simulador"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:23 machines/models.py:18
 msgid "Other"
 msgstr "Seluk"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:27
 msgid "HTTP with device key"
 msgstr "HTTP ho kódigu perangkat"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:28
 msgid "MQTT (topic smec/<serial>/readings)"
 msgstr "MQTT (topiku smec/<serial>/readings)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:29
 msgid "Modbus TCP (polled by SMEC)"
 msgstr "Modbus TCP (SMEC mak foti dadus)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:33
 msgid "Unsigned 16-bit (1 register)"
 msgstr "16-bit la-sinal (registu 1)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:34
 msgid "Signed 16-bit (1 register)"
 msgstr "16-bit ho sinal (registu 1)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:35
 msgid "32-bit float (2 registers, big-endian)"
 msgstr "float 32-bit (registu 2, big-endian)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:39
 msgid "Online"
 msgstr "Online"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:40
 msgid "Offline"
 msgstr "Offline"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:41
 msgid "Disabled"
 msgstr "Desativadu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:45
 msgid "Voltage"
 msgstr "Tensaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:46
 msgid "Current"
 msgstr "Korente"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:47
 msgid "Active power"
 msgstr "Potênsia ativa"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:48 monitoring/templates/monitoring/monitoring.html:51
 #: reports/catalog.py:81
 msgid "Energy"
 msgstr "Enerjia"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:49
 msgid "Temperature"
 msgstr "Temperatura"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:50
 msgid "Frequency"
 msgstr "Frekuênsia"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:51
 msgid "Power factor"
 msgstr "Fator potênsia"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:66
 msgid "serial number"
 msgstr "númeru seriál"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:68
 msgid "device type"
 msgstr "tipu perangkat"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:71
 msgid "protocol"
 msgstr "protokolu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:86
 msgid "last seen"
 msgstr "haree ikus iha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:89
 msgid "host"
 msgstr "host"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:89
 msgid "IP address or host name (Modbus TCP only)."
 msgstr "Endereçu IP ka naran host (Modbus TCP deit)."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:92
 msgid "port"
 msgstr "portu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:92
 msgid "Leave empty for the Modbus default, 502."
 msgstr "Lakon ho vazia atu uza portu Modbus padrão, 502."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:95
 msgid "unit ID"
 msgstr "ID unidade"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:95
 msgid "Modbus slave address of the device."
 msgstr "Endereçu slave Modbus husi perangkat."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:101
 msgid "control allowed"
 msgstr "permite kontrolu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:102
 msgid ""
-"Administrators only. Approved commands may then change this machine's status"
-" in SMEC."
+"Administrators only. Approved commands may then change this machine's status "
+"in SMEC."
 msgstr ""
 "Administradór deit. Komandu aprova ka bele muda estadu makina ne'e iha SMEC."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:106 locations/models.py:27 locations/models.py:52
 #: machines/models.py:67 maintenance/models.py:58
 msgid "updated at"
 msgstr "atualiza iha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:111
 msgid "devices"
 msgstr "perangkat sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:126
 msgid "A Modbus TCP device needs an IP address or host name."
 msgstr "Perangkat Modbus TCP presiza endereçu IP ka naran host."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:155
 msgid "sensor type"
 msgstr "tipu sensor"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:156
 msgid "unit"
 msgstr "unidade"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:158
 msgid "calibration offset"
 msgstr "ofsete kalibrasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:162
 msgid "Added to every reading from this sensor."
 msgstr "Aumenta ba leitura hotu husi sensor ne'e."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:164 locations/models.py:25 locations/models.py:50
 msgid "active"
 msgstr "aktivu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:167
 msgid "register address"
 msgstr "endereçu registu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:167
 msgid "Holding register number (Modbus TCP only)."
 msgstr "Númeru registu holding (Modbus TCP deit)."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:170
 msgid "data type"
 msgstr "tipu dadus"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:173
 msgid "scale"
 msgstr "eskala"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:177
 msgid ""
 "The raw register value is multiplied by this before the offset is added."
 msgstr ""
 "Valor registu nian hasil husi multiplika ho eskala ne'e antes soma offset."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:183
 msgid "sensors"
 msgstr "sensor sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/models.py:198
 msgid "Give the register address for this Modbus device."
 msgstr "Fo endereçu registu ba perangkat Modbus ne'e."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_api_key.html:7
 #: iot/templates/iot/device_detail.html:35
 msgid "Device key"
 msgstr "Kódigu perangkat"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_api_key.html:9
 msgid "Copy this key now."
 msgstr "Kopia kódigu ne'e agora."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_api_key.html:10
 msgid ""
 "For security it is stored only as a hash and will not be shown again. If it "
@@ -752,26 +913,29 @@ msgstr ""
 "Ba seguransa, ami rejista de'it hash no la hatudu fali. Se lakon, kria "
 "kódigu foun; kódigu antigu sei la servisu tan."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_api_key.html:13
 msgid "Keep this key secret. The device sends it with each reading."
 msgstr "Manten kódigu ne'e sigilu. Perangkat envia ba kada leitura."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_api_key.html:14
 msgid "Back to device"
 msgstr "Fila ba perangkat"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_confirm_delete.html:7
 msgid "Delete device"
 msgstr "Hasai perangkat"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_confirm_delete.html:8
 #, python-format
 msgid ""
-"Are you sure you want to delete the device “%(name)s”? This cannot be "
-"undone."
-msgstr ""
-"Ita hakarak hasai perangkat “%(name)s” ka? Ida ne'e la bele fila fali."
+"Are you sure you want to delete the device “%(name)s”? This cannot be undone."
+msgstr "Ita hakarak hasai perangkat “%(name)s” ka? Ida ne'e la bele fila fali."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_confirm_delete.html:11
 #: iot/templates/iot/device_detail.html:16
 #: iot/templates/iot/device_detail.html:75
@@ -785,20 +949,16 @@ msgstr ""
 msgid "Delete"
 msgstr "Hasai"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_confirm_delete.html:12
-#: iot/templates/iot/device_form.html:16
 #: iot/templates/iot/sensor_confirm_delete.html:12
-#: iot/templates/iot/sensor_form.html:17
 #: locations/templates/locations/building_confirm_delete.html:12
-#: locations/templates/locations/building_form.html:17
 #: locations/templates/locations/location_confirm_delete.html:12
-#: locations/templates/locations/location_form.html:9
-#: machines/templates/machines/machine_confirm_delete.html:12
-#: machines/templates/machines/machine_form.html:16
-#: maintenance/templates/maintenance/work_orders.html:72
+#: machines/templates/machines/machine_confirm_delete.html:12 main/forms.py:22
 msgid "Cancel"
 msgstr "Kansela"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:5 iot/templates/iot/device_form.html:5
 #: iot/templates/iot/sensor_form.html:5
 #: locations/templates/locations/building_form.html:5
@@ -808,6 +968,7 @@ msgstr "Kansela"
 msgid "Breadcrumb"
 msgstr "Dalan navegasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:15
 #: iot/templates/iot/device_detail.html:74
 #: iot/templates/iot/device_list.html:53
@@ -816,66 +977,80 @@ msgstr "Dalan navegasaun"
 #: locations/templates/locations/location_list.html:46
 #: machines/templates/machines/machine_detail.html:15
 #: machines/templates/machines/machine_list.html:62
-#: maintenance/templates/maintenance/work_orders.html:81
+#: maintenance/templates/maintenance/work_orders.html:80
 msgid "Edit"
 msgstr "Edita"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:21
 #: iot/templates/iot/device_list.html:36
 msgid "Device type"
 msgstr "Tipu perangkat"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:23
 msgid "Protocol"
 msgstr "Protokolu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:32
 #: iot/templates/iot/device_list.html:39
 msgid "Last seen"
 msgstr "Haree ikus iha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:33
 msgid "Never"
 msgstr "Seidauk nunka"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:37
 msgid "Key issued"
 msgstr "Kódigu iha ona"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:37
 msgid "No key"
 msgstr "Seidauk iha kódigu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:40
 msgid "The current key will stop working immediately. Create a new key?"
 msgstr "Kódigu atual sei la servisu iha momentu ne'e. Kria kódigu foun?"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:42
 msgid "Create new key"
 msgstr "Kria kódigu foun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:50
 msgid "Sensors"
 msgstr "Sensor sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:51 iot/views.py:172
 msgid "New sensor"
 msgstr "Sensor foun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:59
 #: monitoring/templates/monitoring/monitoring.html:31
 #: monitoring/templates/monitoring/monitoring.html:67 monitoring/views.py:116
 msgid "Sensor type"
 msgstr "Tipu sensor"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:60 monitoring/views.py:116
 msgid "Unit"
 msgstr "Unidade"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:61
 msgid "Calibration offset"
 msgstr "Ofsete kalibrasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:63
 #: iot/templates/iot/device_list.html:40
 #: locations/templates/locations/location_detail.html:42
@@ -885,6 +1060,7 @@ msgstr "Ofsete kalibrasaun"
 msgid "Actions"
 msgstr "Asaun sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:72
 #: locations/templates/locations/location_detail.html:14
 #: locations/templates/locations/location_detail.html:50
@@ -892,6 +1068,7 @@ msgstr "Asaun sira"
 msgid "Active"
 msgstr "Aktivu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:72
 #: locations/templates/locations/location_detail.html:14
 #: locations/templates/locations/location_detail.html:50
@@ -899,14 +1076,17 @@ msgstr "Aktivu"
 msgid "Inactive"
 msgstr "La aktivu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_detail.html:83
 msgid "This device has no sensors yet."
 msgstr "Perangkat ne'e seidauk iha sensor."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_list.html:7 iot/views.py:93
 msgid "New device"
 msgstr "Perangkat foun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_list.html:12
 #: locations/templates/locations/location_list.html:11
 #: locations/templates/locations/location_list.html:13
@@ -914,36 +1094,43 @@ msgstr "Perangkat foun"
 msgid "Search"
 msgstr "Buka"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_list.html:13
 msgid "Search by serial number"
 msgstr "Buka liu-husi númeru seriál"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_list.html:18
 #: machines/templates/machines/machine_list.html:27
 msgid "All statuses"
 msgstr "Estadu hotu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_list.html:27
 #: machines/templates/machines/machine_list.html:36
 msgid "Clear filters"
 msgstr "Hamoos filtru"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_list.html:35
 msgid "Serial number"
 msgstr "Númeru seriál"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_list.html:52
 #: locations/templates/locations/location_list.html:45
 #: machines/templates/machines/machine_list.html:61
 msgid "View"
 msgstr "Haree"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_list.html:62
 #: locations/templates/locations/location_list.html:55
 #: machines/templates/machines/machine_list.html:71
 msgid "Pagination"
 msgstr "Pájina sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_list.html:67
 #: locations/templates/locations/location_list.html:60
 #: machines/templates/machines/machine_list.html:76
@@ -951,63 +1138,76 @@ msgstr "Pájina sira"
 msgid "Page %(page)s of %(total)s"
 msgstr "Pájina %(page)s husi %(total)s"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_list.html:76
 msgid "No devices match your filters."
 msgstr "Perangkat sira la hetan ho filtru ne'e."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/device_list.html:76
 msgid "No devices yet. Register the first one."
 msgstr "Seidauk iha perangkat. Rejistu ida dahuluk."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/templates/iot/sensor_confirm_delete.html:8
 #, python-format
 msgid ""
-"Are you sure you want to delete the sensor “%(name)s”? This cannot be "
-"undone."
+"Are you sure you want to delete the sensor “%(name)s”? This cannot be undone."
 msgstr "Ita hakarak hasai sensor “%(name)s” ka? Ida ne'e la bele fila fali."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/views.py:102
 msgid "Device updated successfully."
 msgstr "Perangkat atualiza ho sucesu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/views.py:106
 msgid "Edit device"
 msgstr "Edita perangkat"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/views.py:121
 msgid "This device cannot be deleted because it still has sensors."
 msgstr "Perangkat ne'e la bele hasai tanba seidauk hasai sensor sira."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/views.py:123
 #, python-format
 msgid "Device “%(name)s” was deleted."
 msgstr "Perangkat “%(name)s” hasai ona."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/views.py:164
 msgid "Sensor created successfully."
 msgstr "Sensor kria ho sucesu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/views.py:181
 msgid "Sensor updated successfully."
 msgstr "Sensor atualiza ho sucesu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/views.py:188
 msgid "Edit sensor"
 msgstr "Edita sensor"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/views.py:206
 msgid "This sensor cannot be deleted because other records still use it."
 msgstr "Sensor ne'e la bele hasai tanba rejistu seluk sei uza."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/views.py:208
 #, python-format
 msgid "Sensor “%(name)s” was deleted."
 msgstr "Sensor “%(name)s” hasai ona."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: iot/views.py:214
 msgid "Delete sensor"
 msgstr "Hasai sensor"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/apps.py:8 locations/templates/locations/building_form.html:7
 #: locations/templates/locations/location_detail.html:7
 #: locations/templates/locations/location_list.html:6 locations/views.py:33
@@ -1015,51 +1215,63 @@ msgstr "Hasai sensor"
 msgid "Locations"
 msgstr "Lokalizasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/forms.py:71
 msgid "A building with this code already exists in this location."
 msgstr "Iha ona prédiu ho kódigu ne'e iha lokalizasaun ne'e."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/models.py:13
 msgid "Enter a valid time zone, for example Asia/Dili."
 msgstr "Hakerek zona oras validu, ezemplu Asia/Dili."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/models.py:17 locations/models.py:48 machines/models.py:37
 msgid "name"
 msgstr "naran"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/models.py:18
 msgid "address"
 msgstr "endereçu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/models.py:20
 msgid "time zone"
 msgstr "zona oras"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/models.py:31 locations/models.py:46
 msgid "location"
 msgstr "lokalizasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/models.py:32
 msgid "locations"
 msgstr "lokalizasaun sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/models.py:49
 msgid "code"
 msgstr "kódigu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/models.py:56 machines/models.py:35
 msgid "building"
 msgstr "prédiu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/models.py:57
 msgid "buildings"
 msgstr "prédiu sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/templates/locations/building_confirm_delete.html:7
 #: locations/views.py:171
 msgid "Delete building"
 msgstr "Hasai prédiu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/templates/locations/building_confirm_delete.html:8
 #, python-format
 msgid ""
@@ -1067,111 +1279,135 @@ msgid ""
 "undone."
 msgstr "Ita hakarak hasai prédiu “%(name)s” ka? Ida ne'e la bele fila fali."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/templates/locations/location_confirm_delete.html:7
 msgid "Delete location"
 msgstr "Hasai lokalizasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/templates/locations/location_confirm_delete.html:8
 #, python-format
 msgid "Are you sure you want to delete “%(name)s”? This cannot be undone."
 msgstr "Ita hakarak hasai “%(name)s” ka? Ida ne'e la bele fila fali."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/templates/locations/location_detail.html:23
 #: locations/templates/locations/location_list.html:23
 msgid "Address"
 msgstr "Endereçu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/templates/locations/location_detail.html:25
 #: locations/templates/locations/location_list.html:24
 msgid "Time zone"
 msgstr "Zona oras"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/templates/locations/location_detail.html:30
 #: locations/templates/locations/location_list.html:25
 msgid "Buildings"
 msgstr "Prédiu sira"
 
-#: locations/templates/locations/location_detail.html:31
-#: locations/views.py:120
+# REVIEW: draft Tetun translation, pending native-speaker review
+#: locations/templates/locations/location_detail.html:31 locations/views.py:120
 msgid "New building"
 msgstr "Prédiu foun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/templates/locations/location_detail.html:39
 msgid "Code"
 msgstr "Kódigu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/templates/locations/location_detail.html:40
 #: locations/templates/locations/location_list.html:22
 #: machines/templates/machines/machine_list.html:44
 msgid "Name"
 msgstr "Naran"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/templates/locations/location_detail.html:61
 msgid "This location has no buildings yet."
 msgstr "Lokalizasaun ne'e seidauk iha prédiu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/templates/locations/location_list.html:7 locations/views.py:58
 msgid "New location"
 msgstr "Lokalizasaun foun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/templates/locations/location_list.html:12
 msgid "Search by name or address"
 msgstr "Buka liu-husi naran ka endereçu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/templates/locations/location_list.html:14
 msgid "Clear"
 msgstr "Hamoos"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/templates/locations/location_list.html:69
 msgid "No locations match your search."
 msgstr "Lokalizasaun sira la hetan ho buka ne'e."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/templates/locations/location_list.html:69
 msgid "No locations yet. Create the first one."
 msgstr "Seidauk iha lokalizasaun. Kria ida dahuluk."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/views.py:54
 msgid "Location created successfully."
 msgstr "Lokalizasaun kria ho sucesu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/views.py:67
 msgid "Location updated successfully."
 msgstr "Lokalizasaun atualiza ho sucesu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/views.py:71
 msgid "Edit location"
 msgstr "Edita lokalizasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/views.py:88
 msgid "This location cannot be deleted because it still has buildings."
 msgstr "Lokalizasaun ne'e la bele hasai tanba iha dadauk prédiu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/views.py:91
 #, python-format
 msgid "Location “%(name)s” was deleted."
 msgstr "Lokalizasaun “%(name)s” hasai ona."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/views.py:100
 msgid "Building created successfully."
 msgstr "Prédiu kria ho sucesu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/views.py:130
 msgid "Building updated successfully."
 msgstr "Prédiu atualiza ho sucesu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/views.py:142
 msgid "Edit building"
 msgstr "Edita prédiu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/views.py:163
 msgid "This building cannot be deleted because other records still use it."
 msgstr "Prédiu ne'e la bele hasai tanba rejistu seluk sei uza."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: locations/views.py:166
 #, python-format
 msgid "Building “%(name)s” was deleted."
 msgstr "Prédiu “%(name)s” hasai ona."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/apps.py:8 machines/templates/machines/machine_detail.html:7
 #: machines/templates/machines/machine_form.html:7
 #: machines/templates/machines/machine_list.html:6 machines/views.py:41
@@ -1179,101 +1415,125 @@ msgstr "Prédiu “%(name)s” hasai ona."
 msgid "Machines"
 msgstr "Mesin"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/forms.py:24 machines/templates/machines/machine_detail.html:23
 #: machines/templates/machines/machine_list.html:45
 #: monitoring/templates/monitoring/energy.html:54 reports/catalog.py:82
 msgid "Building"
 msgstr "Prédiu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/forms.py:29 machines/templates/machines/machine_detail.html:31
 msgid "Responsible technicians"
 msgstr "Teknisiu responsável"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/forms.py:30
 msgid "Only users with the technician role are listed."
 msgstr "Lista ne'e mostra de'it user ho papél teknisiu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:12
 msgid "Generator"
 msgstr "Jerador"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:13
 msgid "Pump"
 msgstr "Pompa"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:14
 msgid "Compressor"
 msgstr "Kompresor"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:15
 msgid "Air conditioning / HVAC"
 msgstr "Ar kondisionadu / HVAC"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:16
 msgid "Motor"
 msgstr "Motór"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:17
 msgid "Lighting"
 msgstr "Iluminasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:22 reports/models.py:20
 msgid "Running"
 msgstr "Hala'o"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:23
 msgid "Idle"
 msgstr "Laiha serbisu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:24
 msgid "Stopped"
 msgstr "Para"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:25
 msgid "Under maintenance"
 msgstr "Iha manutensaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:26
 msgid "Fault"
 msgstr "Defeitu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:39
 msgid "machine type"
 msgstr "tipu mesin"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:45
 msgid "rated power (kW)"
 msgstr "pontênsia (kW)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:49
 msgid "Installed power of the machine."
 msgstr "Pontênsia mesin ne'e nian."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:56
 msgid "Set manually for now. Live status comes from IoT devices later."
 msgstr ""
 "Hili manual agora. Estadu diretu sei sai husi dispozitivu IoT tuir mai."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:58
 msgid "installed on"
 msgstr "instala iha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:64
 msgid "responsible technicians"
 msgstr "teknisiu responsável"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:72
 msgid "machines"
 msgstr "mesin sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/models.py:77
 msgid "A machine with this name already exists in this building."
 msgstr "Iha ona mesin ho naran ne'e iha prédiu ne'e."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/templates/machines/machine_confirm_delete.html:7
 msgid "Delete machine"
 msgstr "Hasai mesin"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/templates/machines/machine_confirm_delete.html:8
 #, python-format
 msgid ""
@@ -1281,6 +1541,7 @@ msgid ""
 "undone."
 msgstr "Ita hakarak hasai mesin “%(name)s” ka? Ida ne'e la bele fila fali."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/templates/machines/machine_detail.html:21
 #: machines/templates/machines/machine_list.html:16
 #: machines/templates/machines/machine_list.html:45
@@ -1289,677 +1550,829 @@ msgstr "Ita hakarak hasai mesin “%(name)s” ka? Ida ne'e la bele fila fali."
 msgid "Location"
 msgstr "Lokalizasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/templates/machines/machine_detail.html:25
 #: machines/templates/machines/machine_list.html:46
 msgid "Type"
 msgstr "Tipu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/templates/machines/machine_detail.html:27
 msgid "Rated power"
 msgstr "Pontênsia"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/templates/machines/machine_detail.html:29
 msgid "Installed on"
 msgstr "Instala iha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/templates/machines/machine_detail.html:33
 msgid "None assigned."
 msgstr "Seidauk iha ema hili."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/templates/machines/machine_list.html:7 machines/views.py:74
 msgid "New machine"
 msgstr "Mesin foun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/templates/machines/machine_list.html:13
 msgid "Search by machine name"
 msgstr "Buka liu-husi naran mesin"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/templates/machines/machine_list.html:18 reports/catalog.py:60
 #: reports/forms.py:28
 msgid "All locations"
 msgstr "Lokalizasaun hotu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/templates/machines/machine_list.html:47
 msgid "Power (kW)"
 msgstr "Pontênsia (kW)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/templates/machines/machine_list.html:85
 msgid "No machines match your filters."
 msgstr "Mesin sira la hetan ho filtru ne'e."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/templates/machines/machine_list.html:85
 msgid "No machines yet. Create the first one."
 msgstr "Seidauk iha mesin. Kria ida dahuluk."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/views.py:70
 msgid "Machine created successfully."
 msgstr "Mesin kria ho sucesu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/views.py:83
 msgid "Machine updated successfully."
 msgstr "Mesin atualiza ho sucesu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/views.py:94
 msgid "Edit machine"
 msgstr "Edita mesin"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/views.py:109
 msgid "This machine cannot be deleted because other records still use it."
 msgstr "Mesin ne'e la bele hasai tanba rejistu seluk sei uza."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: machines/views.py:111
 #, python-format
 msgid "Machine “%(name)s” was deleted."
 msgstr "Mesin “%(name)s” hasai ona."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/apps.py:8
 msgid "Main"
 msgstr "Prinsipál"
 
-#: main/forms.py:9
+# REVIEW: draft Tetun translation, pending native-speaker review
+#: main/forms.py:16
 msgid "Save"
 msgstr "Salva"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
+#: main/forms.py:29 main/templates/home/home.html:21
+#: main/templates/main/navbar.html:70 users/templates/auth/login.html:6
+msgid "Log in"
+msgstr "Tama sistema"
+
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/home/403.html:5
 msgid "You do not have permission to view this page."
 msgstr "Ita la iha permisaun atu haree pájina ne'e."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/home/403.html:6 main/templates/home/404.html:6
 #: main/templates/home/500.html:6
 #: users/templates/auth/change_password_done.html:5
 msgid "Back to home"
 msgstr "Fila ba varanda"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/home/404.html:5
 msgid "The page you requested does not exist."
 msgstr "Pájina ne'ebé ita buka la iha."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/home/500.html:5
 msgid "Something went wrong on our side. Please try again later."
 msgstr "Iha problema iha ami-nia sistema. Favor koko fila fali tan."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/home/home.html:10
 #, python-format
 msgid "Welcome, %(name)s."
 msgstr "Bemvindu, %(name)s."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/home/home.html:12
 msgid "Welcome to SMEC"
 msgstr "Bemvindu ba SMEC"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/home/home.html:14 main/templates/main/layout.html:61
 msgid "Smart Energy Monitoring and Control System"
 msgstr "Sistema Monitorizasaun no Kontrolu Enerjia Entelijente"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/home/home.html:17 main/templates/main/navbar.html:5
 msgid "SMEC logo"
 msgstr "Logu SMEC"
 
-#: main/templates/home/home.html:21 main/templates/main/navbar.html:70
-#: users/forms.py:28 users/templates/auth/login.html:6
-msgid "Log in"
-msgstr "Tama sistema"
-
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/home/home.html:31
 msgid "Overview"
 msgstr "Rezumu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/home/home.html:32
 msgid "Energy widgets will be added in Phase 7."
 msgstr "Widget enerjia sei aumenta iha Fase 7."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/language_switcher.html:2
 msgid "Select language"
 msgstr "Hili lian"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/layout.html:6 main/templates/main/layout.html:61
 #: main/templates/main/navbar.html:6
 msgid "SMEC"
 msgstr "SMEC"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/layout.html:15
 msgid "Skip to main content"
 msgstr "Salta ba kontestu prinsipál"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/layout.html:27
 msgid "Close"
 msgstr "Taka"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/layout.html:43
 msgid "Office"
 msgstr "Eskritóriu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/layout.html:46
 msgid "Telephone"
 msgstr "Telefone"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/layout.html:49 notifications/models.py:9
 msgid "Email"
 msgstr "Email"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/layout.html:54
 msgid "Social media"
 msgstr "Redes sosiais"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/navbar.html:3
 msgid "Main navigation"
 msgstr "Navegasaun prinsipál"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/navbar.html:8
 msgid "Toggle navigation"
 msgstr "Loke/taka navegasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/navbar.html:15
 msgid "Home"
 msgstr "Varanda"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/navbar.html:28 maintenance/apps.py:8
 #: maintenance/views.py:47 maintenance/views.py:48 maintenance/views.py:70
 #: maintenance/views.py:92 maintenance/views.py:109
 msgid "Maintenance"
 msgstr "Manutensaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/navbar.html:31
 msgid "Control"
 msgstr "Kontrolu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/navbar.html:34 reports/apps.py:8 reports/views.py:27
 #: reports/views.py:28
 msgid "Reports"
 msgstr "Relatóriu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/navbar.html:41
 #: notifications/templates/notifications/notifications.html:55
 msgid "No notifications yet."
 msgstr "Seidauk iha notifikasaun."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/navbar.html:41 notifications/apps.py:8
 #: notifications/views.py:32 notifications/views.py:33
 #: notifications/views.py:76
 msgid "Notifications"
 msgstr "Notifikasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/navbar.html:47
 msgid "See all notifications"
 msgstr "Haree notifikasaun hotu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/navbar.html:60
-#: users/templates/auth/change_password.html:6
+#: users/templates/auth/change_password.html:7
 msgid "Change password"
 msgstr "Troka pasaword"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/templates/main/navbar.html:64
 msgid "Log out"
 msgstr "Sai sistema"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: main/views.py:25
 msgid "Unsupported language."
 msgstr "Lian ne'e la sustenta."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/forms.py:21
 #: maintenance/templates/maintenance/work_orders.html:37
-#: maintenance/templates/maintenance/work_orders.html:90
-#: reports/catalog.py:138 users/models.py:9
+#: maintenance/templates/maintenance/work_orders.html:89 reports/catalog.py:138
+#: users/models.py:9
 msgid "Technician"
 msgstr "Teknisiu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/models.py:9
 msgid "Low"
 msgstr "Ki'ik"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/models.py:10
 msgid "Medium"
 msgstr "Médiu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/models.py:11
 msgid "High"
 msgstr "Aas"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/models.py:12
 msgid "Critical"
 msgstr "Krítiku"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/models.py:17
 msgid "In progress"
 msgstr "Hala'o"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/models.py:18 reports/catalog.py:141 reports/models.py:21
 msgid "Done"
 msgstr "Remata ona"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/models.py:19
 msgid "Cancelled"
 msgstr "Kansela ona"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/models.py:42
 msgid "assigned to"
 msgstr "hetan atribuisaun ba"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/models.py:43
 msgid "A technician."
 msgstr "Teknisiu ida."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/models.py:49
 msgid "created by"
 msgstr "kria husi"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/models.py:51
 msgid "title"
 msgstr "títulu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/models.py:52
 msgid "description"
 msgstr "deskrisaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/models.py:53
 msgid "priority"
 msgstr "prioridade"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/models.py:55
 msgid "scheduled for"
 msgstr "planeadu ba"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/models.py:56
 msgid "completed at"
 msgstr "remata iha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/models.py:62
 msgid "work order"
 msgstr "ordem serbisu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/models.py:63
 msgid "work orders"
 msgstr "ordem serbisu sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/templates/maintenance/work_orders.html:7
 msgid "MAINTENANCE"
 msgstr "MANUTENSAUN"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/templates/maintenance/work_orders.html:25
 #: maintenance/views.py:69
 msgid "New work order"
 msgstr "Ordem serbisu foun"
 
-#: maintenance/templates/maintenance/work_orders.html:33
-#: reports/catalog.py:138
+# REVIEW: draft Tetun translation, pending native-speaker review
+#: maintenance/templates/maintenance/work_orders.html:33 reports/catalog.py:138
 msgid "Title"
 msgstr "Títulu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/templates/maintenance/work_orders.html:35
-#: maintenance/templates/maintenance/work_orders.html:88
-#: reports/catalog.py:138
+#: maintenance/templates/maintenance/work_orders.html:87 reports/catalog.py:138
 msgid "Priority"
 msgstr "Prioridade"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/templates/maintenance/work_orders.html:38
-#: maintenance/templates/maintenance/work_orders.html:92
-#: reports/catalog.py:139
+#: maintenance/templates/maintenance/work_orders.html:91 reports/catalog.py:139
 msgid "Scheduled for"
 msgstr "Planeadu ba"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/templates/maintenance/work_orders.html:47
-#: maintenance/templates/maintenance/work_orders.html:79
-#: reports/catalog.py:141
+#: maintenance/templates/maintenance/work_orders.html:78 reports/catalog.py:141
 msgid "Overdue"
 msgstr "Atrasadu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/templates/maintenance/work_orders.html:52
 msgid "No work orders yet."
 msgstr "Seidauk iha ordem serbisu."
 
-#: maintenance/templates/maintenance/work_orders.html:94
-#: reports/catalog.py:139
+# REVIEW: draft Tetun translation, pending native-speaker review
+#: maintenance/templates/maintenance/work_orders.html:93 reports/catalog.py:139
 msgid "Completed at"
 msgstr "Remata iha"
 
-#: maintenance/templates/maintenance/work_orders.html:96
+# REVIEW: draft Tetun translation, pending native-speaker review
+#: maintenance/templates/maintenance/work_orders.html:95
 msgid "Description"
 msgstr "Deskrisaun"
 
-#: maintenance/templates/maintenance/work_orders.html:103
+# REVIEW: draft Tetun translation, pending native-speaker review
+#: maintenance/templates/maintenance/work_orders.html:102
 msgid "Change status"
 msgstr "Troka estadu"
 
-#: maintenance/templates/maintenance/work_orders.html:107
+# REVIEW: draft Tetun translation, pending native-speaker review
+#: maintenance/templates/maintenance/work_orders.html:106
 msgid "Update"
 msgstr "Atualiza"
 
-#: maintenance/templates/maintenance/work_orders.html:112
+# REVIEW: draft Tetun translation, pending native-speaker review
+#: maintenance/templates/maintenance/work_orders.html:111
 msgid "Back to the list"
 msgstr "Fila ba lista"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/views.py:62
 msgid "The work order was created."
 msgstr "Ordem serbisu kria ona."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/views.py:84
 msgid "The work order was saved."
 msgstr "Ordem serbisu salva ona."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/views.py:91
 msgid "Edit work order"
 msgstr "Muda ordem serbisu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/views.py:123
 msgid "This order cannot change to that status."
 msgstr "Ordem ne'e la bele troka ba estadu ne'ebé."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: maintenance/views.py:130
 msgid "The status was updated."
 msgstr "Estadu atualiza ona."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/api.py:34
 msgid "Invalid device credentials."
 msgstr "Kredensiál perangkat la validu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/api.py:36
 msgid "This device is disabled."
 msgstr "Perangkat ne'e nonaktivu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/api.py:76
 #, python-format
 msgid "Send a list named readings with 1 to %(max)s items."
 msgstr "Haruka lista naran readings ho item 1 to %(max)s."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/ingest.py:38
 msgid "No active sensor of this type on this device."
 msgstr "Iha perangkat ne'e la iha sensor aktivu ho tipu ida ne'e."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:9
 msgid "Good"
 msgstr "Di'ak"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:10
 msgid "Suspect"
 msgstr "Duvida"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:11
 msgid "Bad"
 msgstr "Aat"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:23
 msgid "measured at"
 msgstr "oras medisaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:24
 msgid "received at"
 msgstr "simu iha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:26
 msgid "value"
 msgstr "valór"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:28
 msgid "quality"
 msgstr "kualidade"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:33
 msgid "reading"
 msgstr "leitura"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:34
 msgid "readings"
 msgstr "leitura sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:50 monitoring/templates/monitoring/energy.html:85
 msgid "Day"
 msgstr "Loron"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:51
 msgid "Month"
 msgstr "Fulan"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:63
 msgid "period"
 msgstr "períodu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:64
 msgid "period start"
 msgstr "hahu períodu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:64
 msgid "Start of the period, UTC."
 msgstr "Hahu períodu, UTC."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:65
 msgid "energy (kWh)"
 msgstr "enerjia (kWh)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:68
 msgid "meter reading (kWh)"
 msgstr "lee kontador (kWh)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:70
 msgid "cost (USD)"
 msgstr "custu (USD)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:71
 msgid "calculated at"
 msgstr "kalkula iha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:75
 msgid "energy summary"
 msgstr "resumu enerjia"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/models.py:76
 msgid "energy summaries"
 msgstr "resumu enerjia sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/serializers.py:28
 msgid "Use ISO 8601 with a time zone, for example 2026-12-23T10:00:00Z."
 msgstr "Uza ISO 8601 ho zona oras, ezemplu 2026-12-23T10:00:00Z."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/serializers.py:31
 msgid "The measurement time is in the future."
 msgstr "Oras medisaun iha futuru."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/energy.html:7
 #: monitoring/templates/monitoring/monitoring.html:8
 #: monitoring/templates/monitoring/monitoring.html:11
 msgid "MONITORING"
 msgstr "MONITORIZASAUN"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/energy.html:8
 msgid "ENERGY"
 msgstr "ENERJIA"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/energy.html:14 reports/catalog.py:79
 #: reports/models.py:8
 msgid "Energy per machine"
 msgstr "Enerjia kada mesin"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/energy.html:15
 #: monitoring/templates/monitoring/monitoring.html:134
 msgid "Readings"
 msgstr "Leitura"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/energy.html:19
 #: monitoring/templates/monitoring/monitoring.html:40
 #: monitoring/templates/monitoring/monitoring.html:156 reports/forms.py:22
 msgid "From"
 msgstr "Husi"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/energy.html:21
 #: monitoring/templates/monitoring/monitoring.html:44
 #: monitoring/templates/monitoring/monitoring.html:158 reports/forms.py:23
 msgid "To"
 msgstr "Ba"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/energy.html:30 reports/catalog.py:84
 msgid "Total kWh"
 msgstr "Total kWh"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/energy.html:40 reports/catalog.py:84
 msgid "Total cost (USD)"
 msgstr "Total custu (USD)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/energy.html:56
 #: monitoring/templates/monitoring/energy.html:84 reports/catalog.py:82
 msgid "Energy (kWh)"
 msgstr "Enerjia (kWh)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/energy.html:57 reports/catalog.py:82
 msgid "Cost (USD)"
 msgstr "Custu (USD)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/energy.html:71
 msgid "No energy was calculated for this period yet."
 msgstr "Enerjia seidauk kalkula ba períodu ne'e."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:24
 msgid "All devices"
 msgstr "Perangkat hotu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:33
 msgid "All sensor types"
 msgstr "Tipu sensor hotu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:57
 #, python-format
 msgid "Readings in range: %(total)s"
 msgstr "Leitura iha períodu ne'e: %(total)s"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:58
 #: monitoring/templates/monitoring/monitoring.html:152
 msgid "Export CSV"
 msgstr "Exporta CSV"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:63
 msgid "No"
 msgstr "Nu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:64
 #: monitoring/templates/monitoring/monitoring.html:176
 msgid "Measured at"
 msgstr "Oras medisaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:68
 #: monitoring/templates/monitoring/monitoring.html:177 monitoring/views.py:116
 msgid "Value"
 msgstr "Valór"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:69
 #: monitoring/templates/monitoring/monitoring.html:178 monitoring/views.py:116
 msgid "Quality"
 msgstr "Kualidade"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:95
 #: monitoring/templates/monitoring/monitoring.html:199
 msgid "No readings in this period."
 msgstr "Laiha leitura iha períodu ne'e."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:105
 msgid "First"
 msgstr "Dahuluk"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:111
 msgid "Last"
 msgstr "Ikus"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:137
 msgid "Minimum"
 msgstr "Minimu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:140
 msgid "Maximum"
 msgstr "Maximu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:143
 msgid "Average"
 msgstr "Média"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:151
 msgid "Chart"
 msgstr "Grafiku"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:223
 msgid "Only the first 5000 points are shown. Narrow the dates to see all."
 msgstr "Pontu 5000 dahuluk de'it mak hatudu. Hatuir data atu hare hotu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:225
 msgid "Live"
 msgstr "Dadus ao vivo"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:226
 msgid "Reconnecting…"
 msgstr "Koneta fali…"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:227
 msgid "Live updates are only for periods that end today."
 msgstr "Dadus diretu deit ba períodu ne'ebé remata ohin."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/templates/monitoring/monitoring.html:228
 msgid "Live updates stopped."
 msgstr "Dadus diretu para ona."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/views.py:72 monitoring/views.py:73 monitoring/views.py:101
 #: monitoring/views.py:169
 msgid "Monitoring"
 msgstr "Monitorizasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/views.py:115
 msgid "Measured at (local)"
 msgstr "Oras medisaun (lokál)"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: monitoring/views.py:168
 msgid "Energy consumption"
 msgstr "Konsumu enerjia"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:6
 msgid "Machine fault"
 msgstr "Falla mesin"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:7
 msgid "Machine under maintenance"
 msgstr "Mesin iha manutensaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:8
 msgid "Device offline"
 msgstr "Perangkat offline"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:9 reports/catalog.py:106 reports/models.py:9
 msgid "Unusual energy use"
 msgstr "Uza enerjia ne'ebé la normal"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:10
 msgid "Work order for you"
 msgstr "Ordem serbisu ba ita"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:11
 msgid "Critical work order"
 msgstr "Ordem serbisu krítiku"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:12
 msgid "Work order done"
 msgstr "Ordem serbisu remata ona"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:13
 msgid "Control request waiting"
 msgstr "Pedidu kontrolu hein"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:14
 msgid "Control done in simulation"
 msgstr "Kontrolu halo ona iha simulasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:15
 msgid "Control not carried out"
 msgstr "Kontrolu la halo"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:19
 #, python-format
 msgid "%(machine)s at %(location)s is in fault state."
 msgstr "%(machine)s iha %(location)s iha estadu falla."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:20
 #, python-format
 msgid "%(machine)s at %(location)s is under maintenance."
 msgstr "%(machine)s iha %(location)s iha manutensaun."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:21
 #, python-format
 msgid "Device %(serial)s has not sent data since %(last_seen)s."
 msgstr "Perangkat %(serial)s la haruka dadus desde %(last_seen)s."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:22
 #, python-format
 msgid ""
@@ -1968,30 +2381,35 @@ msgstr ""
 "%(machine)s uza %(actual)s kWh iha %(hour)s. Normalmente sa'e besik "
 "%(expected)s kWh."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:23
 #, python-format
 msgid "“%(title)s” on %(machine)s is given to you."
 msgstr "“%(title)s” iha %(machine)s, ne'e atribui ba ita."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:24
 #, python-format
 msgid "“%(title)s” on %(machine)s has critical priority."
 msgstr "“%(title)s” iha %(machine)s, prioridade krítiku."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:25
 #, python-format
 msgid "“%(title)s” on %(machine)s is done."
 msgstr "“%(title)s” iha %(machine)s, remata ona."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:26
 #, python-format
 msgid ""
-"%(user)s asked for “%(command)s” on %(machine)s (device %(device)s). Approve"
-" or reject it."
+"%(user)s asked for “%(command)s” on %(machine)s (device %(device)s). Approve "
+"or reject it."
 msgstr ""
 "%(user)s pede “%(command)s” iha %(machine)s (perangkat %(device)s). Aprova "
 "ka rejeita."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:27
 #, python-format
 msgid ""
@@ -2001,339 +2419,420 @@ msgstr ""
 "“%(command)s” iha %(machine)s halo ona iha simulasaun. Estadu iha SMEC muda "
 "ona."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/catalog.py:28
 #, python-format
 msgid "“%(command)s” on %(machine)s was not carried out: %(reason)s."
 msgstr "“%(command)s” iha %(machine)s la halo: %(reason)s."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/forms.py:22
 msgid "Send notifications by email"
 msgstr "Haruka notifikasaun liu-husi email"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/forms.py:23
 msgid "Send notifications by Telegram"
 msgstr "Haruka notifikasaun liu-husi Telegram"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/forms.py:24 notifications/models.py:70
 msgid "Telegram chat ID"
 msgstr "ID chat Telegram"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/forms.py:30
 msgid "Ask the administrator how to get your chat ID. It is a number."
 msgstr ""
 "Husu administradór kona-ba oinsá atu hetan ita-nia ID chat. Ida ne'e numeru."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/forms.py:50
 msgid "The chat ID is a number, for example 123456789."
 msgstr "ID chat ne'e numeru, ezemplu 123456789."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/forms.py:56
 msgid "Add an email address to your account first."
 msgstr "Aumenta endereçu email ba ita-nia konta uluk."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/forms.py:59
 msgid "Enter your chat ID to receive Telegram messages."
 msgstr "Hatama ita-nia ID chat atu simu mensajen Telegram."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/forms.py:61
 #: notifications/templates/notifications/notifications.html:85
 msgid "Telegram is not set up on this server yet."
 msgstr "Telegram seidauk prepara iha servidor ne'e."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:8
 msgid "In the app"
 msgstr "Iha aplikasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:10 notifications/models.py:68
 msgid "Telegram"
 msgstr "Telegram"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:14
 msgid "Pending"
 msgstr "Sei hein"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:16 reports/models.py:22
 msgid "Failed"
 msgstr "Falha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:24
 msgid "recipient"
 msgstr "destinatáriu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:26
 msgid "channel"
 msgstr "kanál"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:28
 msgid "title key"
 msgstr "xave títulu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:29
 msgid "message parameters"
 msgstr "parámetru mensajen"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:30
 msgid "link"
 msgstr "ligasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:31 reports/models.py:31
 msgid "language"
 msgstr "lian"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:35
 msgid "sent at"
 msgstr "haruka iha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:36
 msgid "read at"
 msgstr "lee iha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:39
 msgid "attempts"
 msgstr "tentativa"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:40
 msgid "last error"
 msgstr "erru ikus"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:44
 msgid "notification"
 msgstr "notifikasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:45
 msgid "notifications"
 msgstr "notifikasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:63 users/models.py:27
 msgid "user"
 msgstr "uza-na'in"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:66
 msgid "email"
 msgstr "email"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:66
 msgid "Send a copy to the email address on the account."
 msgstr "Haruka kopia ba endereçu email iha konta."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:70
 msgid "A number, for example 123456789."
 msgstr "Numeru, ezemplu 123456789."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:74
 msgid "notification preference"
 msgstr "preferénsia notifikasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/models.py:75
 msgid "notification preferences"
 msgstr "preferénsia notifikasaun sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/templates/notifications/notifications.html:7
 msgid "NOTIFICATIONS"
 msgstr "NOTIFIKASAUN"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/templates/notifications/notifications.html:13
 #, python-format
 msgid "Unread: %(unread)s"
 msgstr "Seidauk lee: %(unread)s"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/templates/notifications/notifications.html:15
 msgid "Settings"
 msgstr "Konfigurasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/templates/notifications/notifications.html:19
 msgid "Mark all as read"
 msgstr "Marka hotu lee ona"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/templates/notifications/notifications.html:29
 msgid "Notification"
 msgstr "Notifikasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/templates/notifications/notifications.html:30
 msgid "Time"
 msgstr "Oras"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/templates/notifications/notifications.html:39
 msgid "Read"
 msgstr "Lee ona"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/templates/notifications/notifications.html:41
 msgid "New"
 msgstr "Foun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/templates/notifications/notifications.html:76
 msgid "Where to receive notifications"
 msgstr "Iha ne'ebé atu simu notifikasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/templates/notifications/notifications.html:77
 msgid "All notifications"
 msgstr "Notifikasaun hotu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/templates/notifications/notifications.html:80
 msgid ""
-"Notifications always appear in the app. Choose whether to also get a copy by"
-" email or Telegram."
+"Notifications always appear in the app. Choose whether to also get a copy by "
+"email or Telegram."
 msgstr ""
 "Notifikasaun sempre hatudu iha aplikasaun. Hili se mos atu simu kopia liu-"
 "husi email ka Telegram."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/templates/notifications/notifications.html:82
 msgid "Your account has no email address yet, so email is not available."
 msgstr "Konta ita-nia seidauk iha endereçu email, entaun email la disponivel."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/views.py:65
 msgid "Your notification settings were saved."
 msgstr "Konfigurasaun notifikasaun ita-nian salva ona."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: notifications/views.py:75
 msgid "Notification settings"
 msgstr "Konfigurasaun notifikasaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/catalog.py:111
 msgid "Unusual hours"
 msgstr "Oras ne'ebé la normal"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/catalog.py:135 reports/models.py:10
 msgid "Maintenance work orders"
 msgstr "Ordem serbisu manutensaun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/catalog.py:137 reports/catalog.py:141
 msgid "Work orders"
 msgstr "Ordem serbisu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/catalog.py:138
 msgid "Created"
 msgstr "Kria iha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/forms.py:19 reports/templates/reports/reports.html:26
 msgid "Report"
 msgstr "Relatóriu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/forms.py:20 reports/templates/reports/reports.html:28
 msgid "Format"
 msgstr "Formatu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/forms.py:21 reports/templates/reports/reports.html:29
 msgid "Language"
 msgstr "Lian"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/forms.py:29
 msgid "Used by the energy report."
 msgstr "Uza ba relatóriu enerjia."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/forms.py:55
 msgid "Make report"
 msgstr "Halo relatóriu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/forms.py:63
 msgid "Your role cannot request this report."
 msgstr "Ita-nia papél la bele pede relatóriu ne'e."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/forms.py:66
 msgid "The end date must be on or after the start date."
 msgstr "Data remata tenke iha ka depois de data hahu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/forms.py:68
 msgid "The period can be at most one year."
 msgstr "Períodu maksimu tinan ida deit."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/models.py:14
 msgid "PDF"
 msgstr "PDF"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/models.py:15
 msgid "Excel"
 msgstr "Excel"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/models.py:19
 msgid "Queued"
 msgstr "Hein atu halo"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/models.py:29
 msgid "report"
 msgstr "relatóriu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/models.py:30
 msgid "format"
 msgstr "formatu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/models.py:33
 msgid "parameters"
 msgstr "parámetru"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/models.py:36
 msgid "file"
 msgstr "ficheiru"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/models.py:37
 msgid "error"
 msgstr "erru"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/models.py:39
 msgid "finished at"
 msgstr "remata iha"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/models.py:43
 msgid "export job"
 msgstr "serbisu esporta"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/models.py:44
 msgid "export jobs"
 msgstr "serbisu esporta sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/render.py:58
 #, python-format
 msgid "Page %(number)d"
 msgstr "Pájina %(number)d"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/render.py:72
 msgid "No data for this period."
 msgstr "Laiha dadus ba períodu ne'e."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/templates/reports/reports.html:7
 msgid "REPORTS"
 msgstr "RELATÓRIU"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/templates/reports/reports.html:11
 msgid "Make a report"
 msgstr "Halo relatóriu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/templates/reports/reports.html:14
 msgid ""
-"Dates are local time, both days included. Files are kept for a limited time,"
-" then removed."
+"Dates are local time, both days included. Files are kept for a limited time, "
+"then removed."
 msgstr ""
 "Data hanesan oras lokal, loron rua inklui. Ficheiru manten ba tempu "
 "limitadu, depois hamoos."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/templates/reports/reports.html:19
 msgid "Your reports"
 msgstr "Relatóriu ita-nian"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/templates/reports/reports.html:27
 msgid "Period"
 msgstr "Períodu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/templates/reports/reports.html:31
 msgid "File"
 msgstr "Ficheiru"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/templates/reports/reports.html:45
 msgid "Download"
 msgstr "Hasai"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/templates/reports/reports.html:47
 msgid "Removed after the retention period."
 msgstr "Hamoos depois períodu retensaun."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/templates/reports/reports.html:52
 msgid "No reports yet."
 msgstr "Seidauk iha relatóriu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/views.py:51
 msgid "The report is ready to download."
 msgstr "Relatóriu prontu ona atu hasai."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: reports/views.py:53
 msgid ""
 "The report could not be made. Try a shorter period or contact the "
@@ -2341,78 +2840,97 @@ msgid ""
 msgstr ""
 "Relatóriu la bele halo. Tenta períodu badak liu ka kontaktu administradór."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: simulator/apps.py:8
 msgid "Device simulator"
 msgstr "Simulador perangkat"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: smec/settings.py:156
 msgid "Tetun"
 msgstr "Tetun"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: smec/settings.py:157
 msgid "Bahasa Indonesia"
 msgstr "Bahasa Indonesia"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: smec/settings.py:158
 msgid "English"
 msgstr "Ingles"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: smec/settings.py:159
 msgid "Português"
 msgstr "Português"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: users/apps.py:8
 msgid "Users"
 msgstr "Uza-na'in"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: users/forms.py:12
 msgid "Please enter a correct username and password."
 msgstr "Favor hatama uza-na'in no pasaword ne'ebé loos."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: users/forms.py:13
 msgid "This account is inactive."
 msgstr "Kontas ne'e la aktivu."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: users/forms.py:18
 msgid "Username"
 msgstr "Uza-na'in"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: users/forms.py:19
 msgid "Password"
 msgstr "Pasaword"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: users/models.py:7
 msgid "Administrator"
 msgstr "Administradór"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: users/models.py:8
 msgid "Manager"
 msgstr "Jerente"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: users/models.py:10
 msgid "Operator"
 msgstr "Operadór"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: users/models.py:16
 msgid "role"
 msgstr "papél"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: users/models.py:19
 msgid "preferred language"
 msgstr "lian preferidu"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: users/models.py:23
 msgid "Language used across the interface after login."
 msgstr "Lian ne'ebé uza iha interfaz tomak depois de tama sistema."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: users/models.py:28
 msgid "users"
 msgstr "uza-na'in sira"
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: users/templates/auth/change_password_done.html:4
 msgid "Your password was changed."
 msgstr "Pasaword ita-nia troka ona."
 
+# REVIEW: draft Tetun translation, pending native-speaker review
 #: users/views.py:15
 msgid "Too many failed sign-in attempts. Try again in 15 minutes."
 msgstr "Tentativa login falla barak liu. Koko fali oras 15 nia laran."

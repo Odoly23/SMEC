@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 15:46+0900\n"
+"POT-Creation-Date: 2026-12-23 15:54+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: en\n"
@@ -164,11 +164,11 @@ msgstr "Filter"
 
 #: ai/templates/ai/analysis.html:30
 msgid ""
-"An hour is unusual when its energy is far from the same hour in the previous"
-" 4 weeks. The score is how many typical deviations it is away."
+"An hour is unusual when its energy is far from the same hour in the previous "
+"4 weeks. The score is how many typical deviations it is away."
 msgstr ""
-"An hour is unusual when its energy is far from the same hour in the previous"
-" 4 weeks. The score is how many typical deviations it is away."
+"An hour is unusual when its energy is far from the same hour in the previous "
+"4 weeks. The score is how many typical deviations it is away."
 
 #: ai/templates/ai/analysis.html:35 monitoring/models.py:49
 #: reports/catalog.py:109
@@ -180,7 +180,7 @@ msgstr "Hour"
 #: iot/templates/iot/device_detail.html:25
 #: iot/templates/iot/device_list.html:37
 #: maintenance/templates/maintenance/work_orders.html:34
-#: maintenance/templates/maintenance/work_orders.html:86
+#: maintenance/templates/maintenance/work_orders.html:85
 #: monitoring/templates/monitoring/energy.html:53
 #: monitoring/templates/monitoring/monitoring.html:66 monitoring/views.py:115
 #: reports/catalog.py:82 reports/catalog.py:109 reports/catalog.py:138
@@ -444,11 +444,11 @@ msgstr "Simulation only."
 
 #: control/templates/control/control.html:13
 msgid ""
-"An approved command changes the machine status in SMEC. No signal is sent to"
-" the equipment."
+"An approved command changes the machine status in SMEC. No signal is sent to "
+"the equipment."
 msgstr ""
-"An approved command changes the machine status in SMEC. No signal is sent to"
-" the equipment."
+"An approved command changes the machine status in SMEC. No signal is sent to "
+"the equipment."
 
 #: control/templates/control/control.html:18
 msgid "Request a command"
@@ -667,11 +667,11 @@ msgstr "control allowed"
 
 #: iot/models.py:102
 msgid ""
-"Administrators only. Approved commands may then change this machine's status"
-" in SMEC."
+"Administrators only. Approved commands may then change this machine's status "
+"in SMEC."
 msgstr ""
-"Administrators only. Approved commands may then change this machine's status"
-" in SMEC."
+"Administrators only. Approved commands may then change this machine's status "
+"in SMEC."
 
 #: iot/models.py:106 locations/models.py:27 locations/models.py:52
 #: machines/models.py:67 maintenance/models.py:58
@@ -768,11 +768,9 @@ msgstr "Delete device"
 #: iot/templates/iot/device_confirm_delete.html:8
 #, python-format
 msgid ""
-"Are you sure you want to delete the device “%(name)s”? This cannot be "
-"undone."
+"Are you sure you want to delete the device “%(name)s”? This cannot be undone."
 msgstr ""
-"Are you sure you want to delete the device “%(name)s”? This cannot be "
-"undone."
+"Are you sure you want to delete the device “%(name)s”? This cannot be undone."
 
 #: iot/templates/iot/device_confirm_delete.html:11
 #: iot/templates/iot/device_detail.html:16
@@ -788,16 +786,10 @@ msgid "Delete"
 msgstr "Delete"
 
 #: iot/templates/iot/device_confirm_delete.html:12
-#: iot/templates/iot/device_form.html:16
 #: iot/templates/iot/sensor_confirm_delete.html:12
-#: iot/templates/iot/sensor_form.html:17
 #: locations/templates/locations/building_confirm_delete.html:12
-#: locations/templates/locations/building_form.html:17
 #: locations/templates/locations/location_confirm_delete.html:12
-#: locations/templates/locations/location_form.html:9
-#: machines/templates/machines/machine_confirm_delete.html:12
-#: machines/templates/machines/machine_form.html:16
-#: maintenance/templates/maintenance/work_orders.html:72
+#: machines/templates/machines/machine_confirm_delete.html:12 main/forms.py:22
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -818,7 +810,7 @@ msgstr "Breadcrumb"
 #: locations/templates/locations/location_list.html:46
 #: machines/templates/machines/machine_detail.html:15
 #: machines/templates/machines/machine_list.html:62
-#: maintenance/templates/maintenance/work_orders.html:81
+#: maintenance/templates/maintenance/work_orders.html:80
 msgid "Edit"
 msgstr "Edit"
 
@@ -964,11 +956,9 @@ msgstr "No devices yet. Register the first one."
 #: iot/templates/iot/sensor_confirm_delete.html:8
 #, python-format
 msgid ""
-"Are you sure you want to delete the sensor “%(name)s”? This cannot be "
-"undone."
+"Are you sure you want to delete the sensor “%(name)s”? This cannot be undone."
 msgstr ""
-"Are you sure you want to delete the sensor “%(name)s”? This cannot be "
-"undone."
+"Are you sure you want to delete the sensor “%(name)s”? This cannot be undone."
 
 #: iot/views.py:102
 msgid "Device updated successfully."
@@ -1097,8 +1087,7 @@ msgstr "Time zone"
 msgid "Buildings"
 msgstr "Buildings"
 
-#: locations/templates/locations/location_detail.html:31
-#: locations/views.py:120
+#: locations/templates/locations/location_detail.html:31 locations/views.py:120
 msgid "New building"
 msgstr "New building"
 
@@ -1363,9 +1352,14 @@ msgstr "Machine “%(name)s” was deleted."
 msgid "Main"
 msgstr "Main"
 
-#: main/forms.py:9
+#: main/forms.py:16
 msgid "Save"
 msgstr "Save"
+
+#: main/forms.py:29 main/templates/home/home.html:21
+#: main/templates/main/navbar.html:70 users/templates/auth/login.html:6
+msgid "Log in"
+msgstr "Log in"
 
 #: main/templates/home/403.html:5
 msgid "You do not have permission to view this page."
@@ -1401,11 +1395,6 @@ msgstr "Smart Energy Monitoring and Control System"
 #: main/templates/home/home.html:17 main/templates/main/navbar.html:5
 msgid "SMEC logo"
 msgstr "SMEC logo"
-
-#: main/templates/home/home.html:21 main/templates/main/navbar.html:70
-#: users/forms.py:28 users/templates/auth/login.html:6
-msgid "Log in"
-msgstr "Log in"
 
 #: main/templates/home/home.html:31
 msgid "Overview"
@@ -1491,7 +1480,7 @@ msgid "See all notifications"
 msgstr "See all notifications"
 
 #: main/templates/main/navbar.html:60
-#: users/templates/auth/change_password.html:6
+#: users/templates/auth/change_password.html:7
 msgid "Change password"
 msgstr "Change password"
 
@@ -1505,8 +1494,8 @@ msgstr "Unsupported language."
 
 #: maintenance/forms.py:21
 #: maintenance/templates/maintenance/work_orders.html:37
-#: maintenance/templates/maintenance/work_orders.html:90
-#: reports/catalog.py:138 users/models.py:9
+#: maintenance/templates/maintenance/work_orders.html:89 reports/catalog.py:138
+#: users/models.py:9
 msgid "Technician"
 msgstr "Technician"
 
@@ -1587,26 +1576,22 @@ msgstr "MAINTENANCE"
 msgid "New work order"
 msgstr "New work order"
 
-#: maintenance/templates/maintenance/work_orders.html:33
-#: reports/catalog.py:138
+#: maintenance/templates/maintenance/work_orders.html:33 reports/catalog.py:138
 msgid "Title"
 msgstr "Title"
 
 #: maintenance/templates/maintenance/work_orders.html:35
-#: maintenance/templates/maintenance/work_orders.html:88
-#: reports/catalog.py:138
+#: maintenance/templates/maintenance/work_orders.html:87 reports/catalog.py:138
 msgid "Priority"
 msgstr "Priority"
 
 #: maintenance/templates/maintenance/work_orders.html:38
-#: maintenance/templates/maintenance/work_orders.html:92
-#: reports/catalog.py:139
+#: maintenance/templates/maintenance/work_orders.html:91 reports/catalog.py:139
 msgid "Scheduled for"
 msgstr "Scheduled for"
 
 #: maintenance/templates/maintenance/work_orders.html:47
-#: maintenance/templates/maintenance/work_orders.html:79
-#: reports/catalog.py:141
+#: maintenance/templates/maintenance/work_orders.html:78 reports/catalog.py:141
 msgid "Overdue"
 msgstr "Overdue"
 
@@ -1614,24 +1599,23 @@ msgstr "Overdue"
 msgid "No work orders yet."
 msgstr "No work orders yet."
 
-#: maintenance/templates/maintenance/work_orders.html:94
-#: reports/catalog.py:139
+#: maintenance/templates/maintenance/work_orders.html:93 reports/catalog.py:139
 msgid "Completed at"
 msgstr "Completed at"
 
-#: maintenance/templates/maintenance/work_orders.html:96
+#: maintenance/templates/maintenance/work_orders.html:95
 msgid "Description"
 msgstr "Description"
 
-#: maintenance/templates/maintenance/work_orders.html:103
+#: maintenance/templates/maintenance/work_orders.html:102
 msgid "Change status"
 msgstr "Change status"
 
-#: maintenance/templates/maintenance/work_orders.html:107
+#: maintenance/templates/maintenance/work_orders.html:106
 msgid "Update"
 msgstr "Update"
 
-#: maintenance/templates/maintenance/work_orders.html:112
+#: maintenance/templates/maintenance/work_orders.html:111
 msgid "Back to the list"
 msgstr "Back to the list"
 
@@ -1992,11 +1976,11 @@ msgstr "“%(title)s” on %(machine)s is done."
 #: notifications/catalog.py:26
 #, python-format
 msgid ""
-"%(user)s asked for “%(command)s” on %(machine)s (device %(device)s). Approve"
-" or reject it."
+"%(user)s asked for “%(command)s” on %(machine)s (device %(device)s). Approve "
+"or reject it."
 msgstr ""
-"%(user)s asked for “%(command)s” on %(machine)s (device %(device)s). Approve"
-" or reject it."
+"%(user)s asked for “%(command)s” on %(machine)s (device %(device)s). Approve "
+"or reject it."
 
 #: notifications/catalog.py:27
 #, python-format
@@ -2176,11 +2160,11 @@ msgstr "All notifications"
 
 #: notifications/templates/notifications/notifications.html:80
 msgid ""
-"Notifications always appear in the app. Choose whether to also get a copy by"
-" email or Telegram."
+"Notifications always appear in the app. Choose whether to also get a copy by "
+"email or Telegram."
 msgstr ""
-"Notifications always appear in the app. Choose whether to also get a copy by"
-" email or Telegram."
+"Notifications always appear in the app. Choose whether to also get a copy by "
+"email or Telegram."
 
 #: notifications/templates/notifications/notifications.html:82
 msgid "Your account has no email address yet, so email is not available."
@@ -2305,11 +2289,11 @@ msgstr "Make a report"
 
 #: reports/templates/reports/reports.html:14
 msgid ""
-"Dates are local time, both days included. Files are kept for a limited time,"
-" then removed."
+"Dates are local time, both days included. Files are kept for a limited time, "
+"then removed."
 msgstr ""
-"Dates are local time, both days included. Files are kept for a limited time,"
-" then removed."
+"Dates are local time, both days included. Files are kept for a limited time, "
+"then removed."
 
 #: reports/templates/reports/reports.html:19
 msgid "Your reports"

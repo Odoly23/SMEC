@@ -4,7 +4,7 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 
 from machines.models import Machine
-from main.forms import save_button
+from main.forms import form_footer
 from users.models import Role, User
 
 from .models import WorkOrder
@@ -47,5 +47,5 @@ class WorkOrderForm(forms.ModelForm):
                 Column("description", css_class="form-group col-md-12 mb-0"),
                 css_class="form-row",
             ),
-            save_button(),
+            form_footer(),
         )

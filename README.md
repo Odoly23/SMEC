@@ -2,13 +2,19 @@
 
 Django project for monitoring and controlling electricity consumption.
 
-> **Status:** foundation, locations, machines, IoT devices, monitoring, simulator, notifications, and physical device integration (HTTP, MQTT, Modbus TCP), live charts over WebSocket, and energy totals with data retention. Django configuration, MySQL, four-language setup
-> (Tetun default), language switcher, Bootstrap 4 layout based on the owner's template,
-> login, locations/buildings, machines, IoT devices, monitoring, simulator, notifications, physical device integration, live charts, and energy totals. AI and reports are not built yet. See `docs/DEVELOPMENT_PROGRESS.md`.
+> **Status:** all planned phases (0 to 22) are built, except Phase 6 (JWT API), which was
+> deliberately postponed. Covered: login and roles, locations and buildings, machines,
+> IoT devices and sensors, monitoring and energy totals, AI anomaly detection and
+> forecasts, notifications (in-app, email, Telegram), maintenance work orders, simulated
+> control with approval, PDF and Excel reports, live charts over WebSocket, physical device
+> integration (HTTP, MQTT, Modbus TCP), security hardening, and production deployment
+> files. Open decisions are listed in `docs/DEVELOPMENT_PROGRESS.md`.
 
 ## Production
 
-See `docs/PRODUCTION.md` for Gunicorn, Nginx, HTTPS, environment variables, and how devices send readings.
+See `docs/PRODUCTION.md` for the step-by-step guide (HTTPS, Redis, environment variables,
+how devices send readings). The service files, Nginx site, cron schedule, and install and
+update scripts are in `deploy/`. The web server is Daphne, behind Nginx.
 
 ## Project structure
 
@@ -21,7 +27,13 @@ machines/      machines per building: type, power, status, technicians
 iot/           IoT devices and sensors; device keys stored as hashes
 monitoring/    readings API for devices, monitoring pages, chart data, CSV export
 simulator/     simulated device that sends readings through the real device API
-notifications/ in-app notifications, navbar bell, offline device check
+notifications/ in-app, email, and Telegram notifications; preferences; navbar bell; offline device check
+ai/           anomaly detection and 24-hour forecasts (standard library only)
+maintenance/  work orders: priority, status moves, assignment, overdue flag
+control/      simulated start, stop, and reset requests; approval by another user
+reports/      PDF and Excel reports in four languages; private files outside media
+deploy/       systemd units, cron schedule, Nginx site, install.sh and update.sh
+docs/         progress, schema, production guide, glossary, project context
   templates/main/   layout.html, navbar.html, language_switcher.html
   templates/home/   home.html, 403.html, 404.html, 500.html
   static/main/      Bootstrap 4, jQuery, Font Awesome 4, logo, main.css, app.js
@@ -29,7 +41,7 @@ locale/        translation catalogs (tet, id, en, pt)
 docs/          project documentation
 ```
 
-Frontend: Bootstrap 4 (owner decision), jQuery, Font Awesome 4.7.
+Frontend: Bootstrap 4 (owner decision), jQuery, Font Awesome 4.7. Forms use django-crispy-forms with the Bootstrap 4 pack.
 
 ## Requirements
 
@@ -126,14 +138,12 @@ After translating, commit the `.po` and `.mo` files together.
 ```bash
 python manage.py check
 python manage.py makemigrations --check --dry-run
-python manage.py test main users
+python manage.py test main users locations machines iot monitoring simulator notifications ai maintenance control reports --noinput
 ```
 
-Tests use MySQL, not SQLite, so MySQL-specific behavior is exercised.
-
-```bash
-python manage.py test main users
-```
+Tests use MySQL, not SQLite, so MySQL-specific behavior is exercised. Tests that check
+English text set the user's language to English; the default language is Tetun.
+`main/test_docs.py` fails when the documentation and the code disagree.
 
 ## Security notes
 

@@ -5,7 +5,7 @@ from django.urls import reverse
 from django.utils.translation import gettext, gettext_lazy as _
 
 from iot.models import Device
-from main.forms import save_button
+from main.forms import form_footer
 
 from .models import Command
 from .rules import RESULT_TEXT, check
@@ -38,7 +38,7 @@ class ControlRequestForm(forms.Form):
                 Column("reason", css_class="form-group col-md-12 mb-0"),
                 css_class="form-row",
             ),
-            save_button(_("Send for approval"), css_class="btn btn-primary"),
+            form_footer(_("Send for approval"), cancel=False),
         )
 
     def clean(self):

@@ -7,7 +7,7 @@ from django.conf import settings
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
-from main.forms import save_button
+from main.forms import form_footer
 
 from .models import NotificationPreference
 
@@ -41,7 +41,7 @@ class NotificationPreferenceForm(forms.ModelForm):
                 Column("telegram_chat_id", css_class="form-group col-md-6 mb-0"),
                 css_class="form-row",
             ),
-            save_button(),
+            form_footer(cancel=False),
         )
 
     def clean_telegram_chat_id(self):

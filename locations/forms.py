@@ -3,7 +3,7 @@ from crispy_forms.layout import Column, Layout, Row
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from main.forms import save_button
+from main.forms import form_footer
 
 from .models import Building, Location
 
@@ -32,7 +32,7 @@ class LocationForm(forms.ModelForm):
                 Column("is_active", css_class="form-group col-md-12 mb-0"),
                 css_class="form-row",
             ),
-            save_button(),
+            form_footer(),
         )
 
 
@@ -59,7 +59,7 @@ class BuildingForm(forms.ModelForm):
                 Column("is_active", css_class="form-group col-md-12 mb-0"),
                 css_class="form-row",
             ),
-            save_button(),
+            form_footer(),
         )
 
     def clean_code(self):

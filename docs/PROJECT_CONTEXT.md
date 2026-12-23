@@ -21,23 +21,16 @@ Sistem menerima data dari perangkat IoT dan sensor, menghitung konsumsi energi,
 menampilkan dashboard real-time, mendeteksi anomali dan membuat prediksi dengan AI,
 mengirim notifikasi, mengelola pemeliharaan, serta menyediakan laporan PDF dan Excel.
 
-## 2. Status repository (Phase 0 dan Phase 1)
+## 2. Status repository (Phase 22)
 
-Hasil analisis repository `Odoly23/SMEC` pada 2026-12-23:
+- Repository berisi proyek Django lengkap. Struktur ada di `README.md`, status tiap fase di `docs/DEVELOPMENT_PROGRESS.md`.
+- Fase 0–22 sudah dikerjakan, kecuali Fase 6 (JWT), yang sengaja ditunda.
+- Skema database sesuai model dan dicek oleh `main/test_docs.py`.
+- Panduan produksi dan berkas deployment ada di `docs/PRODUCTION.md` dan `deploy/`.
 
-- Repository terhubung dan dapat diakses, tetapi **kosong**: tidak ada branch, commit,
-  maupun file.
-- Default branch yang tercatat (`main`) belum ada.
-- Branch kerja `claude/elegant-lamport-k04v1m` belum ada di remote.
-- Tidak ada proyek Django, model, view, URL, template, static file, migrasi,
-  atau file API yang bisa dianalisis.
-- Karena itu **struktur folder yang sudah ada belum bisa diikuti**. Struktur di
-  dokumen ini bersifat usulan dan belum disetujui.
+Analisis awal (Phase 0 dan 1) mencatat repository kosong. Catatan itu sudah tidak berlaku.
 
-Konsekuensi: dokumen ini tidak menyatakan adanya fitur yang sudah berjalan.
-Setiap item di roadmap berstatus "belum dimulai" sampai kode dan verifikasinya
-di-commit.
-
+---
 ## 2a. Identitas visual (logo)
 
 Logo diunggah pemilik (Funan Santalum, "Since 2019"; cap merah dengan bunga merah dan daun hijau).
@@ -121,12 +114,10 @@ Hak akses per peran akan dirinci di Phase 5.
 
 ## 8. Pertanyaan terbuka
 
-1. Apakah proyek Django yang sudah ada akan diunggah ke repository? Jika ya, dokumen
-   ini dan struktur folder akan disesuaikan dengan proyek tersebut.
-2. Jika belum ada proyek, apakah kerangka Django baru boleh dibuat dengan struktur
-   usulan di `DATABASE_SCHEMA.md` dan roadmap di `DEVELOPMENT_PROGRESS.md`?
+1. *Dijawab: proyek sudah ada di repository dan struktur folder mengikuti `README.md`.*
+2. *Dijawab: kerangka Django dibuat dan dikerjakan sampai Phase 22.*
 3. Pustaka AI mana yang diizinkan (misalnya scikit-learn atau statsmodels)? *Dijawab di Phase 16: belum memakai pustaka tambahan; metode statistik sederhana dulu.*
-4. Perangkat IoT dan meter energi apa yang akan dipakai (protokol MQTT, HTTP, Modbus)?
+4. Perangkat IoT dan meter energi apa yang akan dipakai (protokol MQTT, HTTP, Modbus)? *Dijawab: ketiganya didukung (Phase 10 dan 13).*
 5. Apakah repository boleh tetap publik? Karena repository ini publik, pastikan tidak
    ada data sensitif yang di-commit.
 6. Siapa penutur asli Tetun yang bisa meninjau glosarium?

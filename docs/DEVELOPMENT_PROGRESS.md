@@ -15,14 +15,14 @@ Legenda status: `selesai` · `berjalan` · `diblokir` · `belum dimulai`
 | 2 | Konfigurasi Django, MySQL, dan variabel lingkungan | selesai | `smec/settings.py`, `.env.example`; diuji di MariaDB 10.11 |
 | 3 | Multibahasa dengan Tetun INL sebagai default | selesai | Empat katalog, middleware, pemilih bahasa, 27 test; terjemahan Tetun masih draf |
 | 4 | Autentikasi Django Allauth | berjalan | Login, logout, dan ganti kata sandi memakai view bawaan Django; Allauth belum dipasang |
-| 5 | Peran dan izin | belum dimulai | |
+| 5 | Peran dan izin | berjalan | Empat peran dipakai di semua modul lewat `HasRole` dan `allowed_users`; antarmuka untuk mengubah peran pengguna belum ada (dilakukan lewat admin Django) |
 | 6 | REST API dengan autentikasi JWT | belum dimulai | |
 | 7 | Dashboard Bootstrap 4 multibahasa | berjalan | Layout dari template pemilik, navbar, beranda, halaman error; widget belum ada |
 | 8 | Lokasi, gedung, dan ruang | berjalan | Model `Location` dan `Building` dengan CRUD, pencarian, validasi zona waktu dan kode gedung unik per lokasi, 47 test |
 | 9 | Manajemen mesin | berjalan | Model `Machine` (tipe, daya, status, teknisi penanggung jawab) dengan CRUD, filter lokasi dan status, pencarian, dan perlindungan hapus gedung; status masih diatur manual |
 | 10 | Manajemen perangkat IoT dan sensor | berjalan | Model `Device` dan `Sensor`, kunci perangkat hanya disimpan sebagai hash dan ditampilkan sekali, protokol HTTP dipilih; 93 test |
 | 11 | API monitoring konsumsi listrik | berjalan | Endpoint pembacaan perangkat dengan kunci, halaman monitoring dengan if/else (daftar dan sensor), grafik Highcharts, ekspor CSV; 118 test |
-| 12 | Simulator perangkat keras | belum dimulai | |
+| 12 | Simulator perangkat keras | berjalan | Aplikasi `simulator` dengan profil normal, peak, dan fault; mengirim lewat API perangkat yang sama dengan perangkat asli; notifikasi dalam aplikasi |
 | 13 | Integrasi perangkat fisik | berjalan | Protokol MQTT (listener dengan ACL broker) dan Modbus TCP (poller); satu jalur ingest untuk semua protokol; diuji dengan Mosquitto dan server Modbus simulasi; 171 test |
 | 14 | Monitoring real-time dengan WebSocket (Django Channels) | berjalan | Grafik sensor menerima titik baru lewat WebSocket (`/ws/monitoring/sensor/<id>/`), dengan Redis sebagai channel layer; diuji lintas proses (poller Modbus ke browser); 177 test |
 | 15 | Perhitungan konsumsi energi | berjalan | Konsumsi per mesin per jam, hari, dan bulan (dari sensor energi atau daya); halaman dan API konsumsi; retensi pembacaan mentah; 193 test |
@@ -32,7 +32,7 @@ Legenda status: `selesai` · `berjalan` · `diblokir` · `belum dimulai`
 | 19 | Laporan PDF dan Excel multibahasa | berjalan | Laporan PDF dan Excel untuk energi per mesin, jam tidak biasa, dan perintah kerja; empat bahasa; unduhan dengan pemeriksaan izin; file di luar folder media; pembersihan terjadwal; 282 test |
 | 20 | Keamanan, performa, dan test otomatis | berjalan | Pembatasan peran untuk data aset (sebelumnya terbuka untuk semua pengguna masuk); pembatasan percobaan login; test keamanan untuk semua URL; test performa daftar; cache bersama lewat Redis |
 | 21 | Konfigurasi deployment produksi | berjalan | Skrip pemasangan dan pembaruan, unit systemd untuk web, MQTT, dan Modbus, jadwal cron, konfigurasi Nginx, dan test untuk berkas deployment; form memakai crispy-forms |
-| 22 | Dokumentasi lengkap dan verifikasi akhir | belum dimulai | |
+| 22 | Dokumentasi lengkap dan verifikasi akhir | berjalan | README, panduan produksi, skema, dan progres diperbarui; `main/test_docs.py` memeriksa dokumen terhadap kode; test peran dan pemeriksaan semua halaman |
 
 Urutan fase mengikuti spesifikasi terbaru dan menggantikan penomoran sebelumnya.
 
@@ -112,7 +112,17 @@ pengujian browser dilihat langsung (screenshot desktop dan mobile).
   `views.py` tiap aplikasi, `users/urls.py`, `report/api/*.py`, `requirements.txt`, dan tiga
   template yang hilang (atau konfirmasi tidak dipakai).
 
-## Pengerjaan terbaru: deployment produksi (Phase 21)
+## Pengerjaan terbaru: dokumentasi dan verifikasi akhir (Phase 22)
+
+- **Dokumen dicocokkan dengan kode.** Lima tabel dan kolom di `DATABASE_SCHEMA.md` memakai nama lama (`accounts_*`, `maintenance_work_order`, `control_command`, `reports_export_job`) dan dua kolom yang tidak ada. Sudah diperbaiki. Tujuh variabel lingkungan yang dipakai kode belum ada di `.env.example`. Sudah ditambahkan.
+- **Status fase.** Fase 5 dan 12 masih tertulis "belum dimulai" padahal sudah dipakai. Fase 22 juga. Sekarang tidak ada fase yang kosong, kecuali Fase 6 (JWT), yang memang belum dipasang.
+- **Test dokumen (`main/test_docs.py`).** Membandingkan `.env.example`, `DATABASE_SCHEMA.md`, README, dan `DEVELOPMENT_PROGRESS.md` dengan kode. Test gagal jika ada nama yang tidak sesuai, misalnya tabel yang di-rename atau app baru yang tidak dicatat.
+- **Komentar REVIEW untuk Tetun.** Aturan proyek mewajibkan setiap draft Tetun diberi `REVIEW:`. Ternyata tidak ada satu pun di repository (0 dari 517): komentar yang dibuat sebagai komentar ekstrak hilang saat `makemessages`. Sekarang setiap entri (533) memakai komentar penerjemah `# REVIEW:`, yang tetap ada setelah `makemessages`. `main/test_docs.py` memeriksanya.
+- **Smoke test peran.** `main/test_smoke.py` memastikan setiap peran membuka semua halaman baca yang seharusnya bisa dilihat, dengan status 200.
+- **Tombol form.** Setiap form sekarang punya tombol Simpan dan Batal di kanan bawah. Batal kembali ke halaman sebelumnya di riwayat browser. Form inline di halaman daftar tidak punya Batal.
+- **Ringkasan akhir.** Semua fase 0–22 sudah dikerjakan, kecuali Fase 6 yang sengaja ditunda. Hal yang belum selesai dan keputusan yang masih terbuka ada di bagian "Keputusan yang masih terbuka" di bawah ini.
+
+## Pengerjaan sebelumnya: deployment produksi (Phase 21)
 
 - **Pemasangan dan pembaruan.** `deploy/scripts/install.sh` memasang semuanya untuk pertama kali dan bisa dijalankan ulang. `deploy/scripts/update.sh` menarik commit terbaru (hanya maju), memasang dependensi, migrasi, mengumpulkan static, lalu me-restart service.
 - **Service.** `smec-web` (Daphne), `smec-mqtt`, dan `smec-modbus` berjalan sebagai user `smec`, dengan `NoNewPrivileges`, `PrivateTmp`, dan `ProtectSystem=full`. User `smec` hanya boleh me-restart ketiga service itu (sudoers).
@@ -264,3 +274,17 @@ pengujian browser dilihat langsung (screenshot desktop dan mobile).
    dan Phase 1 (analisis struktur) dilakukan ulang terhadap proyek tersebut.
 2. Phase 4 (Allauth) dan Phase 5 (peran dan izin) berikutnya.
 3. Terjemahan Tetun harus ditinjau penutur asli sebelum rilis.
+
+## Keputusan yang masih terbuka
+
+- **Tinjauan penutur asli Tetun.** Semua terjemahan Tetun masih draf dan diberi komentar `REVIEW:`. Belum ada yang meninjau.
+- **Tarif listrik.** Masih satu tarif global (`ENERGY_TARIFF_USD_PER_KWH`). Tarif per lokasi belum dibuat.
+- **Kontrol fisik.** Perintah kontrol hanya simulasi. Tidak ada perintah yang dikirim ke perangkat sungguhan.
+- **Pengiriman email dan Telegram.** Belum diuji dengan server sungguhan. Telegram ke `api.telegram.org` diblokir dari lingkungan pengembangan.
+- **HSTS.** `DJANGO_HSTS_SECONDS` dan dua opsi subdomain dan preload diatur saat HTTPS sudah teruji (lihat `docs/PRODUCTION.md`).
+- **Lisensi Highcharts.** Gratis untuk penggunaan non-komersial. Untuk penggunaan komersial perlu lisensi.
+- **Akun uji di database pengembangan.** Akun `manager-local`, `tech1`, dan `demo` dibuat hanya untuk pengujian lokal. Hapus sebelum data sungguhan dimasukkan.
+- **Pembatasan login di belakang proxy.** Penghitung memakai alamat proxy. Membaca `X-Forwarded-For` perlu dipercayai secara eksplisit.
+- **Peran dan pengguna.** Belum ada halaman untuk mengelola pengguna dan peran. Dilakukan lewat admin Django.
+- **Pembuatan laporan panjang.** Laporan dibuat langsung saat diminta. Untuk periode yang sangat panjang, sebaiknya dipindahkan ke antrean.
+- **JWT (Fase 6).** Belum dipasang. API yang ada memakai kunci perangkat dan sesi.
