@@ -25,7 +25,7 @@ Legenda status: `selesai` · `berjalan` · `diblokir` · `belum dimulai`
 | 12 | Simulator perangkat keras | belum dimulai | |
 | 13 | Integrasi perangkat fisik | berjalan | Protokol MQTT (listener dengan ACL broker) dan Modbus TCP (poller); satu jalur ingest untuk semua protokol; diuji dengan Mosquitto dan server Modbus simulasi; 171 test |
 | 14 | Monitoring real-time dengan WebSocket (Django Channels) | berjalan | Grafik sensor menerima titik baru lewat WebSocket (`/ws/monitoring/sensor/<id>/`), dengan Redis sebagai channel layer; diuji lintas proses (poller Modbus ke browser); 177 test |
-| 15 | Perhitungan konsumsi energi | belum dimulai | |
+| 15 | Perhitungan konsumsi energi | berjalan | Konsumsi per mesin per jam, hari, dan bulan (dari sensor energi atau daya); halaman dan API konsumsi; retensi pembacaan mentah; 193 test |
 | 16 | Deteksi anomali dan prediksi AI | belum dimulai | |
 | 17 | Notifikasi (email, Telegram, dalam aplikasi) | belum dimulai | |
 | 18 | Pemeliharaan dan simulasi kontrol peralatan yang diotorisasi | belum dimulai | |
@@ -112,7 +112,16 @@ pengujian browser dilihat langsung (screenshot desktop dan mobile).
   `views.py` tiap aplikasi, `users/urls.py`, `report/api/*.py`, `requirements.txt`, dan tiga
   template yang hilang (atau konfirmasi tidak dipakai).
 
-## Pengerjaan terbaru: monitoring real-time (Phase 14)
+## Pengerjaan terbaru: konsumsi energi dan retensi (Phase 15)
+
+- Tabel `monitoring_energy_summary` (sesuai skema): per mesin, per jam, hari, dan bulan. Jam dihitung dari pembacaan, hari dan bulan adalah jumlah jam.
+- Sumber konsumsi: sensor energi (selisih penghitung, reset dihitung sebagai nilai baru) atau sensor daya (kW × waktu, celah > 30 menit tidak dihitung). Jika ada penghitung, daya tidak dipakai, agar tidak dihitung dua kali.
+- `manage.py calculate_energy` (per jam, dihitung ulang 2 hari) dan `manage.py purge_readings` (ringkasan dulu, baru hapus pembacaan mentah yang lebih tua dari `READING_RETENTION_DAYS`).
+- Halaman `/monitoring/energy/` (total kWh, biaya bila tarif diisi, grafik per mesin dan per hari, tabel) dan API `/monitoring/api/energy/`.
+- Verifikasi: 193 test lulus. Dengan data demo, perhitungan dua kali menghasilkan baris yang sama. Halaman energi tampil di browser tanpa error.
+- Keputusan terbuka: partisi MySQL per bulan belum dipakai (penghapusan dibatasi per 5000 baris). Tarif satu harga global, belum per lokasi.
+
+## Pengerjaan sebelumnya: monitoring real-time (Phase 14)
 
 - Channels dengan `smec/asgi.py`. Daphne melayani HTTP dan WebSocket. `runserver` juga memakai Daphne karena `daphne` ada di `INSTALLED_APPS`.
 - Setelah commit, ingest mengirim titik baru ke grup `sensor-<id>` (`monitoring/live.py`). Karena dikirim setelah commit, browser tidak pernah menerima data yang di-rollback.

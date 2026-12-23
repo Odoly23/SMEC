@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 14:35+0900\n"
+"POT-Creation-Date: 2026-12-23 14:43+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: tet\n"
@@ -22,13 +22,14 @@ msgstr "Perangkat IoT"
 
 #: iot/forms.py:20 iot/templates/iot/device_detail.html:25
 #: iot/templates/iot/device_list.html:37
-#: monitoring/templates/monitoring/monitoring.html:64 monitoring/views.py:114
+#: monitoring/templates/monitoring/energy.html:53
+#: monitoring/templates/monitoring/monitoring.html:65 monitoring/views.py:115
 msgid "Machine"
 msgstr "Mesin"
 
 #: iot/forms.py:21 iot/templates/iot/device_detail.html:30
 #: iot/templates/iot/device_list.html:48
-#: monitoring/templates/monitoring/monitoring.html:124
+#: monitoring/templates/monitoring/monitoring.html:125
 msgid "Not installed yet"
 msgstr "Seidauk instala iha"
 
@@ -100,7 +101,7 @@ msgstr "Korente"
 msgid "Active power"
 msgstr "Potênsia ativa"
 
-#: iot/models.py:48
+#: iot/models.py:48 monitoring/templates/monitoring/monitoring.html:51
 msgid "Energy"
 msgstr "Enerjia"
 
@@ -128,7 +129,7 @@ msgstr "tipu perangkat"
 msgid "protocol"
 msgstr "protokolu"
 
-#: iot/models.py:81 machines/models.py:71
+#: iot/models.py:81 machines/models.py:71 monitoring/models.py:61
 msgid "machine"
 msgstr "mesin"
 
@@ -228,7 +229,7 @@ msgid ""
 msgstr ""
 "Valor registu nian hasil husi multiplika ho eskala ne'e antes soma offset."
 
-#: iot/models.py:176 monitoring/models.py:19
+#: iot/models.py:176 monitoring/models.py:20
 msgid "sensor"
 msgstr "sensor"
 
@@ -367,11 +368,11 @@ msgstr "Sensor foun"
 
 #: iot/templates/iot/device_detail.html:57
 #: monitoring/templates/monitoring/monitoring.html:31
-#: monitoring/templates/monitoring/monitoring.html:65 monitoring/views.py:115
+#: monitoring/templates/monitoring/monitoring.html:66 monitoring/views.py:116
 msgid "Sensor type"
 msgstr "Tipu sensor"
 
-#: iot/templates/iot/device_detail.html:58 monitoring/views.py:115
+#: iot/templates/iot/device_detail.html:58 monitoring/views.py:116
 msgid "Unit"
 msgstr "Unidade"
 
@@ -450,8 +451,9 @@ msgstr "Estadu hotu"
 
 #: iot/templates/iot/device_list.html:25
 #: machines/templates/machines/machine_list.html:34
+#: monitoring/templates/monitoring/energy.html:23
 #: monitoring/templates/monitoring/monitoring.html:48
-#: monitoring/templates/monitoring/monitoring.html:158
+#: monitoring/templates/monitoring/monitoring.html:159
 msgid "Filter"
 msgstr "Filtra"
 
@@ -479,8 +481,8 @@ msgstr "Pájina sira"
 #: iot/templates/iot/device_list.html:65
 #: locations/templates/locations/location_list.html:58
 #: machines/templates/machines/machine_list.html:74
-#: monitoring/templates/monitoring/monitoring.html:104
-#: monitoring/templates/monitoring/monitoring.html:204
+#: monitoring/templates/monitoring/monitoring.html:105
+#: monitoring/templates/monitoring/monitoring.html:205
 #: notifications/templates/notifications/notifications.html:61
 msgid "Previous"
 msgstr "Anterior"
@@ -495,8 +497,8 @@ msgstr "Pájina %(page)s husi %(total)s"
 #: iot/templates/iot/device_list.html:69
 #: locations/templates/locations/location_list.html:62
 #: machines/templates/machines/machine_list.html:78
-#: monitoring/templates/monitoring/monitoring.html:108
-#: monitoring/templates/monitoring/monitoring.html:208
+#: monitoring/templates/monitoring/monitoring.html:109
+#: monitoring/templates/monitoring/monitoring.html:209
 #: notifications/templates/notifications/notifications.html:65
 msgid "Next"
 msgstr "Tuir mai"
@@ -731,6 +733,7 @@ msgstr "Mesin"
 
 #: machines/forms.py:21 machines/templates/machines/machine_detail.html:23
 #: machines/templates/machines/machine_list.html:45
+#: monitoring/templates/monitoring/energy.html:54
 msgid "Building"
 msgstr "Prédiu"
 
@@ -832,7 +835,8 @@ msgstr "Ita hakarak hasai mesin “%(name)s” ka? Ida ne'e la bele fila fali."
 
 #: machines/templates/machines/machine_detail.html:21
 #: machines/templates/machines/machine_list.html:16
-#: machines/templates/machines/machine_list.html:45 monitoring/views.py:114
+#: machines/templates/machines/machine_list.html:45
+#: monitoring/templates/monitoring/energy.html:55 monitoring/views.py:115
 msgid "Location"
 msgstr "Lokalizasaun"
 
@@ -1006,15 +1010,15 @@ msgstr "Sai sistema"
 msgid "Unsupported language."
 msgstr "Lian ne'e la sustenta."
 
-#: monitoring/api.py:31
+#: monitoring/api.py:34
 msgid "Invalid device credentials."
 msgstr "Kredensiál perangkat la validu."
 
-#: monitoring/api.py:33
+#: monitoring/api.py:36
 msgid "This device is disabled."
 msgstr "Perangkat ne'e nonaktivu."
 
-#: monitoring/api.py:73
+#: monitoring/api.py:76
 #, python-format
 msgid "Send a list named readings with 1 to %(max)s items."
 msgstr "Haruka lista naran readings ho item 1 to %(max)s."
@@ -1023,41 +1027,101 @@ msgstr "Haruka lista naran readings ho item 1 to %(max)s."
 msgid "No active sensor of this type on this device."
 msgstr "Iha perangkat ne'e la iha sensor aktivu ho tipu ida ne'e."
 
-#: monitoring/models.py:8
+#: monitoring/models.py:9
 msgid "Good"
 msgstr "Di'ak"
 
-#: monitoring/models.py:9
+#: monitoring/models.py:10
 msgid "Suspect"
 msgstr "Duvida"
 
-#: monitoring/models.py:10
+#: monitoring/models.py:11
 msgid "Bad"
 msgstr "Aat"
 
-#: monitoring/models.py:22
+#: monitoring/models.py:23
 msgid "measured at"
 msgstr "oras medisaun"
 
-#: monitoring/models.py:23
+#: monitoring/models.py:24
 msgid "received at"
 msgstr "simu iha"
 
-#: monitoring/models.py:25
+#: monitoring/models.py:26
 msgid "value"
 msgstr "valór"
 
-#: monitoring/models.py:27
+#: monitoring/models.py:28
 msgid "quality"
 msgstr "kualidade"
 
-#: monitoring/models.py:32
+#: monitoring/models.py:33
 msgid "reading"
 msgstr "leitura"
 
-#: monitoring/models.py:33
+#: monitoring/models.py:34
 msgid "readings"
 msgstr "leitura sira"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/models.py:49
+msgid "Hour"
+msgstr "Oras"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/models.py:50 monitoring/templates/monitoring/energy.html:85
+msgid "Day"
+msgstr "Loron"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/models.py:51
+msgid "Month"
+msgstr "Fulan"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/models.py:63
+msgid "period"
+msgstr "períodu"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/models.py:64
+msgid "period start"
+msgstr "hahu períodu"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/models.py:64
+msgid "Start of the period, UTC."
+msgstr "Hahu períodu, UTC."
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/models.py:65
+msgid "energy (kWh)"
+msgstr "enerjia (kWh)"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/models.py:68
+msgid "meter reading (kWh)"
+msgstr "lee kontador (kWh)"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/models.py:70
+msgid "cost (USD)"
+msgstr "custu (USD)"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/models.py:71
+msgid "calculated at"
+msgstr "kalkula iha"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/models.py:75
+msgid "energy summary"
+msgstr "resumu enerjia"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/models.py:76
+msgid "energy summaries"
+msgstr "resumu enerjia sira"
 
 #: monitoring/serializers.py:28
 msgid "Use ISO 8601 with a time zone, for example 2026-12-23T10:00:00Z."
@@ -1067,18 +1131,78 @@ msgstr "Uza ISO 8601 ho zona oras, ezemplu 2026-12-23T10:00:00Z."
 msgid "The measurement time is in the future."
 msgstr "Oras medisaun iha futuru."
 
+#: monitoring/templates/monitoring/energy.html:6
 #: monitoring/templates/monitoring/monitoring.html:6
 #: notifications/templates/notifications/notifications.html:6
 msgid "HOME"
 msgstr "VARANDA"
 
+#: monitoring/templates/monitoring/energy.html:7
 #: monitoring/templates/monitoring/monitoring.html:8
 #: monitoring/templates/monitoring/monitoring.html:11
 msgid "MONITORING"
 msgstr "MONITORIZASAUN"
 
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/templates/monitoring/energy.html:8
+msgid "ENERGY"
+msgstr "ENERJIA"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/templates/monitoring/energy.html:14
+msgid "Energy per machine"
+msgstr "Enerjia kada mesin"
+
+#: monitoring/templates/monitoring/energy.html:15
+#: monitoring/templates/monitoring/monitoring.html:133
+msgid "Readings"
+msgstr "Leitura"
+
+#: monitoring/templates/monitoring/energy.html:19
+#: monitoring/templates/monitoring/monitoring.html:40
+#: monitoring/templates/monitoring/monitoring.html:155
+msgid "From"
+msgstr "Husi"
+
+#: monitoring/templates/monitoring/energy.html:21
+#: monitoring/templates/monitoring/monitoring.html:44
+#: monitoring/templates/monitoring/monitoring.html:157
+msgid "To"
+msgstr "Ba"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/templates/monitoring/energy.html:30
+msgid "Total kWh"
+msgstr "Total kWh"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/templates/monitoring/energy.html:40
+msgid "Total cost (USD)"
+msgstr "Total custu (USD)"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/templates/monitoring/energy.html:56
+#: monitoring/templates/monitoring/energy.html:84
+msgid "Energy (kWh)"
+msgstr "Enerjia (kWh)"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/templates/monitoring/energy.html:57
+msgid "Cost (USD)"
+msgstr "Custu (USD)"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/templates/monitoring/energy.html:71
+msgid "No energy was calculated for this period yet."
+msgstr "Enerjia seidauk kalkula ba períodu ne'e."
+
+#: monitoring/templates/monitoring/energy.html:86
+#: monitoring/templates/monitoring/monitoring.html:223
+msgid "The chart could not be loaded. Try again."
+msgstr "Grafiku la loke. Tenta fali."
+
 #: monitoring/templates/monitoring/monitoring.html:22
-#: monitoring/templates/monitoring/monitoring.html:63 monitoring/views.py:114
+#: monitoring/templates/monitoring/monitoring.html:64 monitoring/views.py:115
 msgid "Device"
 msgstr "Perangkat"
 
@@ -1090,120 +1214,104 @@ msgstr "Perangkat hotu"
 msgid "All sensor types"
 msgstr "Tipu sensor hotu"
 
-#: monitoring/templates/monitoring/monitoring.html:40
-#: monitoring/templates/monitoring/monitoring.html:154
-msgid "From"
-msgstr "Husi"
-
-#: monitoring/templates/monitoring/monitoring.html:44
-#: monitoring/templates/monitoring/monitoring.html:156
-msgid "To"
-msgstr "Ba"
-
-#: monitoring/templates/monitoring/monitoring.html:55
+#: monitoring/templates/monitoring/monitoring.html:56
 #, python-format
 msgid "Readings in range: %(total)s"
 msgstr "Leitura iha períodu ne'e: %(total)s"
 
-#: monitoring/templates/monitoring/monitoring.html:56
-#: monitoring/templates/monitoring/monitoring.html:150
+#: monitoring/templates/monitoring/monitoring.html:57
+#: monitoring/templates/monitoring/monitoring.html:151
 msgid "Export CSV"
 msgstr "Exporta CSV"
 
-#: monitoring/templates/monitoring/monitoring.html:61
+#: monitoring/templates/monitoring/monitoring.html:62
 msgid "No"
 msgstr "Nu"
 
-#: monitoring/templates/monitoring/monitoring.html:62
-#: monitoring/templates/monitoring/monitoring.html:174
+#: monitoring/templates/monitoring/monitoring.html:63
+#: monitoring/templates/monitoring/monitoring.html:175
 msgid "Measured at"
 msgstr "Oras medisaun"
 
-#: monitoring/templates/monitoring/monitoring.html:66
-#: monitoring/templates/monitoring/monitoring.html:175 monitoring/views.py:115
+#: monitoring/templates/monitoring/monitoring.html:67
+#: monitoring/templates/monitoring/monitoring.html:176 monitoring/views.py:116
 msgid "Value"
 msgstr "Valór"
 
-#: monitoring/templates/monitoring/monitoring.html:67
-#: monitoring/templates/monitoring/monitoring.html:176 monitoring/views.py:115
+#: monitoring/templates/monitoring/monitoring.html:68
+#: monitoring/templates/monitoring/monitoring.html:177 monitoring/views.py:116
 msgid "Quality"
 msgstr "Kualidade"
 
-#: monitoring/templates/monitoring/monitoring.html:93
-#: monitoring/templates/monitoring/monitoring.html:197
+#: monitoring/templates/monitoring/monitoring.html:94
+#: monitoring/templates/monitoring/monitoring.html:198
 msgid "No readings in this period."
 msgstr "Laiha leitura iha períodu ne'e."
 
-#: monitoring/templates/monitoring/monitoring.html:103
+#: monitoring/templates/monitoring/monitoring.html:104
 msgid "First"
 msgstr "Dahuluk"
 
-#: monitoring/templates/monitoring/monitoring.html:106
-#: monitoring/templates/monitoring/monitoring.html:206
+#: monitoring/templates/monitoring/monitoring.html:107
+#: monitoring/templates/monitoring/monitoring.html:207
 #: notifications/templates/notifications/notifications.html:63
 #, python-format
 msgid "Page %(number)s of %(total)s."
 msgstr "Pájina %(number)s husi %(total)s."
 
-#: monitoring/templates/monitoring/monitoring.html:109
+#: monitoring/templates/monitoring/monitoring.html:110
 msgid "Last"
 msgstr "Ikus"
 
-#: monitoring/templates/monitoring/monitoring.html:132
-msgid "Readings"
-msgstr "Leitura"
-
-#: monitoring/templates/monitoring/monitoring.html:135
+#: monitoring/templates/monitoring/monitoring.html:136
 msgid "Minimum"
 msgstr "Minimu"
 
-#: monitoring/templates/monitoring/monitoring.html:138
+#: monitoring/templates/monitoring/monitoring.html:139
 msgid "Maximum"
 msgstr "Maximu"
 
-#: monitoring/templates/monitoring/monitoring.html:141
+#: monitoring/templates/monitoring/monitoring.html:142
 msgid "Average"
 msgstr "Média"
 
-#: monitoring/templates/monitoring/monitoring.html:149
+#: monitoring/templates/monitoring/monitoring.html:150
 msgid "Chart"
 msgstr "Grafiku"
 
-#: monitoring/templates/monitoring/monitoring.html:221
+#: monitoring/templates/monitoring/monitoring.html:222
 msgid "Only the first 5000 points are shown. Narrow the dates to see all."
 msgstr "Pontu 5000 dahuluk de'it mak hatudu. Hatuir data atu hare hotu."
 
-#: monitoring/templates/monitoring/monitoring.html:222
-msgid "The chart could not be loaded. Try again."
-msgstr "Grafiku la loke. Tenta fali."
-
-#. REVIEW: draft Tetun, pending native review
-#: monitoring/templates/monitoring/monitoring.html:223
+#: monitoring/templates/monitoring/monitoring.html:224
 msgid "Live"
 msgstr "Dadus ao vivo"
 
-#. REVIEW: draft Tetun, pending native review
-#: monitoring/templates/monitoring/monitoring.html:224
+#: monitoring/templates/monitoring/monitoring.html:225
 msgid "Reconnecting…"
 msgstr "Koneta fali…"
 
-#. REVIEW: draft Tetun, pending native review
-#: monitoring/templates/monitoring/monitoring.html:225
+#: monitoring/templates/monitoring/monitoring.html:226
 msgid "Live updates are only for periods that end today."
 msgstr "Dadus diretu deit ba períodu ne'ebé remata ohin."
 
-#. REVIEW: draft Tetun, pending native review
-#: monitoring/templates/monitoring/monitoring.html:226
+#: monitoring/templates/monitoring/monitoring.html:227
 msgid "Live updates stopped."
 msgstr "Dadus diretu para ona."
 
-#: monitoring/views.py:71 monitoring/views.py:72 monitoring/views.py:100
+#: monitoring/views.py:72 monitoring/views.py:73 monitoring/views.py:101
+#: monitoring/views.py:169
 msgid "Monitoring"
 msgstr "Monitorizasaun"
 
-#: monitoring/views.py:114
+#: monitoring/views.py:115
 msgid "Measured at (local)"
 msgstr "Oras medisaun (lokál)"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/views.py:168
+msgid "Energy consumption"
+msgstr "Konsumu enerjia"
 
 #: notifications/catalog.py:6
 msgid "Machine fault"

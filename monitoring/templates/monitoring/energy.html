@@ -1,0 +1,121 @@
+{% extends "main/layout.html" %}
+{% load i18n static %}
+
+{% block content %}
+<ol class="breadcrumb mb-2 mt-1">
+	<li class="breadcrumb-item"><a href="{% url 'main:home' %}">{% translate "HOME" %}</a></li>
+	<li class="breadcrumb-item"><a href="{% url 'monitoring:list' %}">{% translate "MONITORING" %}</a></li>
+	<li class="breadcrumb-item active" aria-current="page">{% translate "ENERGY" %}</li>
+</ol>
+
+{% if page == "energy" %}
+<div class="card shadow-lg rounded mb-3">
+	<div class="card-header d-flex flex-wrap justify-content-between align-items-center">
+		<span>{% translate "Energy per machine" %} · {{ filters.from }} – {{ filters.to }}</span>
+		<a class="btn btn-sm btn-outline-secondary" href="{% url 'monitoring:list' %}"><i class="fa fa-line-chart"></i> {% translate "Readings" %}</a>
+	</div>
+	<div class="card-body">
+		<form method="get" class="form-inline mb-3">
+			<label class="mr-2" for="from">{% translate "From" %}</label>
+			<input type="date" id="from" name="from" value="{{ filters.from }}" class="form-control mr-2">
+			<label class="mr-2" for="to">{% translate "To" %}</label>
+			<input type="date" id="to" name="to" value="{{ filters.to }}" class="form-control mr-2">
+			<button type="submit" class="btn btn-primary"><i class="fa fa-filter"></i> {% translate "Filter" %}</button>
+		</form>
+
+		<div class="row mb-3">
+			<div class="col-md-6">
+				<div class="card text-white bg-info mb-2"><div class="card-body">
+					<div class="h3 mb-0">{{ total_kwh|floatformat:2 }}</div>
+					<div>{% translate "Total kWh" %}</div>
+				</div></div>
+			</div>
+			<div class="col-md-6">
+				<div class="card text-white bg-secondary mb-2"><div class="card-body">
+					{% if has_cost %}
+					<div class="h3 mb-0">$ {{ total_cost|floatformat:2 }}</div>
+					{% else %}
+					<div class="h3 mb-0">–</div>
+					{% endif %}
+					<div>{% translate "Total cost (USD)" %}</div>
+				</div></div>
+			</div>
+		</div>
+
+		<div id="chart_machines" style="height: 300px;"></div>
+		<div id="chart_daily" style="height: 260px;" class="mt-3"></div>
+		<p id="energy_note" class="small text-muted mt-2 mb-0"></p>
+
+		<div class="table-responsive mt-3">
+			<table class="table table-bordered table-striped mb-0">
+				<thead>
+					<tr>
+						<th>{% translate "Machine" %}</th>
+						<th>{% translate "Building" %}</th>
+						<th>{% translate "Location" %}</th>
+						<th class="text-right">{% translate "Energy (kWh)" %}</th>
+						<th class="text-right">{% translate "Cost (USD)" %}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for row in rows %}
+					<tr>
+						<td>{{ row.machine__name }}</td>
+						<td>{{ row.machine__building__name }}</td>
+						<td>{{ row.machine__building__location__name }}</td>
+						<td class="text-right">{{ row.kwh|floatformat:2 }}</td>
+						<td class="text-right">{% if row.cost is not None %}{{ row.cost|floatformat:2 }}{% else %}–{% endif %}</td>
+					</tr>
+					{% empty %}
+					<tr>
+						<td colspan="5" class="text-center">{% translate "No energy was calculated for this period yet." %}</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if page == "energy" %}
+{% translate "Energy (kWh)" as msg_energy %}
+{% translate "Day" as msg_day %}
+{% translate "The chart could not be loaded. Try again." as msg_chart_error %}
+<script src="{% static 'main/js/highcharts.js' %}"></script>
+<script type="text/javascript">
+	$(document).ready(function () {
+		$.ajax({
+			method: "GET",
+			url: "{% url 'monitoring:api_energy' %}?{{ query|escapejs }}",
+			success: function (data) {
+				Highcharts.chart('chart_machines', {
+					chart: { type: 'column', height: 300 },
+					title: { text: '' },
+					xAxis: { categories: data.machines.map(function (m) { return m.name; }), crosshair: true },
+					yAxis: { min: 0, title: { text: "{{ msg_energy|escapejs }}" } },
+					credits: { enabled: false },
+					legend: { enabled: false },
+					series: [{ name: "{{ msg_energy|escapejs }}", data: data.machines.map(function (m) { return m.kwh; }) }]
+				});
+				Highcharts.chart('chart_daily', {
+					chart: { type: 'column', height: 260 },
+					title: { text: '' },
+					xAxis: { type: 'datetime' },
+					yAxis: { min: 0, title: { text: "{{ msg_energy|escapejs }}" } },
+					credits: { enabled: false },
+					legend: { enabled: false },
+					series: [{ name: "{{ msg_day|escapejs }}", data: data.daily }]
+				});
+			},
+			error: function (error_data) {
+				console.log("Error fetching energy data", error_data);
+				$("#energy_note").text("{{ msg_chart_error|escapejs }}");
+			}
+		});
+	});
+</script>
+{% endif %}
+{% endblock %}

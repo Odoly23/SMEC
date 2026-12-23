@@ -205,3 +205,10 @@ if REDIS_URL:
     CHANNEL_LAYERS = {"default": {"BACKEND": "channels_redis.core.RedisChannelLayer", "CONFIG": {"hosts": [REDIS_URL]}}}
 else:
     CHANNEL_LAYERS = {"default": {"BACKEND": "channels.layers.InMemoryChannelLayer"}}
+
+# Energy and retention (Phase 15).
+# Raw readings older than this are deleted by `manage.py purge_readings`. Hourly energy totals are kept.
+READING_RETENTION_DAYS = int(os.environ.get("READING_RETENTION_DAYS", "365"))
+# Electricity price in USD per kWh, used for cost. Empty means no cost is calculated.
+# Open question: a price per location instead of one global price.
+ENERGY_TARIFF_USD_PER_KWH = os.environ.get("ENERGY_TARIFF_USD_PER_KWH", "")

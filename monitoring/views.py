@@ -1,9 +1,10 @@
 import csv
 import urllib.parse
+from decimal import Decimal
 
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.db.models import Avg, Count, Max, Min
+from django.db.models import Avg, Count, Max, Min, Sum
 from django.shortcuts import get_object_or_404, render
 from django.http import StreamingHttpResponse
 from django.utils import timezone
@@ -13,7 +14,7 @@ from iot.models import Device, Sensor, SensorType
 from users.decorators import allowed_users
 from users.models import Role
 
-from .models import Reading
+from .models import EnergySummary, PeriodType, Reading
 from .services import date_range_from_request
 
 # Everyone who signs in may read monitoring data for now. Phase 5 can narrow this list.
@@ -136,3 +137,35 @@ def monitoring_export(request):
         f'attachment; filename="monitoring-{date_from.isoformat()}-{date_to.isoformat()}.csv"'
     )
     return response
+
+
+def energy_totals(start, end):
+    """Energy per machine for hours in [start, end), largest first."""
+    return (
+        EnergySummary.objects.filter(period_type=PeriodType.HOUR, period_start__gte=start, period_start__lt=end)
+        .values("machine_id", "machine__name", "machine__building__name", "machine__building__location__name")
+        .annotate(kwh=Sum("energy_kwh"), cost=Sum("cost_usd"))
+        .order_by("-kwh", "machine__name")
+    )
+
+
+@login_required
+@allowed_users(allowed_roles=MONITOR_ROLES)
+def energy_overview(request):
+    date_from, date_to, start, end = date_range_from_request(request)
+    rows = list(energy_totals(start, end))
+    total_kwh = sum((row["kwh"] for row in rows), Decimal(0))
+    total_cost = sum((row["cost"] or Decimal(0) for row in rows), Decimal(0))
+    context = {
+        "group": request.user.role,
+        "page": "energy",
+        "rows": rows,
+        "total_kwh": total_kwh,
+        "total_cost": total_cost,
+        "has_cost": any(row["cost"] is not None for row in rows),
+        "filters": {"from": date_from.isoformat(), "to": date_to.isoformat()},
+        "query": urllib.parse.urlencode({"from": date_from.isoformat(), "to": date_to.isoformat()}),
+        "title": _("Energy consumption"),
+        "legend": _("Monitoring"),
+    }
+    return render(request, "monitoring/energy.html", context)

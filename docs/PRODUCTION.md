@@ -359,11 +359,39 @@ halaman mencoba lagi sendiri (1 detik, lalu naik sampai 30 detik).
 - Kartu statistik (jumlah, minimum, maksimum, rata-rata) dihitung saat halaman dibuka. Muat ulang halaman untuk memperbaruinya.
 - Pembacaan yang dikirim ulang oleh perangkat dilewati di grafik. Pembacaan yang datang terlambat (tidak lebih baru dari titik terakhir) juga dilewati, dan baru terlihat setelah halaman dimuat ulang.
 
+## Konsumsi energi dan retensi
+
+Konsumsi per mesin dihitung dari pembacaan sensornya dan disimpan per jam, lalu dijumlahkan per hari dan per bulan.
+Aturannya ada di `monitoring/energy.py`:
+
+- Jika mesin punya sensor **energi** (penghitung kWh kumulatif), konsumsi adalah kenaikan penghitung. Jika penghitung turun, itu dianggap reset.
+- Jika tidak ada, dipakai sensor **daya** (kW) dikali waktu antara dua pembacaan. Celah lebih dari 30 menit tidak dihitung.
+- Pembacaan berkualitas `bad` diabaikan.
+
+Dua perintah dijalankan terjadwal. Tambahkan ke cron server:
+
+```bash
+# tiap jam: hitung ulang 2 hari terakhir (aman dijalankan berulang)
+0 * * * * cd /srv/smec && .venv/bin/python manage.py calculate_energy >> /var/log/smec-energy.log 2>&1
+# tiap hari jam 02:30: hitung total lalu hapus pembacaan mentah yang lebih tua dari retensi
+30 2 * * * cd /srv/smec && .venv/bin/python manage.py purge_readings >> /var/log/smec-energy.log 2>&1
+```
+
+Variabel di `.env`:
+
+| Variabel | Default | Keterangan |
+|----------|---------|------------|
+| `READING_RETENTION_DAYS` | `365` | Berapa hari pembacaan mentah disimpan. Total per jam tetap disimpan. |
+| `ENERGY_TARIFF_USD_PER_KWH` | kosong | Tarif listrik (USD per kWh). Kosong berarti biaya tidak dihitung. |
+
+Pembacaan dari perangkat yang belum ditugaskan ke mesin tidak punya total, dan akan ikut terhapus saat purge.
+Setelah pembacaan dihapus, totalnya tidak bisa dihitung ulang dari data mentah.
+
 ## Hal yang perlu diperhatikan
 
 - **Cadangan database.** Gunakan `mysqldump` terjadwal dan simpan di tempat lain. Tabel pembacaan akan
-  tumbuh cepat. Kebijakan penyimpanan (misalnya menghapus data mentah lama dan menyimpan agregasi)
-  akan dibuat di Phase 15.
+  tumbuh cepat. Pembacaan mentah dihapus setelah `READING_RETENTION_DAYS` hari (lihat bagian
+  "Konsumsi energi dan retensi").
 - **Log.** Gunakan `journalctl -u smec` untuk log Daphne, dan `/var/log/nginx/` untuk log Nginx.
 - **Pembaruan kode.** `git pull`, lalu `pip install -r requirements.txt`, `migrate`,
   `collectstatic`, dan `systemctl restart smec`.

@@ -1,3 +1,5 @@
+from collections import defaultdict
+
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -10,11 +12,12 @@ from rest_framework.views import APIView
 from iot.models import Device, DeviceStatus, Sensor
 from users.permissions import HasRole
 
+from .energy import local_floor
 from .ingest import ingest_readings
-from .models import Reading
+from .models import EnergySummary, PeriodType, Reading
 from .serializers import MAX_BATCH
 from .services import date_range_from_request
-from .views import MONITOR_ROLES
+from .views import MONITOR_ROLES, energy_totals
 
 MAX_CHART_POINTS = 5000
 
@@ -101,4 +104,30 @@ class SensorSeriesAPI(APIView):
             "unit": sensor.unit,
             "truncated": truncated,
             "series": [{"name": f"{sensor.get_sensor_type_display()} ({sensor.unit})", "data": points}],
+        })
+
+
+class EnergySeriesAPI(APIView):
+    """Energy per machine (for the column chart) and per local day (for the line chart)."""
+
+    authentication_classes = [SessionAuthentication, BasicAuthentication]
+    permission_classes = [IsAuthenticated, HasRole]
+    allowed_roles = MONITOR_ROLES
+
+    def get(self, request, format=None):
+        _from, _to, start, end = date_range_from_request(request)
+        machines = [
+            {"name": f"{row['machine__name']} ({row['machine__building__name']})", "kwh": float(row["kwh"])}
+            for row in energy_totals(start, end)
+        ]
+        daily = defaultdict(float)
+        hours = EnergySummary.objects.filter(
+            period_type=PeriodType.HOUR, period_start__gte=start, period_start__lt=end
+        ).values_list("period_start", "energy_kwh")
+        for hour_start, kwh in hours:
+            daily[local_floor(hour_start, PeriodType.DAY)] += float(kwh)
+        return Response({
+            "unit": "kWh",
+            "machines": machines,
+            "daily": [[int(day.timestamp() * 1000), round(value, 4)] for day, value in sorted(daily.items())],
         })
