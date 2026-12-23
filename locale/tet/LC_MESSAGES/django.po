@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:42+0900\n"
+"POT-Creation-Date: 2026-12-23 13:47+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: tet\n"
@@ -12,6 +12,231 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Locations"
+msgstr "Lokalizasaun"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Enter a valid time zone, for example Asia/Dili."
+msgstr "Hakerek zona oras validu, ezemplu Asia/Dili."
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "Username"
+msgid "name"
+msgstr "naran"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "address"
+msgstr "endereçu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "time zone"
+msgstr "zona oras"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "active"
+msgstr "aktivu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "created at"
+msgstr "kria iha"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "updated at"
+msgstr "atualiza iha"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "location"
+msgstr "lokalizasaun"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "locations"
+msgstr "lokalizasaun sira"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "code"
+msgstr "kódigu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "building"
+msgstr "prédiu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "buildings"
+msgstr "prédiu sira"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Delete building"
+msgstr "Hasai prédiu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+#, python-format
+msgid ""
+"Are you sure you want to delete the building “%(name)s”? This cannot be "
+"undone."
+msgstr "Ita hakarak hasai prédiu “%(name)s” ka? Ida ne'e la bele fila fali."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Delete"
+msgstr "Hasai"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Cancel"
+msgstr "Kansela"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Breadcrumb"
+msgstr "Dalan navegasaun"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Save"
+msgstr "Salva"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Delete location"
+msgstr "Hasai lokalizasaun"
+
+#. Tetun proposal: pending native-speaker / INL review.
+#, python-format
+msgid "Are you sure you want to delete “%(name)s”? This cannot be undone."
+msgstr "Ita hakarak hasai “%(name)s” ka? Ida ne'e la bele fila fali."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Active"
+msgstr "Aktivu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Inactive"
+msgstr "La aktivu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Edit"
+msgstr "Edita"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Address"
+msgstr "Endereçu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Time zone"
+msgstr "Zona oras"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Buildings"
+msgstr "Prédiu sira"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "New building"
+msgstr "Prédiu foun"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Code"
+msgstr "Kódigu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Name"
+msgstr "Naran"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Status"
+msgstr "Estadu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Actions"
+msgstr "Asaun sira"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "This location has no buildings yet."
+msgstr "Lokalizasaun ne'e seidauk iha prédiu."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "New location"
+msgstr "Lokalizasaun foun"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Search"
+msgstr "Buka"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Search by name or address"
+msgstr "Buka liu-husi naran ka endereçu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Clear"
+msgstr "Hamoos"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "View"
+msgstr "Haree"
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "Main navigation"
+msgid "Pagination"
+msgstr "Pájina sira"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Previous"
+msgstr "Anterior"
+
+#. Tetun proposal: pending native-speaker / INL review.
+#, python-format
+msgid "Page %(page)s of %(total)s"
+msgstr "Pájina %(page)s husi %(total)s"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Next"
+msgstr "Tuir mai"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "No locations match your search."
+msgstr "Lokalizasaun sira la hetan ho buka ne'e."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "No locations yet. Create the first one."
+msgstr "Seidauk iha lokalizasaun. Kria ida dahuluk."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Location created successfully."
+msgstr "Lokalizasaun kria ho sucesu."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Location updated successfully."
+msgstr "Lokalizasaun atualiza ho sucesu."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Edit location"
+msgstr "Edita lokalizasaun"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "This location cannot be deleted because it still has buildings."
+msgstr "Lokalizasaun ne'e la bele hasai tanba iha dadauk prédiu."
+
+#. Tetun proposal: pending native-speaker / INL review.
+#, python-format
+msgid "Location “%(name)s” was deleted."
+msgstr "Lokalizasaun “%(name)s” hasai ona."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Building created successfully."
+msgstr "Prédiu kria ho sucesu."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Building updated successfully."
+msgstr "Prédiu atualiza ho sucesu."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Edit building"
+msgstr "Edita prédiu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "This building cannot be deleted because other records still use it."
+msgstr "Prédiu ne'e la bele hasai tanba rejistu seluk sei uza."
+
+#. Tetun proposal: pending native-speaker / INL review.
+#, python-format
+msgid "Building “%(name)s” was deleted."
+msgstr "Prédiu “%(name)s” hasai ona."
 
 #. Tetun proposal: pending native-speaker / INL review.
 msgid "Main"
@@ -175,9 +400,9 @@ msgid "users"
 msgstr "uza-na'in sira"
 
 #. Tetun proposal: pending native-speaker / INL review.
-msgid "Save"
-msgstr "Salva"
-
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Your password was changed."
 msgstr "Pasaword ita-nia troka ona."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "A building with this code already exists in this location."
+msgstr "Iha ona prédiu ho kódigu ne'e iha lokalizasaun ne'e."

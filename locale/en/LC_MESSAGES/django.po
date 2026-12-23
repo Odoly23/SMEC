@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:42+0900\n"
+"POT-Creation-Date: 2026-12-23 13:47+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: en\n"
@@ -12,6 +12,179 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Locations"
+msgstr "Locations"
+
+msgid "Enter a valid time zone, for example Asia/Dili."
+msgstr "Enter a valid time zone, for example Asia/Dili."
+
+#| msgid "Username"
+msgid "name"
+msgstr "name"
+
+msgid "address"
+msgstr "address"
+
+msgid "time zone"
+msgstr "time zone"
+
+msgid "active"
+msgstr "active"
+
+msgid "created at"
+msgstr "created at"
+
+msgid "updated at"
+msgstr "updated at"
+
+msgid "location"
+msgstr "location"
+
+msgid "locations"
+msgstr "locations"
+
+msgid "code"
+msgstr "code"
+
+msgid "building"
+msgstr "building"
+
+msgid "buildings"
+msgstr "buildings"
+
+msgid "Delete building"
+msgstr "Delete building"
+
+#, python-format
+msgid ""
+"Are you sure you want to delete the building “%(name)s”? This cannot be "
+"undone."
+msgstr ""
+"Are you sure you want to delete the building “%(name)s”? This cannot be "
+"undone."
+
+msgid "Delete"
+msgstr "Delete"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Breadcrumb"
+msgstr "Breadcrumb"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Delete location"
+msgstr "Delete location"
+
+#, python-format
+msgid "Are you sure you want to delete “%(name)s”? This cannot be undone."
+msgstr "Are you sure you want to delete “%(name)s”? This cannot be undone."
+
+msgid "Active"
+msgstr "Active"
+
+msgid "Inactive"
+msgstr "Inactive"
+
+msgid "Edit"
+msgstr "Edit"
+
+msgid "Address"
+msgstr "Address"
+
+msgid "Time zone"
+msgstr "Time zone"
+
+msgid "Buildings"
+msgstr "Buildings"
+
+msgid "New building"
+msgstr "New building"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "This location has no buildings yet."
+msgstr "This location has no buildings yet."
+
+msgid "New location"
+msgstr "New location"
+
+msgid "Search"
+msgstr "Search"
+
+msgid "Search by name or address"
+msgstr "Search by name or address"
+
+msgid "Clear"
+msgstr "Clear"
+
+msgid "View"
+msgstr "View"
+
+#| msgid "Main navigation"
+msgid "Pagination"
+msgstr "Pagination"
+
+msgid "Previous"
+msgstr "Previous"
+
+#, python-format
+msgid "Page %(page)s of %(total)s"
+msgstr "Page %(page)s of %(total)s"
+
+msgid "Next"
+msgstr "Next"
+
+msgid "No locations match your search."
+msgstr "No locations match your search."
+
+msgid "No locations yet. Create the first one."
+msgstr "No locations yet. Create the first one."
+
+msgid "Location created successfully."
+msgstr "Location created successfully."
+
+msgid "Location updated successfully."
+msgstr "Location updated successfully."
+
+msgid "Edit location"
+msgstr "Edit location"
+
+msgid "This location cannot be deleted because it still has buildings."
+msgstr "This location cannot be deleted because it still has buildings."
+
+#, python-format
+msgid "Location “%(name)s” was deleted."
+msgstr "Location “%(name)s” was deleted."
+
+msgid "Building created successfully."
+msgstr "Building created successfully."
+
+msgid "Building updated successfully."
+msgstr "Building updated successfully."
+
+msgid "Edit building"
+msgstr "Edit building"
+
+msgid "This building cannot be deleted because other records still use it."
+msgstr "This building cannot be deleted because other records still use it."
+
+#, python-format
+msgid "Building “%(name)s” was deleted."
+msgstr "Building “%(name)s” was deleted."
 
 msgid "Main"
 msgstr "Main"
@@ -134,8 +307,8 @@ msgstr "user"
 msgid "users"
 msgstr "users"
 
-msgid "Save"
-msgstr "Save"
-
 msgid "Your password was changed."
 msgstr "Your password was changed."
+
+msgid "A building with this code already exists in this location."
+msgstr "A building with this code already exists in this location."

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:42+0900\n"
+"POT-Creation-Date: 2026-12-23 13:47+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: id\n"
@@ -12,6 +12,180 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Locations"
+msgstr "Lokasi"
+
+msgid "Enter a valid time zone, for example Asia/Dili."
+msgstr "Masukkan zona waktu yang valid, misalnya Asia/Dili."
+
+#| msgid "Username"
+msgid "name"
+msgstr "nama"
+
+msgid "address"
+msgstr "alamat"
+
+msgid "time zone"
+msgstr "zona waktu"
+
+msgid "active"
+msgstr "aktif"
+
+msgid "created at"
+msgstr "dibuat pada"
+
+msgid "updated at"
+msgstr "diperbarui pada"
+
+msgid "location"
+msgstr "lokasi"
+
+msgid "locations"
+msgstr "lokasi"
+
+msgid "code"
+msgstr "kode"
+
+msgid "building"
+msgstr "gedung"
+
+msgid "buildings"
+msgstr "gedung"
+
+msgid "Delete building"
+msgstr "Hapus gedung"
+
+#, python-format
+msgid ""
+"Are you sure you want to delete the building “%(name)s”? This cannot be "
+"undone."
+msgstr ""
+"Yakin ingin menghapus gedung “%(name)s”? Tindakan ini tidak dapat "
+"dibatalkan."
+
+msgid "Delete"
+msgstr "Hapus"
+
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "Breadcrumb"
+msgstr "Jejak navigasi"
+
+msgid "Save"
+msgstr "Simpan"
+
+msgid "Delete location"
+msgstr "Hapus lokasi"
+
+#, python-format
+msgid "Are you sure you want to delete “%(name)s”? This cannot be undone."
+msgstr ""
+"Yakin ingin menghapus “%(name)s”? Tindakan ini tidak dapat dibatalkan."
+
+msgid "Active"
+msgstr "Aktif"
+
+msgid "Inactive"
+msgstr "Tidak aktif"
+
+msgid "Edit"
+msgstr "Ubah"
+
+msgid "Address"
+msgstr "Alamat"
+
+msgid "Time zone"
+msgstr "Zona waktu"
+
+msgid "Buildings"
+msgstr "Gedung"
+
+msgid "New building"
+msgstr "Gedung baru"
+
+msgid "Code"
+msgstr "Kode"
+
+msgid "Name"
+msgstr "Nama"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Actions"
+msgstr "Tindakan"
+
+msgid "This location has no buildings yet."
+msgstr "Lokasi ini belum memiliki gedung."
+
+msgid "New location"
+msgstr "Lokasi baru"
+
+msgid "Search"
+msgstr "Cari"
+
+msgid "Search by name or address"
+msgstr "Cari berdasarkan nama atau alamat"
+
+msgid "Clear"
+msgstr "Bersihkan"
+
+msgid "View"
+msgstr "Lihat"
+
+#| msgid "Main navigation"
+msgid "Pagination"
+msgstr "Navigasi halaman"
+
+msgid "Previous"
+msgstr "Sebelumnya"
+
+#, python-format
+msgid "Page %(page)s of %(total)s"
+msgstr "Halaman %(page)s dari %(total)s"
+
+msgid "Next"
+msgstr "Berikutnya"
+
+msgid "No locations match your search."
+msgstr "Tidak ada lokasi yang cocok dengan pencarian Anda."
+
+msgid "No locations yet. Create the first one."
+msgstr "Belum ada lokasi. Buat yang pertama."
+
+msgid "Location created successfully."
+msgstr "Lokasi berhasil dibuat."
+
+msgid "Location updated successfully."
+msgstr "Lokasi berhasil diperbarui."
+
+msgid "Edit location"
+msgstr "Ubah lokasi"
+
+msgid "This location cannot be deleted because it still has buildings."
+msgstr "Lokasi ini tidak dapat dihapus karena masih memiliki gedung."
+
+#, python-format
+msgid "Location “%(name)s” was deleted."
+msgstr "Lokasi “%(name)s” telah dihapus."
+
+msgid "Building created successfully."
+msgstr "Gedung berhasil dibuat."
+
+msgid "Building updated successfully."
+msgstr "Gedung berhasil diperbarui."
+
+msgid "Edit building"
+msgstr "Ubah gedung"
+
+msgid "This building cannot be deleted because other records still use it."
+msgstr "Gedung ini tidak dapat dihapus karena masih digunakan oleh data lain."
+
+#, python-format
+msgid "Building “%(name)s” was deleted."
+msgstr "Gedung “%(name)s” telah dihapus."
 
 msgid "Main"
 msgstr "Utama"
@@ -134,8 +308,8 @@ msgstr "pengguna"
 msgid "users"
 msgstr "pengguna"
 
-msgid "Save"
-msgstr "Simpan"
-
 msgid "Your password was changed."
 msgstr "Kata sandi Anda sudah diubah."
+
+msgid "A building with this code already exists in this location."
+msgstr "Sudah ada gedung dengan kode ini di lokasi ini."

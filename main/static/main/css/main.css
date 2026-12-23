@@ -109,3 +109,16 @@ a:hover {
 .smec-navbar .navbar-nav .nav-link:focus {
 	color: #fff;
 }
+
+/* Outline buttons follow the brand colour instead of Bootstrap's default blue. */
+.btn-outline-primary {
+	color: #a4041c;
+	border-color: #a4041c;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+	color: #fff;
+	background-color: #a4041c;
+	border-color: #a4041c;
+}

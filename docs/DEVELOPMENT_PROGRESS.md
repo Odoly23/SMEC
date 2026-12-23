@@ -18,7 +18,7 @@ Legenda status: `selesai` · `berjalan` · `diblokir` · `belum dimulai`
 | 5 | Peran dan izin | belum dimulai | |
 | 6 | REST API dengan autentikasi JWT | belum dimulai | |
 | 7 | Dashboard Bootstrap 4 multibahasa | berjalan | Layout dari template pemilik, navbar, beranda, halaman error; widget belum ada |
-| 8 | Manajemen lokasi dan gedung | belum dimulai | |
+| 8 | Lokasi, gedung, dan ruang | berjalan | Model `Location` dan `Building` dengan CRUD, pencarian, validasi zona waktu dan kode gedung unik per lokasi, 47 test |
 | 9 | Manajemen mesin | belum dimulai | |
 | 10 | Manajemen perangkat IoT dan sensor | belum dimulai | |
 | 11 | API monitoring konsumsi listrik | belum dimulai | |
@@ -112,7 +112,15 @@ pengujian browser dilihat langsung (screenshot desktop dan mobile).
   `views.py` tiap aplikasi, `users/urls.py`, `report/api/*.py`, `requirements.txt`, dan tiga
   template yang hilang (atau konfirmasi tidak dipakai).
 
-## Pengerjaan terbaru (proyek energi baru, Bootstrap 4)
+## Pengerjaan terbaru: modul lokasi (Phase 8)
+
+- Aplikasi `locations`: `Location` (nama, alamat, zona waktu IANA, status) dan `Building` (kode unik per lokasi, nama, status).
+- Halaman daftar dengan pencarian dan pagination, detail lokasi dengan daftar gedung, form tambah dan ubah, konfirmasi hapus.
+- Lokasi yang masih punya gedung tidak bisa dihapus (`PROTECT`). Pesan error ditampilkan, bukan halaman 500.
+- Semua halaman wajib login. Hak akses per peran belum diterapkan (Phase 5).
+- Verifikasi: 47 test lulus; uji browser dengan data contoh; pesan duplikat kode gedung tampil di form.
+
+## Pengerjaan sebelumnya (proyek energi baru, Bootstrap 4)
 
 - Struktur baru: `smec/`, `users/`, `main/`, `locale/`. Contoh Bootstrap 5 dihapus dari working tree.
 - Template dari pemilik dipakai sebagai acuan: `layout.html`, `navbar.html`, `home.html`,

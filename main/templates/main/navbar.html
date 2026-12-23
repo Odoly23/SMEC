@@ -14,6 +14,11 @@
 				<li class="nav-item{% if request.resolver_match.url_name == 'home' %} active{% endif %}">
 					<a class="nav-link" href="{% url 'main:home' %}"><i class="fa fa-home"></i> {% translate "Home" %}</a>
 				</li>
+				{% if user.is_authenticated %}
+				<li class="nav-item{% if request.resolver_match.namespace == 'locations' %} active{% endif %}">
+					<a class="nav-link" href="{% url 'locations:list' %}"><i class="fa fa-map-marker"></i> {% translate "Locations" %}</a>
+				</li>
+				{% endif %}
 				<li class="nav-item dropdown">
 					{% include 'main/language_switcher.html' %}
 				</li>
