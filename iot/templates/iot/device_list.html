@@ -1,0 +1,79 @@
+{% extends "main/layout.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+	<h3 class="mb-2">{% translate "IoT devices" %}</h3>
+	<a class="btn btn-primary mb-2" href="{% url 'iot:create' %}"><i class="fa fa-plus"></i> {% translate "New device" %}</a>
+</div>
+
+<form method="get" class="form-row align-items-end mb-3" role="search">
+	<div class="col-md-5 mb-2">
+		<label class="sr-only" for="q">{% translate "Search" %}</label>
+		<input type="search" id="q" name="q" value="{{ query }}" class="form-control" placeholder="{% translate 'Search by serial number' %}">
+	</div>
+	<div class="col-md-4 mb-2">
+		<label class="sr-only" for="status">{% translate "Status" %}</label>
+		<select id="status" name="status" class="form-control">
+			<option value="">{% translate "All statuses" %}</option>
+			{% for value, label in statuses %}
+				<option value="{{ value }}"{% if status == value %} selected{% endif %}>{{ label }}</option>
+			{% endfor %}
+		</select>
+	</div>
+	<div class="col-md-3 mb-2">
+		<button type="submit" class="btn btn-outline-secondary btn-block"><i class="fa fa-search"></i> {% translate "Filter" %}</button>
+	</div>
+	{% if filtered %}<div class="col-12"><a class="btn btn-link px-0" href="{% url 'iot:list' %}">{% translate "Clear filters" %}</a></div>{% endif %}
+</form>
+
+{% if devices %}
+<div class="table-responsive">
+	<table class="table table-striped table-hover">
+		<thead class="thead-light">
+			<tr>
+				<th scope="col">{% translate "Serial number" %}</th>
+				<th scope="col">{% translate "Device type" %}</th>
+				<th scope="col">{% translate "Machine" %}</th>
+				<th scope="col">{% translate "Status" %}</th>
+				<th scope="col">{% translate "Last seen" %}</th>
+				<th scope="col" class="text-right">{% translate "Actions" %}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for device in devices %}
+			<tr>
+				<td><a href="{{ device.get_absolute_url }}">{{ device.serial_number }}</a></td>
+				<td>{{ device.get_device_type_display }}</td>
+				<td>{% if device.machine %}{{ device.machine.name }}{% else %}<span class="text-muted">{% translate "Not installed yet" %}</span>{% endif %}</td>
+				<td>{% include "iot/_device_status.html" with status=device.status label=device.get_status_display %}</td>
+				<td>{{ device.last_seen_at|date:"d M Y H:i"|default:"—" }}</td>
+				<td class="text-right text-nowrap">
+					<a class="btn btn-sm btn-outline-secondary" href="{{ device.get_absolute_url }}">{% translate "View" %}</a>
+					<a class="btn btn-sm btn-outline-primary" href="{% url 'iot:update' device.pk %}">{% translate "Edit" %}</a>
+				</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</div>
+
+{% if is_paginated %}
+<nav aria-label="{% translate 'Pagination' %}">
+	<ul class="pagination justify-content-center">
+		{% if page_obj.has_previous %}
+			<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&amp;q={{ query|urlencode }}&amp;status={{ status|urlencode }}">&laquo; {% translate "Previous" %}</a></li>
+		{% endif %}
+		<li class="page-item disabled"><span class="page-link">{% blocktranslate with page=page_obj.number total=paginator.num_pages %}Page {{ page }} of {{ total }}{% endblocktranslate %}</span></li>
+		{% if page_obj.has_next %}
+			<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&amp;q={{ query|urlencode }}&amp;status={{ status|urlencode }}">{% translate "Next" %} &raquo;</a></li>
+		{% endif %}
+	</ul>
+</nav>
+{% endif %}
+{% else %}
+<div class="alert alert-info" role="status">
+	{% if filtered %}{% translate "No devices match your filters." %}{% else %}{% translate "No devices yet. Register the first one." %}{% endif %}
+</div>
+{% endif %}
+{% endblock %}

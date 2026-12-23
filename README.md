@@ -2,9 +2,9 @@
 
 Django project for monitoring and controlling electricity consumption.
 
-> **Status:** foundation, locations, and machines. Django configuration, MySQL, four-language setup
+> **Status:** foundation, locations, machines, and IoT device registry. Django configuration, MySQL, four-language setup
 > (Tetun default), language switcher, Bootstrap 4 layout based on the owner's template,
-> login, locations/buildings, and machines. Other energy modules are not built yet. See `docs/DEVELOPMENT_PROGRESS.md`.
+> login, locations/buildings, machines, and IoT devices. Readings and monitoring are not built yet. See `docs/DEVELOPMENT_PROGRESS.md`.
 
 ## Project structure
 
@@ -14,6 +14,7 @@ users/         custom user (role, preferred language), login, password change
 main/          layout, navbar, home, error pages, language switcher, middleware
 locations/     locations and buildings (CRUD, search, validation)
 machines/      machines per building: type, power, status, technicians
+iot/           IoT devices and sensors; device keys stored as hashes
   templates/main/   layout.html, navbar.html, language_switcher.html
   templates/home/   home.html, 403.html, 404.html, 500.html
   static/main/      Bootstrap 4, jQuery, Font Awesome 4, logo, main.css, app.js

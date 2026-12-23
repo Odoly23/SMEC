@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:54+0900\n"
+"POT-Creation-Date: 2026-12-23 13:57+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: tet\n"
@@ -12,6 +12,394 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "IoT devices"
+msgstr "Perangkat IoT"
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "Machines"
+msgid "Machine"
+msgstr "Mesin"
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "installed on"
+msgid "Not installed yet"
+msgstr "Seidauk instala iha"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "This device already has a sensor of this type."
+msgstr "Perangkat ne'e iha ona sensor ho tipu ida ne'e."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Energy meter"
+msgstr "Kontador enerjia"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Gateway"
+msgstr "Gateway"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Simulator"
+msgstr "Simulador"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Other"
+msgstr "Seluk"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "HTTP with device key"
+msgstr "HTTP ho kódigu perangkat"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Online"
+msgstr "Online"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Offline"
+msgstr "Offline"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Disabled"
+msgstr "Desativadu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Voltage"
+msgstr "Tensaun"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Current"
+msgstr "Korente"
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "Rated power"
+msgid "Active power"
+msgstr "Potênsia ativa"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Energy"
+msgstr "Enerjia"
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "Operator"
+msgid "Temperature"
+msgstr "Temperatura"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Frequency"
+msgstr "Frekuênsia"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Power factor"
+msgstr "Fator potênsia"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "serial number"
+msgstr "númeru seriál"
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "machine type"
+msgid "device type"
+msgstr "tipu perangkat"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "protocol"
+msgstr "protokolu"
+
+msgid "machine"
+msgstr "mesin"
+
+msgid "status"
+msgstr "estadu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "last seen"
+msgstr "haree ikus iha"
+
+msgid "created at"
+msgstr "kria iha"
+
+msgid "updated at"
+msgstr "atualiza iha"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "device"
+msgstr "perangkat"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "devices"
+msgstr "perangkat sira"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "sensor type"
+msgstr "tipu sensor"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "unit"
+msgstr "unidade"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "calibration offset"
+msgstr "ofsete kalibrasaun"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Added to every reading from this sensor."
+msgstr "Aumenta ba leitura hotu husi sensor ne'e."
+
+msgid "active"
+msgstr "aktivu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "sensor"
+msgstr "sensor"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "sensors"
+msgstr "sensor sira"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Device key"
+msgstr "Kódigu perangkat"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Copy this key now."
+msgstr "Kopia kódigu ne'e agora."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid ""
+"For security it is stored only as a hash and will not be shown again. If it "
+"is lost, create a new key; the old one then stops working."
+msgstr ""
+"Ba seguransa, ami rejista de'it hash no la hatudu fali. Se lakon, kria "
+"kódigu foun; kódigu antigu sei la servisu tan."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Keep this key secret. The device sends it with each reading."
+msgstr "Manten kódigu ne'e sigilu. Perangkat envia ba kada leitura."
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "Back to home"
+msgid "Back to device"
+msgstr "Fila ba perangkat"
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "Delete machine"
+msgid "Delete device"
+msgstr "Hasai perangkat"
+
+#. Tetun proposal: pending native-speaker / INL review.
+#, python-format
+#| msgid ""
+#| "Are you sure you want to delete the machine “%(name)s”? This cannot be "
+#| "undone."
+msgid ""
+"Are you sure you want to delete the device “%(name)s”? This cannot be "
+"undone."
+msgstr ""
+"Ita hakarak hasai perangkat “%(name)s” ka? Ida ne'e la bele fila fali."
+
+msgid "Delete"
+msgstr "Hasai"
+
+msgid "Cancel"
+msgstr "Kansela"
+
+msgid "Breadcrumb"
+msgstr "Dalan navegasaun"
+
+msgid "Edit"
+msgstr "Edita"
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "machine type"
+msgid "Device type"
+msgstr "Tipu perangkat"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Protocol"
+msgstr "Protokolu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Last seen"
+msgstr "Haree ikus iha"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Never"
+msgstr "Seidauk nunka"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Key issued"
+msgstr "Kódigu iha ona"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "No key"
+msgstr "Seidauk iha kódigu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "The current key will stop working immediately. Create a new key?"
+msgstr "Kódigu atual sei la servisu iha momentu ne'e. Kria kódigu foun?"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Create new key"
+msgstr "Kria kódigu foun"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Sensors"
+msgstr "Sensor sira"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "New sensor"
+msgstr "Sensor foun"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Sensor type"
+msgstr "Tipu sensor"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Unit"
+msgstr "Unidade"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Calibration offset"
+msgstr "Ofsete kalibrasaun"
+
+msgid "Status"
+msgstr "Estadu"
+
+msgid "Actions"
+msgstr "Asaun sira"
+
+msgid "Active"
+msgstr "Aktivu"
+
+msgid "Inactive"
+msgstr "La aktivu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "This location has no buildings yet."
+msgid "This device has no sensors yet."
+msgstr "Perangkat ne'e seidauk iha sensor."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "A device key is created when you save. It is shown only once."
+msgstr "Kódigu perangkat kria bainhira ita salva. Hatudu de'it dala ida."
+
+msgid "Save"
+msgstr "Salva"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "New device"
+msgstr "Perangkat foun"
+
+msgid "Search"
+msgstr "Buka"
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "Search by machine name"
+msgid "Search by serial number"
+msgstr "Buka liu-husi númeru seriál"
+
+msgid "All statuses"
+msgstr "Estadu hotu"
+
+msgid "Filter"
+msgstr "Filtra"
+
+msgid "Clear filters"
+msgstr "Hamoos filtru"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Serial number"
+msgstr "Númeru seriál"
+
+msgid "View"
+msgstr "Haree"
+
+msgid "Pagination"
+msgstr "Pájina sira"
+
+msgid "Previous"
+msgstr "Anterior"
+
+#, python-format
+msgid "Page %(page)s of %(total)s"
+msgstr "Pájina %(page)s husi %(total)s"
+
+msgid "Next"
+msgstr "Tuir mai"
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "No machines match your filters."
+msgid "No devices match your filters."
+msgstr "Perangkat sira la hetan ho filtru ne'e."
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "No machines yet. Create the first one."
+msgid "No devices yet. Register the first one."
+msgstr "Seidauk iha perangkat. Rejistu ida dahuluk."
+
+#. Tetun proposal: pending native-speaker / INL review.
+#, python-format
+#| msgid ""
+#| "Are you sure you want to delete the machine “%(name)s”? This cannot be "
+#| "undone."
+msgid ""
+"Are you sure you want to delete the sensor “%(name)s”? This cannot be "
+"undone."
+msgstr "Ita hakarak hasai sensor “%(name)s” ka? Ida ne'e la bele fila fali."
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "Machine updated successfully."
+msgid "Device updated successfully."
+msgstr "Perangkat atualiza ho sucesu."
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "Edit machine"
+msgid "Edit device"
+msgstr "Edita perangkat"
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid ""
+#| "This location cannot be deleted because it still has buildings."
+msgid "This device cannot be deleted because it still has sensors."
+msgstr "Perangkat ne'e la bele hasai tanba seidauk hasai sensor sira."
+
+#. Tetun proposal: pending native-speaker / INL review.
+#, python-format
+#| msgid "Machine “%(name)s” was deleted."
+msgid "Device “%(name)s” was deleted."
+msgstr "Perangkat “%(name)s” hasai ona."
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "Machine created successfully."
+msgid "Sensor created successfully."
+msgstr "Sensor kria ho sucesu."
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "Machine updated successfully."
+msgid "Sensor updated successfully."
+msgstr "Sensor atualiza ho sucesu."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Edit sensor"
+msgstr "Edita sensor"
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid ""
+#| "This machine cannot be deleted because other records still use it."
+msgid "This sensor cannot be deleted because other records still use it."
+msgstr "Sensor ne'e la bele hasai tanba rejistu seluk sei uza."
+
+#. Tetun proposal: pending native-speaker / INL review.
+#, python-format
+#| msgid "Machine “%(name)s” was deleted."
+msgid "Sensor “%(name)s” was deleted."
+msgstr "Sensor “%(name)s” hasai ona."
+
+#. Tetun proposal: pending native-speaker / INL review.
+#| msgid "Delete"
+msgid "Delete sensor"
+msgstr "Hasai sensor"
 
 msgid "Locations"
 msgstr "Lokalizasaun"
@@ -30,15 +418,6 @@ msgstr "endereçu"
 
 msgid "time zone"
 msgstr "zona oras"
-
-msgid "active"
-msgstr "aktivu"
-
-msgid "created at"
-msgstr "kria iha"
-
-msgid "updated at"
-msgstr "atualiza iha"
 
 msgid "location"
 msgstr "lokalizasaun"
@@ -64,33 +443,12 @@ msgid ""
 "undone."
 msgstr "Ita hakarak hasai prédiu “%(name)s” ka? Ida ne'e la bele fila fali."
 
-msgid "Delete"
-msgstr "Hasai"
-
-msgid "Cancel"
-msgstr "Kansela"
-
-msgid "Breadcrumb"
-msgstr "Dalan navegasaun"
-
-msgid "Save"
-msgstr "Salva"
-
 msgid "Delete location"
 msgstr "Hasai lokalizasaun"
 
 #, python-format
 msgid "Are you sure you want to delete “%(name)s”? This cannot be undone."
 msgstr "Ita hakarak hasai “%(name)s” ka? Ida ne'e la bele fila fali."
-
-msgid "Active"
-msgstr "Aktivu"
-
-msgid "Inactive"
-msgstr "La aktivu"
-
-msgid "Edit"
-msgstr "Edita"
 
 msgid "Address"
 msgstr "Endereçu"
@@ -110,42 +468,17 @@ msgstr "Kódigu"
 msgid "Name"
 msgstr "Naran"
 
-msgid "Status"
-msgstr "Estadu"
-
-msgid "Actions"
-msgstr "Asaun sira"
-
 msgid "This location has no buildings yet."
 msgstr "Lokalizasaun ne'e seidauk iha prédiu."
 
 msgid "New location"
 msgstr "Lokalizasaun foun"
 
-msgid "Search"
-msgstr "Buka"
-
 msgid "Search by name or address"
 msgstr "Buka liu-husi naran ka endereçu"
 
 msgid "Clear"
 msgstr "Hamoos"
-
-msgid "View"
-msgstr "Haree"
-
-msgid "Pagination"
-msgstr "Pájina sira"
-
-msgid "Previous"
-msgstr "Anterior"
-
-#, python-format
-msgid "Page %(page)s of %(total)s"
-msgstr "Pájina %(page)s husi %(total)s"
-
-msgid "Next"
-msgstr "Tuir mai"
 
 msgid "No locations match your search."
 msgstr "Lokalizasaun sira la hetan ho buka ne'e."
@@ -185,195 +518,130 @@ msgstr "Prédiu ne'e la bele hasai tanba rejistu seluk sei uza."
 msgid "Building “%(name)s” was deleted."
 msgstr "Prédiu “%(name)s” hasai ona."
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Machines"
 msgstr "Mesin"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Building"
 msgstr "Prédiu"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Responsible technicians"
 msgstr "Teknisiu responsável"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Only users with the technician role are listed."
 msgstr "Lista ne'e mostra de'it user ho papél teknisiu."
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Generator"
 msgstr "Jerador"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Pump"
 msgstr "Pompa"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Compressor"
 msgstr "Kompresor"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Air conditioning / HVAC"
 msgstr "Ar kondisionadu / HVAC"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Motor"
 msgstr "Motór"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Lighting"
 msgstr "Iluminasaun"
 
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Other"
-msgstr "Seluk"
-
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Running"
 msgstr "Hala'o"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Idle"
 msgstr "Laiha serbisu"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Stopped"
 msgstr "Para"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Under maintenance"
 msgstr "Iha manutensaun"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Fault"
 msgstr "Defeitu"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "machine type"
 msgstr "tipu mesin"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "rated power (kW)"
 msgstr "pontênsia (kW)"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Installed power of the machine."
 msgstr "Pontênsia mesin ne'e nian."
 
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "status"
-msgstr "estadu"
-
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Set manually for now. Live status comes from IoT devices later."
 msgstr ""
 "Hili manual agora. Estadu diretu sei sai husi dispozitivu IoT tuir mai."
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "installed on"
 msgstr "instala iha"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "responsible technicians"
 msgstr "teknisiu responsável"
 
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "machine"
-msgstr "mesin"
-
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "machines"
 msgstr "mesin sira"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "A machine with this name already exists in this building."
 msgstr "Iha ona mesin ho naran ne'e iha prédiu ne'e."
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Delete machine"
 msgstr "Hasai mesin"
 
-#. Tetun proposal: pending native-speaker / INL review.
 #, python-format
 msgid ""
 "Are you sure you want to delete the machine “%(name)s”? This cannot be "
 "undone."
 msgstr "Ita hakarak hasai mesin “%(name)s” ka? Ida ne'e la bele fila fali."
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Location"
 msgstr "Lokalizasaun"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Type"
 msgstr "Tipu"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Rated power"
 msgstr "Pontênsia"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Installed on"
 msgstr "Instala iha"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "None assigned."
 msgstr "Seidauk iha ema hili."
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "New machine"
 msgstr "Mesin foun"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Search by machine name"
 msgstr "Buka liu-husi naran mesin"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "All locations"
 msgstr "Lokalizasaun hotu"
 
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "All statuses"
-msgstr "Estadu hotu"
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Filter"
-msgstr "Filtra"
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Clear filters"
-msgstr "Hamoos filtru"
-
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Power (kW)"
 msgstr "Pontênsia (kW)"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "No machines match your filters."
 msgstr "Mesin sira la hetan ho filtru ne'e."
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "No machines yet. Create the first one."
 msgstr "Seidauk iha mesin. Kria ida dahuluk."
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Machine created successfully."
 msgstr "Mesin kria ho sucesu."
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Machine updated successfully."
 msgstr "Mesin atualiza ho sucesu."
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "Edit machine"
 msgstr "Edita mesin"
 
-#. Tetun proposal: pending native-speaker / INL review.
 msgid "This machine cannot be deleted because other records still use it."
 msgstr "Mesin ne'e la bele hasai tanba rejistu seluk sei uza."
 
-#. Tetun proposal: pending native-speaker / INL review.
 #, python-format
 msgid "Machine “%(name)s” was deleted."
 msgstr "Mesin “%(name)s” hasai ona."

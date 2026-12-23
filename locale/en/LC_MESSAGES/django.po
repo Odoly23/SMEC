@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:54+0900\n"
+"POT-Creation-Date: 2026-12-23 13:57+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: en\n"
@@ -12,6 +12,329 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "IoT devices"
+msgstr "IoT devices"
+
+#| msgid "Machines"
+msgid "Machine"
+msgstr "Machine"
+
+#| msgid "installed on"
+msgid "Not installed yet"
+msgstr "Not installed yet"
+
+msgid "This device already has a sensor of this type."
+msgstr "This device already has a sensor of this type."
+
+msgid "Energy meter"
+msgstr "Energy meter"
+
+msgid "Gateway"
+msgstr "Gateway"
+
+msgid "Simulator"
+msgstr "Simulator"
+
+msgid "Other"
+msgstr "Other"
+
+msgid "HTTP with device key"
+msgstr "HTTP with device key"
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Disabled"
+msgstr "Disabled"
+
+msgid "Voltage"
+msgstr "Voltage"
+
+msgid "Current"
+msgstr "Current"
+
+#| msgid "Rated power"
+msgid "Active power"
+msgstr "Active power"
+
+msgid "Energy"
+msgstr "Energy"
+
+#| msgid "Operator"
+msgid "Temperature"
+msgstr "Temperature"
+
+msgid "Frequency"
+msgstr "Frequency"
+
+msgid "Power factor"
+msgstr "Power factor"
+
+msgid "serial number"
+msgstr "serial number"
+
+#| msgid "machine type"
+msgid "device type"
+msgstr "device type"
+
+msgid "protocol"
+msgstr "protocol"
+
+msgid "machine"
+msgstr "machine"
+
+#| msgid "Status"
+msgid "status"
+msgstr "status"
+
+msgid "last seen"
+msgstr "last seen"
+
+msgid "created at"
+msgstr "created at"
+
+msgid "updated at"
+msgstr "updated at"
+
+msgid "device"
+msgstr "device"
+
+msgid "devices"
+msgstr "devices"
+
+msgid "sensor type"
+msgstr "sensor type"
+
+msgid "unit"
+msgstr "unit"
+
+msgid "calibration offset"
+msgstr "calibration offset"
+
+msgid "Added to every reading from this sensor."
+msgstr "Added to every reading from this sensor."
+
+msgid "active"
+msgstr "active"
+
+msgid "sensor"
+msgstr "sensor"
+
+msgid "sensors"
+msgstr "sensors"
+
+msgid "Device key"
+msgstr "Device key"
+
+msgid "Copy this key now."
+msgstr "Copy this key now."
+
+msgid ""
+"For security it is stored only as a hash and will not be shown again. If it "
+"is lost, create a new key; the old one then stops working."
+msgstr ""
+"For security it is stored only as a hash and will not be shown again. If it "
+"is lost, create a new key; the old one then stops working."
+
+msgid "Keep this key secret. The device sends it with each reading."
+msgstr "Keep this key secret. The device sends it with each reading."
+
+#| msgid "Back to home"
+msgid "Back to device"
+msgstr "Back to device"
+
+#| msgid "Delete location"
+msgid "Delete device"
+msgstr "Delete device"
+
+#, python-format
+#| msgid ""
+#| "Are you sure you want to delete the building “%(name)s”? This cannot be "
+#| "undone."
+msgid ""
+"Are you sure you want to delete the device “%(name)s”? This cannot be "
+"undone."
+msgstr ""
+"Are you sure you want to delete the device “%(name)s”? This cannot be "
+"undone."
+
+msgid "Delete"
+msgstr "Delete"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Breadcrumb"
+msgstr "Breadcrumb"
+
+msgid "Edit"
+msgstr "Edit"
+
+#| msgid "machine type"
+msgid "Device type"
+msgstr "Device type"
+
+msgid "Protocol"
+msgstr "Protocol"
+
+msgid "Last seen"
+msgstr "Last seen"
+
+msgid "Never"
+msgstr "Never"
+
+msgid "Key issued"
+msgstr "Key issued"
+
+msgid "No key"
+msgstr "No key"
+
+msgid "The current key will stop working immediately. Create a new key?"
+msgstr "The current key will stop working immediately. Create a new key?"
+
+msgid "Create new key"
+msgstr "Create new key"
+
+msgid "Sensors"
+msgstr "Sensors"
+
+msgid "New sensor"
+msgstr "New sensor"
+
+msgid "Sensor type"
+msgstr "Sensor type"
+
+msgid "Unit"
+msgstr "Unit"
+
+msgid "Calibration offset"
+msgstr "Calibration offset"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Active"
+msgstr "Active"
+
+msgid "Inactive"
+msgstr "Inactive"
+
+#| msgid "This location has no buildings yet."
+msgid "This device has no sensors yet."
+msgstr "This device has no sensors yet."
+
+msgid "A device key is created when you save. It is shown only once."
+msgstr "A device key is created when you save. It is shown only once."
+
+msgid "Save"
+msgstr "Save"
+
+msgid "New device"
+msgstr "New device"
+
+msgid "Search"
+msgstr "Search"
+
+#| msgid "Search by name or address"
+msgid "Search by serial number"
+msgstr "Search by serial number"
+
+msgid "All statuses"
+msgstr "All statuses"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Clear filters"
+msgstr "Clear filters"
+
+msgid "Serial number"
+msgstr "Serial number"
+
+msgid "View"
+msgstr "View"
+
+msgid "Pagination"
+msgstr "Pagination"
+
+msgid "Previous"
+msgstr "Previous"
+
+#, python-format
+msgid "Page %(page)s of %(total)s"
+msgstr "Page %(page)s of %(total)s"
+
+msgid "Next"
+msgstr "Next"
+
+#| msgid "No locations match your search."
+msgid "No devices match your filters."
+msgstr "No devices match your filters."
+
+#| msgid "No locations yet. Create the first one."
+msgid "No devices yet. Register the first one."
+msgstr "No devices yet. Register the first one."
+
+#, python-format
+#| msgid ""
+#| "Are you sure you want to delete the building “%(name)s”? This cannot be "
+#| "undone."
+msgid ""
+"Are you sure you want to delete the sensor “%(name)s”? This cannot be "
+"undone."
+msgstr ""
+"Are you sure you want to delete the sensor “%(name)s”? This cannot be "
+"undone."
+
+#| msgid "Location updated successfully."
+msgid "Device updated successfully."
+msgstr "Device updated successfully."
+
+#| msgid "Edit location"
+msgid "Edit device"
+msgstr "Edit device"
+
+#| msgid ""
+#| "This location cannot be deleted because it still has buildings."
+msgid "This device cannot be deleted because it still has sensors."
+msgstr "This device cannot be deleted because it still has sensors."
+
+#, python-format
+#| msgid "Location “%(name)s” was deleted."
+msgid "Device “%(name)s” was deleted."
+msgstr "Device “%(name)s” was deleted."
+
+#| msgid "Location created successfully."
+msgid "Sensor created successfully."
+msgstr "Sensor created successfully."
+
+#| msgid "Location updated successfully."
+msgid "Sensor updated successfully."
+msgstr "Sensor updated successfully."
+
+msgid "Edit sensor"
+msgstr "Edit sensor"
+
+#| msgid ""
+#| "This building cannot be deleted because other records still use it."
+msgid "This sensor cannot be deleted because other records still use it."
+msgstr "This sensor cannot be deleted because other records still use it."
+
+#, python-format
+#| msgid "Location “%(name)s” was deleted."
+msgid "Sensor “%(name)s” was deleted."
+msgstr "Sensor “%(name)s” was deleted."
+
+#| msgid "Delete"
+msgid "Delete sensor"
+msgstr "Delete sensor"
 
 msgid "Locations"
 msgstr "Locations"
@@ -30,15 +353,6 @@ msgstr "address"
 
 msgid "time zone"
 msgstr "time zone"
-
-msgid "active"
-msgstr "active"
-
-msgid "created at"
-msgstr "created at"
-
-msgid "updated at"
-msgstr "updated at"
 
 msgid "location"
 msgstr "location"
@@ -66,33 +380,12 @@ msgstr ""
 "Are you sure you want to delete the building “%(name)s”? This cannot be "
 "undone."
 
-msgid "Delete"
-msgstr "Delete"
-
-msgid "Cancel"
-msgstr "Cancel"
-
-msgid "Breadcrumb"
-msgstr "Breadcrumb"
-
-msgid "Save"
-msgstr "Save"
-
 msgid "Delete location"
 msgstr "Delete location"
 
 #, python-format
 msgid "Are you sure you want to delete “%(name)s”? This cannot be undone."
 msgstr "Are you sure you want to delete “%(name)s”? This cannot be undone."
-
-msgid "Active"
-msgstr "Active"
-
-msgid "Inactive"
-msgstr "Inactive"
-
-msgid "Edit"
-msgstr "Edit"
 
 msgid "Address"
 msgstr "Address"
@@ -112,42 +405,17 @@ msgstr "Code"
 msgid "Name"
 msgstr "Name"
 
-msgid "Status"
-msgstr "Status"
-
-msgid "Actions"
-msgstr "Actions"
-
 msgid "This location has no buildings yet."
 msgstr "This location has no buildings yet."
 
 msgid "New location"
 msgstr "New location"
 
-msgid "Search"
-msgstr "Search"
-
 msgid "Search by name or address"
 msgstr "Search by name or address"
 
 msgid "Clear"
 msgstr "Clear"
-
-msgid "View"
-msgstr "View"
-
-msgid "Pagination"
-msgstr "Pagination"
-
-msgid "Previous"
-msgstr "Previous"
-
-#, python-format
-msgid "Page %(page)s of %(total)s"
-msgstr "Page %(page)s of %(total)s"
-
-msgid "Next"
-msgstr "Next"
 
 msgid "No locations match your search."
 msgstr "No locations match your search."
@@ -190,10 +458,9 @@ msgstr "Building “%(name)s” was deleted."
 msgid "Machines"
 msgstr "Machines"
 
-#, fuzzy
 #| msgid "Buildings"
 msgid "Building"
-msgstr "Buildings"
+msgstr "Building"
 
 msgid "Responsible technicians"
 msgstr "Responsible technicians"
@@ -201,10 +468,9 @@ msgstr "Responsible technicians"
 msgid "Only users with the technician role are listed."
 msgstr "Only users with the technician role are listed."
 
-#, fuzzy
 #| msgid "Operator"
 msgid "Generator"
-msgstr "Operator"
+msgstr "Generator"
 
 msgid "Pump"
 msgstr "Pump"
@@ -220,9 +486,6 @@ msgstr "Motor"
 
 msgid "Lighting"
 msgstr "Lighting"
-
-msgid "Other"
-msgstr "Other"
 
 msgid "Running"
 msgstr "Running"
@@ -248,11 +511,6 @@ msgstr "rated power (kW)"
 msgid "Installed power of the machine."
 msgstr "Installed power of the machine."
 
-#, fuzzy
-#| msgid "Status"
-msgid "status"
-msgstr "Status"
-
 msgid "Set manually for now. Live status comes from IoT devices later."
 msgstr "Set manually for now. Live status comes from IoT devices later."
 
@@ -262,23 +520,18 @@ msgstr "installed on"
 msgid "responsible technicians"
 msgstr "responsible technicians"
 
-msgid "machine"
-msgstr "machine"
-
 msgid "machines"
 msgstr "machines"
 
-#, fuzzy
 #| msgid "A building with this code already exists in this location."
 msgid "A machine with this name already exists in this building."
-msgstr "A building with this code already exists in this location."
+msgstr "A machine with this name already exists in this building."
 
-#, fuzzy
 #| msgid "Delete location"
 msgid "Delete machine"
-msgstr "Delete location"
+msgstr "Delete machine"
 
-#, fuzzy, python-format
+#, python-format
 #| msgid ""
 #| "Are you sure you want to delete the building “%(name)s”? This cannot be "
 #| "undone."
@@ -286,13 +539,12 @@ msgid ""
 "Are you sure you want to delete the machine “%(name)s”? This cannot be "
 "undone."
 msgstr ""
-"Are you sure you want to delete the building “%(name)s”? This cannot be "
+"Are you sure you want to delete the machine “%(name)s”? This cannot be "
 "undone."
 
-#, fuzzy
 #| msgid "Locations"
 msgid "Location"
-msgstr "Locations"
+msgstr "Location"
 
 msgid "Type"
 msgstr "Type"
@@ -306,68 +558,50 @@ msgstr "Installed on"
 msgid "None assigned."
 msgstr "None assigned."
 
-#, fuzzy
 #| msgid "New location"
 msgid "New machine"
-msgstr "New location"
+msgstr "New machine"
 
-#, fuzzy
 #| msgid "Search by name or address"
 msgid "Search by machine name"
-msgstr "Search by name or address"
+msgstr "Search by machine name"
 
-#, fuzzy
 #| msgid "locations"
 msgid "All locations"
-msgstr "locations"
-
-msgid "All statuses"
-msgstr "All statuses"
-
-msgid "Filter"
-msgstr "Filter"
-
-msgid "Clear filters"
-msgstr "Clear filters"
+msgstr "All locations"
 
 msgid "Power (kW)"
 msgstr "Power (kW)"
 
-#, fuzzy
 #| msgid "No locations match your search."
 msgid "No machines match your filters."
-msgstr "No locations match your search."
+msgstr "No machines match your filters."
 
-#, fuzzy
 #| msgid "No locations yet. Create the first one."
 msgid "No machines yet. Create the first one."
-msgstr "No locations yet. Create the first one."
+msgstr "No machines yet. Create the first one."
 
-#, fuzzy
 #| msgid "Location created successfully."
 msgid "Machine created successfully."
-msgstr "Location created successfully."
+msgstr "Machine created successfully."
 
-#, fuzzy
 #| msgid "Location updated successfully."
 msgid "Machine updated successfully."
-msgstr "Location updated successfully."
+msgstr "Machine updated successfully."
 
-#, fuzzy
 #| msgid "Edit location"
 msgid "Edit machine"
-msgstr "Edit location"
+msgstr "Edit machine"
 
-#, fuzzy
 #| msgid ""
 #| "This building cannot be deleted because other records still use it."
 msgid "This machine cannot be deleted because other records still use it."
-msgstr "This building cannot be deleted because other records still use it."
+msgstr "This machine cannot be deleted because other records still use it."
 
-#, fuzzy, python-format
+#, python-format
 #| msgid "Location “%(name)s” was deleted."
 msgid "Machine “%(name)s” was deleted."
-msgstr "Location “%(name)s” was deleted."
+msgstr "Machine “%(name)s” was deleted."
 
 msgid "Main"
 msgstr "Main"

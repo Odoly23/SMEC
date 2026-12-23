@@ -1,0 +1,17 @@
+{% extends "main/layout.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="row justify-content-center">
+	<div class="col-md-10 col-lg-8">
+		<h3 class="mb-3">{% translate "Device key" %}: {{ device.serial_number }}</h3>
+		<div class="alert alert-warning" role="alert">
+			<strong>{% translate "Copy this key now." %}</strong>
+			{% translate "For security it is stored only as a hash and will not be shown again. If it is lost, create a new key; the old one then stops working." %}
+		</div>
+		<code class="d-block p-3 mb-3 bg-light border rounded text-break" id="device-key">{{ key }}</code>
+		<p class="small text-muted">{% translate "Keep this key secret. The device sends it with each reading." %}</p>
+		<a class="btn btn-primary" href="{{ device.get_absolute_url }}">{% translate "Back to device" %}</a>
+	</div>
+</div>
+{% endblock %}

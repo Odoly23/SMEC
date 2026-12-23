@@ -221,3 +221,18 @@ class TranslationCatalogTests(TestCase):
         for lang in ["tet", "id", "en", "pt"]:
             self.assertTrue((LOCALE_DIR / lang / "LC_MESSAGES" / "django.mo").exists(), lang)
             self.assertTrue((LOCALE_DIR / lang / "LC_MESSAGES" / "djangojs.mo").exists(), lang)
+
+
+class CatalogHygieneTests(TestCase):
+    def test_no_fuzzy_entries_in_catalogs(self):
+        # makemessages copies translations of similar strings into fuzzy entries.
+        # Those are not compiled, and a wrong copy would show the wrong text.
+        from pathlib import Path
+
+        from django.conf import settings
+
+        for locale_path in settings.LOCALE_PATHS:
+            for po_file in Path(locale_path).rglob("*.po"):
+                # The header block (up to the first blank line) is skipped.
+                body = po_file.read_text(encoding="utf-8").partition("\n\n")[2]
+                self.assertNotIn("#, fuzzy", body, f"Fuzzy entry in {po_file}; review and remove the flag.")

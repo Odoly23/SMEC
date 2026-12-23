@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     "main",
     "locations",
     "machines",
+    "iot",
 ]
 
 MIDDLEWARE = [

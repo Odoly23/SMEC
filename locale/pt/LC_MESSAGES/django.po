@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:54+0900\n"
+"POT-Creation-Date: 2026-12-23 13:57+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: pt\n"
@@ -12,6 +12,331 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "IoT devices"
+msgstr "Dispositivos IoT"
+
+#| msgid "Machines"
+msgid "Machine"
+msgstr "Máquina"
+
+#| msgid "installed on"
+msgid "Not installed yet"
+msgstr "Ainda não instalado"
+
+msgid "This device already has a sensor of this type."
+msgstr "Este dispositivo já tem um sensor deste tipo."
+
+msgid "Energy meter"
+msgstr "Contador de energia"
+
+msgid "Gateway"
+msgstr "Gateway"
+
+msgid "Simulator"
+msgstr "Simulador"
+
+msgid "Other"
+msgstr "Outro"
+
+msgid "HTTP with device key"
+msgstr "HTTP com chave do dispositivo"
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Disabled"
+msgstr "Desativado"
+
+msgid "Voltage"
+msgstr "Tensão"
+
+msgid "Current"
+msgstr "Corrente"
+
+#| msgid "Rated power"
+msgid "Active power"
+msgstr "Potência ativa"
+
+msgid "Energy"
+msgstr "Energia"
+
+#| msgid "Operator"
+msgid "Temperature"
+msgstr "Temperatura"
+
+msgid "Frequency"
+msgstr "Frequência"
+
+msgid "Power factor"
+msgstr "Fator de potência"
+
+msgid "serial number"
+msgstr "número de série"
+
+#| msgid "machine type"
+msgid "device type"
+msgstr "tipo de dispositivo"
+
+msgid "protocol"
+msgstr "protocolo"
+
+msgid "machine"
+msgstr "máquina"
+
+msgid "status"
+msgstr "estado"
+
+msgid "last seen"
+msgstr "visto pela última vez"
+
+msgid "created at"
+msgstr "criado em"
+
+msgid "updated at"
+msgstr "atualizado em"
+
+msgid "device"
+msgstr "dispositivo"
+
+msgid "devices"
+msgstr "dispositivos"
+
+msgid "sensor type"
+msgstr "tipo de sensor"
+
+msgid "unit"
+msgstr "unidade"
+
+msgid "calibration offset"
+msgstr "desvio de calibração"
+
+msgid "Added to every reading from this sensor."
+msgstr "Somado a cada leitura deste sensor."
+
+msgid "active"
+msgstr "ativo"
+
+msgid "sensor"
+msgstr "sensor"
+
+msgid "sensors"
+msgstr "sensores"
+
+msgid "Device key"
+msgstr "Chave do dispositivo"
+
+msgid "Copy this key now."
+msgstr "Copie esta chave agora."
+
+msgid ""
+"For security it is stored only as a hash and will not be shown again. If it "
+"is lost, create a new key; the old one then stops working."
+msgstr ""
+"Por segurança, a chave é guardada apenas como hash e não será mostrada "
+"novamente. Se a perder, crie uma nova chave; a antiga deixa de funcionar."
+
+msgid "Keep this key secret. The device sends it with each reading."
+msgstr "Mantenha esta chave secreta. O dispositivo envia-a em cada leitura."
+
+#| msgid "Back to home"
+msgid "Back to device"
+msgstr "Voltar ao dispositivo"
+
+#| msgid "Delete machine"
+msgid "Delete device"
+msgstr "Eliminar dispositivo"
+
+#, python-format
+#| msgid ""
+#| "Are you sure you want to delete the machine “%(name)s”? This cannot be "
+#| "undone."
+msgid ""
+"Are you sure you want to delete the device “%(name)s”? This cannot be "
+"undone."
+msgstr ""
+"Tem a certeza de que pretende eliminar o dispositivo “%(name)s”? Esta ação "
+"não pode ser revertida."
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Breadcrumb"
+msgstr "Caminho de navegação"
+
+msgid "Edit"
+msgstr "Editar"
+
+#| msgid "machine type"
+msgid "Device type"
+msgstr "Tipo de dispositivo"
+
+msgid "Protocol"
+msgstr "Protocolo"
+
+msgid "Last seen"
+msgstr "Visto pela última vez"
+
+msgid "Never"
+msgstr "Nunca"
+
+msgid "Key issued"
+msgstr "Chave emitida"
+
+msgid "No key"
+msgstr "Sem chave"
+
+msgid "The current key will stop working immediately. Create a new key?"
+msgstr ""
+"A chave atual deixará de funcionar imediatamente. Criar uma nova chave?"
+
+msgid "Create new key"
+msgstr "Criar nova chave"
+
+msgid "Sensors"
+msgstr "Sensores"
+
+msgid "New sensor"
+msgstr "Novo sensor"
+
+msgid "Sensor type"
+msgstr "Tipo de sensor"
+
+msgid "Unit"
+msgstr "Unidade"
+
+msgid "Calibration offset"
+msgstr "Desvio de calibração"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Actions"
+msgstr "Ações"
+
+msgid "Active"
+msgstr "Ativo"
+
+msgid "Inactive"
+msgstr "Inativo"
+
+#| msgid "This location has no buildings yet."
+msgid "This device has no sensors yet."
+msgstr "Este dispositivo ainda não tem sensores."
+
+msgid "A device key is created when you save. It is shown only once."
+msgstr ""
+"A chave do dispositivo é criada ao guardar. É mostrada apenas uma vez."
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "New device"
+msgstr "Novo dispositivo"
+
+msgid "Search"
+msgstr "Pesquisar"
+
+#| msgid "Search by machine name"
+msgid "Search by serial number"
+msgstr "Pesquisar por número de série"
+
+msgid "All statuses"
+msgstr "Todos os estados"
+
+msgid "Filter"
+msgstr "Filtrar"
+
+msgid "Clear filters"
+msgstr "Limpar filtros"
+
+msgid "Serial number"
+msgstr "Número de série"
+
+msgid "View"
+msgstr "Ver"
+
+msgid "Pagination"
+msgstr "Paginação"
+
+msgid "Previous"
+msgstr "Anterior"
+
+#, python-format
+msgid "Page %(page)s of %(total)s"
+msgstr "Página %(page)s de %(total)s"
+
+msgid "Next"
+msgstr "Seguinte"
+
+#| msgid "No machines match your filters."
+msgid "No devices match your filters."
+msgstr "Nenhum dispositivo corresponde aos filtros."
+
+#| msgid "No machines yet. Create the first one."
+msgid "No devices yet. Register the first one."
+msgstr "Ainda não há dispositivos. Registe o primeiro."
+
+#, python-format
+#| msgid ""
+#| "Are you sure you want to delete the machine “%(name)s”? This cannot be "
+#| "undone."
+msgid ""
+"Are you sure you want to delete the sensor “%(name)s”? This cannot be "
+"undone."
+msgstr ""
+"Tem a certeza de que pretende eliminar o sensor “%(name)s”? Esta ação não "
+"pode ser revertida."
+
+#| msgid "Machine updated successfully."
+msgid "Device updated successfully."
+msgstr "Dispositivo atualizado com sucesso."
+
+#| msgid "Edit machine"
+msgid "Edit device"
+msgstr "Editar dispositivo"
+
+#| msgid ""
+#| "This location cannot be deleted because it still has buildings."
+msgid "This device cannot be deleted because it still has sensors."
+msgstr "Este dispositivo não pode ser eliminado porque ainda tem sensores."
+
+#, python-format
+#| msgid "Machine “%(name)s” was deleted."
+msgid "Device “%(name)s” was deleted."
+msgstr "Dispositivo “%(name)s” eliminado."
+
+#| msgid "Machine created successfully."
+msgid "Sensor created successfully."
+msgstr "Sensor criado com sucesso."
+
+#| msgid "Machine updated successfully."
+msgid "Sensor updated successfully."
+msgstr "Sensor atualizado com sucesso."
+
+msgid "Edit sensor"
+msgstr "Editar sensor"
+
+#| msgid ""
+#| "This machine cannot be deleted because other records still use it."
+msgid "This sensor cannot be deleted because other records still use it."
+msgstr ""
+"Este sensor não pode ser eliminado porque outros registos ainda o utilizam."
+
+#, python-format
+#| msgid "Machine “%(name)s” was deleted."
+msgid "Sensor “%(name)s” was deleted."
+msgstr "Sensor “%(name)s” eliminado."
+
+#| msgid "Delete"
+msgid "Delete sensor"
+msgstr "Eliminar sensor"
 
 msgid "Locations"
 msgstr "Localizações"
@@ -30,15 +355,6 @@ msgstr "morada"
 
 msgid "time zone"
 msgstr "fuso horário"
-
-msgid "active"
-msgstr "ativo"
-
-msgid "created at"
-msgstr "criado em"
-
-msgid "updated at"
-msgstr "atualizado em"
 
 msgid "location"
 msgstr "localização"
@@ -66,18 +382,6 @@ msgstr ""
 "Tem a certeza de que pretende eliminar o edifício “%(name)s”? Esta ação não "
 "pode ser revertida."
 
-msgid "Delete"
-msgstr "Eliminar"
-
-msgid "Cancel"
-msgstr "Cancelar"
-
-msgid "Breadcrumb"
-msgstr "Caminho de navegação"
-
-msgid "Save"
-msgstr "Guardar"
-
 msgid "Delete location"
 msgstr "Eliminar localização"
 
@@ -86,15 +390,6 @@ msgid "Are you sure you want to delete “%(name)s”? This cannot be undone."
 msgstr ""
 "Tem a certeza de que pretende eliminar “%(name)s”? Esta ação não pode ser "
 "revertida."
-
-msgid "Active"
-msgstr "Ativo"
-
-msgid "Inactive"
-msgstr "Inativo"
-
-msgid "Edit"
-msgstr "Editar"
 
 msgid "Address"
 msgstr "Morada"
@@ -114,42 +409,17 @@ msgstr "Código"
 msgid "Name"
 msgstr "Nome"
 
-msgid "Status"
-msgstr "Estado"
-
-msgid "Actions"
-msgstr "Ações"
-
 msgid "This location has no buildings yet."
 msgstr "Esta localização ainda não tem edifícios."
 
 msgid "New location"
 msgstr "Nova localização"
 
-msgid "Search"
-msgstr "Pesquisar"
-
 msgid "Search by name or address"
 msgstr "Pesquisar por nome ou morada"
 
 msgid "Clear"
 msgstr "Limpar"
-
-msgid "View"
-msgstr "Ver"
-
-msgid "Pagination"
-msgstr "Paginação"
-
-msgid "Previous"
-msgstr "Anterior"
-
-#, python-format
-msgid "Page %(page)s of %(total)s"
-msgstr "Página %(page)s de %(total)s"
-
-msgid "Next"
-msgstr "Seguinte"
 
 msgid "No locations match your search."
 msgstr "Nenhuma localização corresponde à pesquisa."
@@ -221,9 +491,6 @@ msgstr "Motor"
 msgid "Lighting"
 msgstr "Iluminação"
 
-msgid "Other"
-msgstr "Outro"
-
 msgid "Running"
 msgstr "Em funcionamento"
 
@@ -248,9 +515,6 @@ msgstr "potência nominal (kW)"
 msgid "Installed power of the machine."
 msgstr "Potência instalada da máquina."
 
-msgid "status"
-msgstr "estado"
-
 msgid "Set manually for now. Live status comes from IoT devices later."
 msgstr ""
 "Definido manualmente por agora. O estado em tempo real virá dos dispositivos"
@@ -261,9 +525,6 @@ msgstr "instalado em"
 
 msgid "responsible technicians"
 msgstr "técnicos responsáveis"
-
-msgid "machine"
-msgstr "máquina"
 
 msgid "machines"
 msgstr "máquinas"
@@ -305,15 +566,6 @@ msgstr "Pesquisar por nome da máquina"
 
 msgid "All locations"
 msgstr "Todas as localizações"
-
-msgid "All statuses"
-msgstr "Todos os estados"
-
-msgid "Filter"
-msgstr "Filtrar"
-
-msgid "Clear filters"
-msgstr "Limpar filtros"
 
 msgid "Power (kW)"
 msgstr "Potência (kW)"

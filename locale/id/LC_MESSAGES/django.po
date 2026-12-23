@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:54+0900\n"
+"POT-Creation-Date: 2026-12-23 13:57+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: id\n"
@@ -12,6 +12,330 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "IoT devices"
+msgstr "Perangkat IoT"
+
+#| msgid "Machines"
+msgid "Machine"
+msgstr "Mesin"
+
+#| msgid "installed on"
+msgid "Not installed yet"
+msgstr "Belum dipasang"
+
+msgid "This device already has a sensor of this type."
+msgstr "Perangkat ini sudah memiliki sensor dengan jenis ini."
+
+msgid "Energy meter"
+msgstr "Meter energi"
+
+msgid "Gateway"
+msgstr "Gateway"
+
+msgid "Simulator"
+msgstr "Simulator"
+
+msgid "Other"
+msgstr "Lainnya"
+
+msgid "HTTP with device key"
+msgstr "HTTP dengan kunci perangkat"
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Disabled"
+msgstr "Nonaktif"
+
+msgid "Voltage"
+msgstr "Tegangan"
+
+msgid "Current"
+msgstr "Arus"
+
+#| msgid "Rated power"
+msgid "Active power"
+msgstr "Daya aktif"
+
+msgid "Energy"
+msgstr "Energi"
+
+#| msgid "Operator"
+msgid "Temperature"
+msgstr "Suhu"
+
+msgid "Frequency"
+msgstr "Frekuensi"
+
+msgid "Power factor"
+msgstr "Faktor daya"
+
+msgid "serial number"
+msgstr "nomor seri"
+
+#| msgid "machine type"
+msgid "device type"
+msgstr "jenis perangkat"
+
+msgid "protocol"
+msgstr "protokol"
+
+msgid "machine"
+msgstr "mesin"
+
+msgid "status"
+msgstr "status"
+
+msgid "last seen"
+msgstr "terakhir terlihat"
+
+msgid "created at"
+msgstr "dibuat pada"
+
+msgid "updated at"
+msgstr "diperbarui pada"
+
+msgid "device"
+msgstr "perangkat"
+
+msgid "devices"
+msgstr "perangkat"
+
+msgid "sensor type"
+msgstr "jenis sensor"
+
+msgid "unit"
+msgstr "satuan"
+
+msgid "calibration offset"
+msgstr "offset kalibrasi"
+
+msgid "Added to every reading from this sensor."
+msgstr "Ditambahkan pada setiap pembacaan dari sensor ini."
+
+msgid "active"
+msgstr "aktif"
+
+msgid "sensor"
+msgstr "sensor"
+
+msgid "sensors"
+msgstr "sensor"
+
+msgid "Device key"
+msgstr "Kunci perangkat"
+
+msgid "Copy this key now."
+msgstr "Salin kunci ini sekarang."
+
+msgid ""
+"For security it is stored only as a hash and will not be shown again. If it "
+"is lost, create a new key; the old one then stops working."
+msgstr ""
+"Demi keamanan, kunci hanya disimpan sebagai hash dan tidak akan ditampilkan "
+"lagi. Jika hilang, buat kunci baru; kunci lama tidak lagi berlaku."
+
+msgid "Keep this key secret. The device sends it with each reading."
+msgstr ""
+"Rahasiakan kunci ini. Perangkat mengirimkannya bersama setiap pembacaan."
+
+#| msgid "Back to home"
+msgid "Back to device"
+msgstr "Kembali ke perangkat"
+
+#| msgid "Delete machine"
+msgid "Delete device"
+msgstr "Hapus perangkat"
+
+#, python-format
+#| msgid ""
+#| "Are you sure you want to delete the machine “%(name)s”? This cannot be "
+#| "undone."
+msgid ""
+"Are you sure you want to delete the device “%(name)s”? This cannot be "
+"undone."
+msgstr ""
+"Yakin ingin menghapus perangkat “%(name)s”? Tindakan ini tidak dapat "
+"dibatalkan."
+
+msgid "Delete"
+msgstr "Hapus"
+
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "Breadcrumb"
+msgstr "Jejak navigasi"
+
+msgid "Edit"
+msgstr "Ubah"
+
+#| msgid "machine type"
+msgid "Device type"
+msgstr "Jenis perangkat"
+
+msgid "Protocol"
+msgstr "Protokol"
+
+msgid "Last seen"
+msgstr "Terakhir terlihat"
+
+msgid "Never"
+msgstr "Belum pernah"
+
+msgid "Key issued"
+msgstr "Kunci sudah dibuat"
+
+msgid "No key"
+msgstr "Belum ada kunci"
+
+msgid "The current key will stop working immediately. Create a new key?"
+msgstr "Kunci saat ini akan langsung tidak berlaku. Buat kunci baru?"
+
+msgid "Create new key"
+msgstr "Buat kunci baru"
+
+msgid "Sensors"
+msgstr "Sensor"
+
+msgid "New sensor"
+msgstr "Sensor baru"
+
+msgid "Sensor type"
+msgstr "Jenis sensor"
+
+msgid "Unit"
+msgstr "Satuan"
+
+msgid "Calibration offset"
+msgstr "Offset kalibrasi"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Actions"
+msgstr "Tindakan"
+
+msgid "Active"
+msgstr "Aktif"
+
+msgid "Inactive"
+msgstr "Tidak aktif"
+
+#| msgid "This location has no buildings yet."
+msgid "This device has no sensors yet."
+msgstr "Perangkat ini belum memiliki sensor."
+
+msgid "A device key is created when you save. It is shown only once."
+msgstr ""
+"Kunci perangkat dibuat saat Anda menyimpan. Kunci hanya ditampilkan sekali."
+
+msgid "Save"
+msgstr "Simpan"
+
+msgid "New device"
+msgstr "Perangkat baru"
+
+msgid "Search"
+msgstr "Cari"
+
+#| msgid "Search by machine name"
+msgid "Search by serial number"
+msgstr "Cari berdasarkan nomor seri"
+
+msgid "All statuses"
+msgstr "Semua status"
+
+msgid "Filter"
+msgstr "Saring"
+
+msgid "Clear filters"
+msgstr "Hapus filter"
+
+msgid "Serial number"
+msgstr "Nomor seri"
+
+msgid "View"
+msgstr "Lihat"
+
+msgid "Pagination"
+msgstr "Navigasi halaman"
+
+msgid "Previous"
+msgstr "Sebelumnya"
+
+#, python-format
+msgid "Page %(page)s of %(total)s"
+msgstr "Halaman %(page)s dari %(total)s"
+
+msgid "Next"
+msgstr "Berikutnya"
+
+#| msgid "No machines match your filters."
+msgid "No devices match your filters."
+msgstr "Tidak ada perangkat yang cocok dengan filter."
+
+#| msgid "No machines yet. Create the first one."
+msgid "No devices yet. Register the first one."
+msgstr "Belum ada perangkat. Daftarkan yang pertama."
+
+#, python-format
+#| msgid ""
+#| "Are you sure you want to delete the machine “%(name)s”? This cannot be "
+#| "undone."
+msgid ""
+"Are you sure you want to delete the sensor “%(name)s”? This cannot be "
+"undone."
+msgstr ""
+"Yakin ingin menghapus sensor “%(name)s”? Tindakan ini tidak dapat "
+"dibatalkan."
+
+#| msgid "Machine updated successfully."
+msgid "Device updated successfully."
+msgstr "Perangkat berhasil diperbarui."
+
+#| msgid "Edit machine"
+msgid "Edit device"
+msgstr "Ubah perangkat"
+
+#| msgid ""
+#| "This location cannot be deleted because it still has buildings."
+msgid "This device cannot be deleted because it still has sensors."
+msgstr "Perangkat ini tidak dapat dihapus karena masih memiliki sensor."
+
+#, python-format
+#| msgid "Machine “%(name)s” was deleted."
+msgid "Device “%(name)s” was deleted."
+msgstr "Perangkat “%(name)s” telah dihapus."
+
+#| msgid "Machine created successfully."
+msgid "Sensor created successfully."
+msgstr "Sensor berhasil dibuat."
+
+#| msgid "Machine updated successfully."
+msgid "Sensor updated successfully."
+msgstr "Sensor berhasil diperbarui."
+
+msgid "Edit sensor"
+msgstr "Ubah sensor"
+
+#| msgid ""
+#| "This machine cannot be deleted because other records still use it."
+msgid "This sensor cannot be deleted because other records still use it."
+msgstr "Sensor ini tidak dapat dihapus karena masih digunakan oleh data lain."
+
+#, python-format
+#| msgid "Machine “%(name)s” was deleted."
+msgid "Sensor “%(name)s” was deleted."
+msgstr "Sensor “%(name)s” telah dihapus."
+
+#| msgid "Delete"
+msgid "Delete sensor"
+msgstr "Hapus sensor"
 
 msgid "Locations"
 msgstr "Lokasi"
@@ -30,15 +354,6 @@ msgstr "alamat"
 
 msgid "time zone"
 msgstr "zona waktu"
-
-msgid "active"
-msgstr "aktif"
-
-msgid "created at"
-msgstr "dibuat pada"
-
-msgid "updated at"
-msgstr "diperbarui pada"
 
 msgid "location"
 msgstr "lokasi"
@@ -66,18 +381,6 @@ msgstr ""
 "Yakin ingin menghapus gedung “%(name)s”? Tindakan ini tidak dapat "
 "dibatalkan."
 
-msgid "Delete"
-msgstr "Hapus"
-
-msgid "Cancel"
-msgstr "Batal"
-
-msgid "Breadcrumb"
-msgstr "Jejak navigasi"
-
-msgid "Save"
-msgstr "Simpan"
-
 msgid "Delete location"
 msgstr "Hapus lokasi"
 
@@ -85,15 +388,6 @@ msgstr "Hapus lokasi"
 msgid "Are you sure you want to delete “%(name)s”? This cannot be undone."
 msgstr ""
 "Yakin ingin menghapus “%(name)s”? Tindakan ini tidak dapat dibatalkan."
-
-msgid "Active"
-msgstr "Aktif"
-
-msgid "Inactive"
-msgstr "Tidak aktif"
-
-msgid "Edit"
-msgstr "Ubah"
 
 msgid "Address"
 msgstr "Alamat"
@@ -113,42 +407,17 @@ msgstr "Kode"
 msgid "Name"
 msgstr "Nama"
 
-msgid "Status"
-msgstr "Status"
-
-msgid "Actions"
-msgstr "Tindakan"
-
 msgid "This location has no buildings yet."
 msgstr "Lokasi ini belum memiliki gedung."
 
 msgid "New location"
 msgstr "Lokasi baru"
 
-msgid "Search"
-msgstr "Cari"
-
 msgid "Search by name or address"
 msgstr "Cari berdasarkan nama atau alamat"
 
 msgid "Clear"
 msgstr "Bersihkan"
-
-msgid "View"
-msgstr "Lihat"
-
-msgid "Pagination"
-msgstr "Navigasi halaman"
-
-msgid "Previous"
-msgstr "Sebelumnya"
-
-#, python-format
-msgid "Page %(page)s of %(total)s"
-msgstr "Halaman %(page)s dari %(total)s"
-
-msgid "Next"
-msgstr "Berikutnya"
 
 msgid "No locations match your search."
 msgstr "Tidak ada lokasi yang cocok dengan pencarian Anda."
@@ -218,9 +487,6 @@ msgstr "Motor"
 msgid "Lighting"
 msgstr "Penerangan"
 
-msgid "Other"
-msgstr "Lainnya"
-
 msgid "Running"
 msgstr "Beroperasi"
 
@@ -245,9 +511,6 @@ msgstr "daya terpasang (kW)"
 msgid "Installed power of the machine."
 msgstr "Daya terpasang mesin."
 
-msgid "status"
-msgstr "status"
-
 msgid "Set manually for now. Live status comes from IoT devices later."
 msgstr ""
 "Diatur manual untuk saat ini. Status langsung akan berasal dari perangkat "
@@ -258,9 +521,6 @@ msgstr "dipasang pada"
 
 msgid "responsible technicians"
 msgstr "teknisi penanggung jawab"
-
-msgid "machine"
-msgstr "mesin"
 
 msgid "machines"
 msgstr "mesin"
@@ -301,15 +561,6 @@ msgstr "Cari berdasarkan nama mesin"
 
 msgid "All locations"
 msgstr "Semua lokasi"
-
-msgid "All statuses"
-msgstr "Semua status"
-
-msgid "Filter"
-msgstr "Saring"
-
-msgid "Clear filters"
-msgstr "Hapus filter"
 
 msgid "Power (kW)"
 msgstr "Daya (kW)"

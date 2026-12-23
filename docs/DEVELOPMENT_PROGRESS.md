@@ -20,7 +20,7 @@ Legenda status: `selesai` · `berjalan` · `diblokir` · `belum dimulai`
 | 7 | Dashboard Bootstrap 4 multibahasa | berjalan | Layout dari template pemilik, navbar, beranda, halaman error; widget belum ada |
 | 8 | Lokasi, gedung, dan ruang | berjalan | Model `Location` dan `Building` dengan CRUD, pencarian, validasi zona waktu dan kode gedung unik per lokasi, 47 test |
 | 9 | Manajemen mesin | berjalan | Model `Machine` (tipe, daya, status, teknisi penanggung jawab) dengan CRUD, filter lokasi dan status, pencarian, dan perlindungan hapus gedung; status masih diatur manual |
-| 10 | Manajemen perangkat IoT dan sensor | belum dimulai | |
+| 10 | Manajemen perangkat IoT dan sensor | berjalan | Model `Device` dan `Sensor`, kunci perangkat hanya disimpan sebagai hash dan ditampilkan sekali, protokol HTTP dipilih; 93 test |
 | 11 | API monitoring konsumsi listrik | belum dimulai | |
 | 12 | Simulator perangkat keras | belum dimulai | |
 | 13 | Integrasi perangkat fisik | belum dimulai | |
@@ -112,7 +112,17 @@ pengujian browser dilihat langsung (screenshot desktop dan mobile).
   `views.py` tiap aplikasi, `users/urls.py`, `report/api/*.py`, `requirements.txt`, dan tiga
   template yang hilang (atau konfirmasi tidak dipakai).
 
-## Pengerjaan terbaru: modul mesin (Phase 9)
+## Pengerjaan terbaru: modul IoT (Phase 10)
+
+- Aplikasi `iot`: `Device` (nomor seri unik, tipe, protokol, mesin opsional, status, terakhir terlihat) dan `Sensor` (tipe, satuan otomatis, offset kalibrasi, aktif; satu tipe per perangkat).
+- Keputusan: protokol **HTTP dengan kunci perangkat**. MQTT dan Modbus belum didukung karena butuh broker atau perangkat keras; kolom protokol sudah disiapkan untuk menambahnya nanti.
+- Kunci perangkat dibuat 256-bit, hanya hash SHA-256 yang disimpan, ditampilkan sekali dengan header `no-store`, dan kunci lama langsung tidak berlaku saat dibuat ulang. Method `authenticate()` menolak perangkat yang nonaktif; endpoint pembacaan memakainya di Phase 11.
+- Perangkat yang masih punya sensor tidak bisa dihapus; mesin yang dihapus membuat perangkat kembali tidak terpasang.
+- Status perangkat masih diatur manual; pembaruan `last_seen_at` akan datang dari data pembacaan (Phase 11).
+- Perbaikan katalog: `makemessages` sempat menyalin terjemahan string mirip ke entri fuzzy yang salah. Semua entri sudah diperbaiki, dan test baru mencegah entri fuzzy tersisa.
+- Verifikasi: 93 test lulus; uji browser daftar, detail, dan halaman kunci sekali tampil.
+
+## Pengerjaan sebelumnya: modul mesin (Phase 9)
 
 - Aplikasi `machines`: `Machine` terikat ke gedung (`PROTECT`), nama unik per gedung, daya > 0, status (running, idle, stopped, maintenance, fault), tanggal pasang, dan teknisi penanggung jawab (hanya peran teknisi).
 - Gedung yang masih punya mesin tidak bisa dihapus, dengan pesan error.
