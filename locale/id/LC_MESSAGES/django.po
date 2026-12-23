@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:57+0900\n"
+"POT-Creation-Date: 2026-12-23 14:07+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: id\n"
@@ -16,11 +16,9 @@ msgstr ""
 msgid "IoT devices"
 msgstr "Perangkat IoT"
 
-#| msgid "Machines"
 msgid "Machine"
 msgstr "Mesin"
 
-#| msgid "installed on"
 msgid "Not installed yet"
 msgstr "Belum dipasang"
 
@@ -57,14 +55,12 @@ msgstr "Tegangan"
 msgid "Current"
 msgstr "Arus"
 
-#| msgid "Rated power"
 msgid "Active power"
 msgstr "Daya aktif"
 
 msgid "Energy"
 msgstr "Energi"
 
-#| msgid "Operator"
 msgid "Temperature"
 msgstr "Suhu"
 
@@ -77,7 +73,6 @@ msgstr "Faktor daya"
 msgid "serial number"
 msgstr "nomor seri"
 
-#| msgid "machine type"
 msgid "device type"
 msgstr "jenis perangkat"
 
@@ -143,18 +138,13 @@ msgid "Keep this key secret. The device sends it with each reading."
 msgstr ""
 "Rahasiakan kunci ini. Perangkat mengirimkannya bersama setiap pembacaan."
 
-#| msgid "Back to home"
 msgid "Back to device"
 msgstr "Kembali ke perangkat"
 
-#| msgid "Delete machine"
 msgid "Delete device"
 msgstr "Hapus perangkat"
 
 #, python-format
-#| msgid ""
-#| "Are you sure you want to delete the machine “%(name)s”? This cannot be "
-#| "undone."
 msgid ""
 "Are you sure you want to delete the device “%(name)s”? This cannot be "
 "undone."
@@ -174,7 +164,6 @@ msgstr "Jejak navigasi"
 msgid "Edit"
 msgstr "Ubah"
 
-#| msgid "machine type"
 msgid "Device type"
 msgstr "Jenis perangkat"
 
@@ -226,7 +215,6 @@ msgstr "Aktif"
 msgid "Inactive"
 msgstr "Tidak aktif"
 
-#| msgid "This location has no buildings yet."
 msgid "This device has no sensors yet."
 msgstr "Perangkat ini belum memiliki sensor."
 
@@ -243,7 +231,6 @@ msgstr "Perangkat baru"
 msgid "Search"
 msgstr "Cari"
 
-#| msgid "Search by machine name"
 msgid "Search by serial number"
 msgstr "Cari berdasarkan nomor seri"
 
@@ -275,18 +262,13 @@ msgstr "Halaman %(page)s dari %(total)s"
 msgid "Next"
 msgstr "Berikutnya"
 
-#| msgid "No machines match your filters."
 msgid "No devices match your filters."
 msgstr "Tidak ada perangkat yang cocok dengan filter."
 
-#| msgid "No machines yet. Create the first one."
 msgid "No devices yet. Register the first one."
 msgstr "Belum ada perangkat. Daftarkan yang pertama."
 
 #, python-format
-#| msgid ""
-#| "Are you sure you want to delete the machine “%(name)s”? This cannot be "
-#| "undone."
 msgid ""
 "Are you sure you want to delete the sensor “%(name)s”? This cannot be "
 "undone."
@@ -294,46 +276,35 @@ msgstr ""
 "Yakin ingin menghapus sensor “%(name)s”? Tindakan ini tidak dapat "
 "dibatalkan."
 
-#| msgid "Machine updated successfully."
 msgid "Device updated successfully."
 msgstr "Perangkat berhasil diperbarui."
 
-#| msgid "Edit machine"
 msgid "Edit device"
 msgstr "Ubah perangkat"
 
-#| msgid ""
-#| "This location cannot be deleted because it still has buildings."
 msgid "This device cannot be deleted because it still has sensors."
 msgstr "Perangkat ini tidak dapat dihapus karena masih memiliki sensor."
 
 #, python-format
-#| msgid "Machine “%(name)s” was deleted."
 msgid "Device “%(name)s” was deleted."
 msgstr "Perangkat “%(name)s” telah dihapus."
 
-#| msgid "Machine created successfully."
 msgid "Sensor created successfully."
 msgstr "Sensor berhasil dibuat."
 
-#| msgid "Machine updated successfully."
 msgid "Sensor updated successfully."
 msgstr "Sensor berhasil diperbarui."
 
 msgid "Edit sensor"
 msgstr "Ubah sensor"
 
-#| msgid ""
-#| "This machine cannot be deleted because other records still use it."
 msgid "This sensor cannot be deleted because other records still use it."
 msgstr "Sensor ini tidak dapat dihapus karena masih digunakan oleh data lain."
 
 #, python-format
-#| msgid "Machine “%(name)s” was deleted."
 msgid "Sensor “%(name)s” was deleted."
 msgstr "Sensor “%(name)s” telah dihapus."
 
-#| msgid "Delete"
 msgid "Delete sensor"
 msgstr "Hapus sensor"
 
@@ -653,6 +624,143 @@ msgstr "Keluar"
 
 msgid "Unsupported language."
 msgstr "Bahasa tidak didukung."
+
+msgid "Invalid device credentials."
+msgstr "Kredensial perangkat tidak valid."
+
+#| msgid "This device has no sensors yet."
+msgid "This device is disabled."
+msgstr "Perangkat ini nonaktif."
+
+#, python-format
+msgid "Send a list named readings with 1 to %(max)s items."
+msgstr "Kirim daftar bernama readings dengan 1 sampai %(max)s item."
+
+msgid "No active sensor of this type on this device."
+msgstr "Tidak ada sensor aktif dengan jenis ini pada perangkat ini."
+
+msgid "Good"
+msgstr "Baik"
+
+msgid "Suspect"
+msgstr "Diragukan"
+
+msgid "Bad"
+msgstr "Buruk"
+
+#| msgid "created at"
+msgid "measured at"
+msgstr "waktu pengukuran"
+
+#| msgid "created at"
+msgid "received at"
+msgstr "diterima pada"
+
+msgid "value"
+msgstr "nilai"
+
+msgid "quality"
+msgstr "kualitas"
+
+msgid "reading"
+msgstr "pembacaan"
+
+msgid "readings"
+msgstr "pembacaan"
+
+msgid "Use ISO 8601 with a time zone, for example 2026-12-23T10:00:00Z."
+msgstr "Gunakan ISO 8601 dengan zona waktu, misalnya 2026-12-23T10:00:00Z."
+
+msgid "The measurement time is in the future."
+msgstr "Waktu pengukuran ada di masa depan."
+
+msgid "HOME"
+msgstr "BERANDA"
+
+msgid "MONITORING"
+msgstr "MONITORING"
+
+#| msgid "device"
+msgid "Device"
+msgstr "Perangkat"
+
+#| msgid "devices"
+msgid "All devices"
+msgstr "Semua perangkat"
+
+#| msgid "sensor type"
+msgid "All sensor types"
+msgstr "Semua jenis sensor"
+
+msgid "From"
+msgstr "Dari"
+
+msgid "To"
+msgstr "Sampai"
+
+#, python-format
+msgid "Readings in range: %(total)s"
+msgstr "Jumlah pembacaan pada rentang ini: %(total)s"
+
+msgid "Export CSV"
+msgstr "Ekspor CSV"
+
+msgid "No"
+msgstr "No"
+
+#| msgid "created at"
+msgid "Measured at"
+msgstr "Waktu pengukuran"
+
+msgid "Value"
+msgstr "Nilai"
+
+msgid "Quality"
+msgstr "Kualitas"
+
+msgid "No readings in this period."
+msgstr "Tidak ada pembacaan pada periode ini."
+
+msgid "First"
+msgstr "Pertama"
+
+#, python-format
+#| msgid "Page %(page)s of %(total)s"
+msgid "Page %(number)s of %(total)s."
+msgstr "Halaman %(number)s dari %(total)s."
+
+#| msgid "Last seen"
+msgid "Last"
+msgstr "Terakhir"
+
+msgid "Readings"
+msgstr "Pembacaan"
+
+msgid "Minimum"
+msgstr "Minimum"
+
+msgid "Maximum"
+msgstr "Maksimum"
+
+msgid "Average"
+msgstr "Rata-rata"
+
+msgid "Chart"
+msgstr "Grafik"
+
+msgid "Only the first 5000 points are shown. Narrow the dates to see all."
+msgstr ""
+"Hanya 5000 titik pertama yang ditampilkan. Persempit tanggal untuk melihat "
+"semua."
+
+msgid "The chart could not be loaded. Try again."
+msgstr "Grafik tidak dapat dimuat. Coba lagi."
+
+msgid "Monitoring"
+msgstr "Monitoring"
+
+msgid "Measured at (local)"
+msgstr "Waktu pengukuran (lokal)"
 
 msgid "Tetun"
 msgstr "Tetun"

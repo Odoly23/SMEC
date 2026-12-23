@@ -55,6 +55,8 @@ INSTALLED_APPS = [
     "locations",
     "machines",
     "iot",
+    "monitoring",
+    "rest_framework",
 ]
 
 MIDDLEWARE = [
@@ -175,3 +177,9 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = SESSION_COOKIE_SECURE
     SECURE_CONTENT_TYPE_NOSNIFF = True
     X_FRAME_OPTIONS = "DENY"
+
+
+# REST API: JSON only in production (the browsable API is for development).
+REST_FRAMEWORK = {
+    "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
+}

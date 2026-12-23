@@ -21,7 +21,7 @@ Legenda status: `selesai` · `berjalan` · `diblokir` · `belum dimulai`
 | 8 | Lokasi, gedung, dan ruang | berjalan | Model `Location` dan `Building` dengan CRUD, pencarian, validasi zona waktu dan kode gedung unik per lokasi, 47 test |
 | 9 | Manajemen mesin | berjalan | Model `Machine` (tipe, daya, status, teknisi penanggung jawab) dengan CRUD, filter lokasi dan status, pencarian, dan perlindungan hapus gedung; status masih diatur manual |
 | 10 | Manajemen perangkat IoT dan sensor | berjalan | Model `Device` dan `Sensor`, kunci perangkat hanya disimpan sebagai hash dan ditampilkan sekali, protokol HTTP dipilih; 93 test |
-| 11 | API monitoring konsumsi listrik | belum dimulai | |
+| 11 | API monitoring konsumsi listrik | berjalan | Endpoint pembacaan perangkat dengan kunci, halaman monitoring dengan if/else (daftar dan sensor), grafik Highcharts, ekspor CSV; 118 test |
 | 12 | Simulator perangkat keras | belum dimulai | |
 | 13 | Integrasi perangkat fisik | belum dimulai | |
 | 14 | Monitoring real-time dengan WebSocket (Django Channels) | belum dimulai | |
@@ -112,7 +112,19 @@ pengujian browser dilihat langsung (screenshot desktop dan mobile).
   `views.py` tiap aplikasi, `users/urls.py`, `report/api/*.py`, `requirements.txt`, dan tiga
   template yang hilang (atau konfirmasi tidak dipakai).
 
-## Pengerjaan terbaru: modul IoT (Phase 10)
+## Pengerjaan terbaru: monitoring (Phase 11)
+
+- Aplikasi `monitoring`: `Reading` (sensor, waktu ukur UTC, nilai hasil kalibrasi, kualitas), dengan unique (sensor, waktu) sehingga kiriman ulang diabaikan.
+- Endpoint `POST /monitoring/api/readings/` menerima batch 1 sampai 500 item, dengan autentikasi kunci perangkat. Item yang salah dilaporkan tanpa menggagalkan item lain.
+- Halaman `/monitoring/` (daftar dengan filter perangkat, jenis sensor, dan tanggal) dan `/monitoring/sensor/<id>/` (statistik, grafik, tabel). Keduanya memakai satu template dengan `{% if page == ... %}`.
+- Ekspor CSV yang di-stream, dengan BOM agar Excel membaca karakter UTF-8 dengan benar.
+- API grafik `/monitoring/api/sensor/<id>/series/` dipanggil dengan `$.ajax` dan dirender dengan Highcharts.
+- Helper baru dari proyek lama: `users/decorators.py` (`allowed_users`) dan `users/permissions.py` (`HasRole` untuk DRF). Role dibaca dari `user.role`, bukan dari grup.
+- DRF ditambahkan (`djangorestframework`), hanya render JSON.
+- Panduan produksi: `docs/PRODUCTION.md`.
+- Verifikasi: 118 test lulus; uji end-to-end (kiriman curl ke API, lalu halaman dan grafik di browser); gunicorn dan `collectstatic` berjalan.
+
+## Pengerjaan sebelumnya: modul IoT (Phase 10)
 
 - Aplikasi `iot`: `Device` (nomor seri unik, tipe, protokol, mesin opsional, status, terakhir terlihat) dan `Sensor` (tipe, satuan otomatis, offset kalibrasi, aktif; satu tipe per perangkat).
 - Keputusan: protokol **HTTP dengan kunci perangkat**. MQTT dan Modbus belum didukung karena butuh broker atau perangkat keras; kolom protokol sudah disiapkan untuk menambahnya nanti.
