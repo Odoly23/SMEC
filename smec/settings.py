@@ -1,9 +1,9 @@
 """
-Django settings for the SMEC (Smart Energy Monitoring and Control System) project.
+Django settings for SMEC (Smart Energy Monitoring and Control System).
 
-Secrets and environment-specific values are read from environment variables
-(optionally loaded from a local `.env` file that is never committed).
-See `.env.example` for the list of variables.
+Secrets and environment-specific values come from environment variables.
+A local `.env` file is loaded if present and must never be committed.
+See `.env.example` for the variable list.
 """
 
 import os
@@ -34,7 +34,7 @@ ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
 
 if not SECRET_KEY:
     if DEBUG:
-        # Local development only. Production must set DJANGO_SECRET_KEY.
+        # Development only. Production must set DJANGO_SECRET_KEY.
         SECRET_KEY = "dev-only-insecure-key-do-not-use-in-production"
     else:
         raise RuntimeError("DJANGO_SECRET_KEY must be set when DJANGO_DEBUG is false.")
@@ -50,17 +50,17 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "accounts",
-    "core",
+    "users",
+    "main",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     # Must come after SessionMiddleware and AuthenticationMiddleware, because it
-    # reads the authenticated user's language preference.
+    # reads the logged-in user's language preference.
     "django.contrib.auth.middleware.AuthenticationMiddleware",
-    "core.middleware.SMECLocaleMiddleware",
+    "main.middleware.SMECLocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
@@ -72,14 +72,14 @@ ROOT_URLCONF = "smec.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [BASE_DIR / "templates"],
+        "DIRS": [],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
-                "core.context_processors.languages",
+                "main.context_processors.languages",
             ],
         },
     },
@@ -97,15 +97,13 @@ DATABASES = {
         "PASSWORD": os.environ.get("DB_PASSWORD", ""),
         "HOST": os.environ.get("DB_HOST", "127.0.0.1"),
         "PORT": os.environ.get("DB_PORT", "3306"),
-        "OPTIONS": {
-            "charset": "utf8mb4",
-        },
+        "OPTIONS": {"charset": "utf8mb4"},
     },
 }
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-AUTH_USER_MODEL = "accounts.User"
+AUTH_USER_MODEL = "users.User"
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -116,8 +114,8 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # --- Internationalization ----------------------------------------------------
 
-# Custom metadata for Tetun (ISO 639-3 "tet"). Django does not ship it.
-# Documented approach: extend django.conf.locale.LANG_INFO in settings.
+# Tetun (ISO 639-3 "tet") is not in Django's built-in list. Documented approach:
+# extend django.conf.locale.LANG_INFO in settings.
 django.conf.locale.LANG_INFO.update(
     {
         "tet": {
@@ -129,7 +127,7 @@ django.conf.locale.LANG_INFO.update(
     }
 )
 
-LANGUAGE_CODE = "tet"  # Default language: Tetun (INL orthography)
+LANGUAGE_CODE = "tet"  # Default: Tetun (INL orthography)
 
 LANGUAGES = [
     ("tet", _("Tetun")),
@@ -144,30 +142,30 @@ USE_I18N = True
 TIME_ZONE = "Asia/Dili"
 USE_TZ = True
 
-# Language selection cookie (set by the language switcher).
 LANGUAGE_COOKIE_NAME = "django_language"
 LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365
 LANGUAGE_COOKIE_SAMESITE = "Lax"
-LANGUAGE_COOKIE_HTTPONLY = False
 
-# --- Static files ------------------------------------------------------------
+# --- Static and media --------------------------------------------------------
 
 STATIC_URL = "static/"
-STATICFILES_DIRS = [BASE_DIR / "static"]
-STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_ROOT = BASE_DIR / "staticfiles"  # collectstatic output; not committed
 
-# --- Authentication redirects ------------------------------------------------
+MEDIA_URL = "media/"
+MEDIA_ROOT = BASE_DIR / "media"  # uploaded files; not committed
 
-LOGIN_URL = "accounts:login"
-LOGIN_REDIRECT_URL = "core:home"
-LOGOUT_REDIRECT_URL = "core:home"
+# --- Authentication ----------------------------------------------------------
 
-# --- Security hardening for production --------------------------------------
+LOGIN_URL = "users:login"
+LOGIN_REDIRECT_URL = "main:home"
+LOGOUT_REDIRECT_URL = "main:home"
+
+# --- Production hardening ----------------------------------------------------
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = env_bool("DJANGO_SECURE_SSL_REDIRECT", default=True)
-    # Start with 0 and raise it (for example 31536000) only after HTTPS works everywhere.
+    # Start at 0; raise (for example to 31536000) only after HTTPS works everywhere.
     SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "0"))
     SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool("DJANGO_HSTS_INCLUDE_SUBDOMAINS", default=False)
     SESSION_COOKIE_SECURE = env_bool("DJANGO_SECURE_COOKIES", default=True)

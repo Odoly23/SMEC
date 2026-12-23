@@ -1,0 +1,111 @@
+/* SMEC main styles. Bootstrap 4 is loaded first and these rules override it.
+   Brand colors come from the Funan Santalum logo:
+   crimson #A4041C for primary actions, links and the navbar;
+   deep green #0C6C24 for secondary accents. */
+
+:root {
+	--smec-red: #a4041c;
+	--smec-red-dark: #7e0315;
+	--smec-green: #0c6c24;
+}
+
+body {
+	padding-top: 72px; /* room for the fixed-top navbar */
+	background-color: #f8f9fa;
+}
+
+a {
+	color: var(--smec-red);
+}
+
+a:hover {
+	color: var(--smec-red-dark);
+}
+
+/* Navbar */
+.smec-navbar {
+	background-color: #a4041c; /* solid, so the collapsed mobile menu does not show content behind it */
+}
+
+.smec-logo-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: #fff;
+	border-radius: 50%;
+	padding: 2px;
+	width: 40px;
+	height: 40px;
+}
+
+.smec-logo-badge img {
+	border-radius: 50%;
+	object-fit: contain;
+}
+
+.smec-navbar .dropdown-menu {
+	min-width: 11rem;
+}
+
+/* Buttons */
+.btn-primary {
+	background-color: var(--smec-red);
+	border-color: var(--smec-red);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary.focus,
+.btn-primary:not(:disabled):not(.disabled):active {
+	background-color: var(--smec-red-dark);
+	border-color: var(--smec-red-dark);
+}
+
+.btn-primary:focus,
+.btn-primary.focus {
+	box-shadow: 0 0 0 0.2rem rgba(164, 4, 28, 0.35);
+}
+
+.btn-link.text-danger {
+	color: var(--smec-red) !important;
+}
+
+/* Dropdowns and form focus */
+.dropdown-item.active,
+.dropdown-item:active {
+	background-color: var(--smec-red);
+}
+
+.form-control:focus {
+	border-color: var(--smec-red);
+	box-shadow: 0 0 0 0.2rem rgba(164, 4, 28, 0.2);
+}
+
+/* Layout pieces */
+.smec-page-bg {
+	background-color: #e9ecef;
+	border-radius: 0.5rem;
+}
+
+.card {
+	border-radius: 0.75rem;
+}
+
+.card-accent-green {
+	border-top: 4px solid var(--smec-green);
+}
+
+.smec-footer {
+	color: #fff;
+	background-color: rgba(164, 4, 28, 0.9);
+}
+
+/* Bootstrap 4 dims dark-navbar links to 50% opacity; raise it for readability. */
+.smec-navbar .navbar-nav .nav-link {
+	color: rgba(255, 255, 255, 0.92);
+}
+
+.smec-navbar .navbar-nav .nav-link:hover,
+.smec-navbar .navbar-nav .nav-link:focus {
+	color: #fff;
+}

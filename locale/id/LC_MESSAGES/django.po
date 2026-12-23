@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:34+0900\n"
+"POT-Creation-Date: 2026-12-23 13:42+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: id\n"
@@ -13,8 +13,87 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-msgid "Accounts"
-msgstr "Akun"
+msgid "Main"
+msgstr "Utama"
+
+msgid "You do not have permission to view this page."
+msgstr "Anda tidak memiliki izin untuk melihat halaman ini."
+
+msgid "Back to home"
+msgstr "Kembali ke beranda"
+
+msgid "The page you requested does not exist."
+msgstr "Halaman yang Anda minta tidak ada."
+
+msgid "Something went wrong on our side. Please try again later."
+msgstr "Terjadi kesalahan di sisi kami. Silakan coba lagi nanti."
+
+#, python-format
+msgid "Welcome, %(name)s."
+msgstr "Selamat datang, %(name)s."
+
+msgid "Welcome to SMEC"
+msgstr "Selamat datang di SMEC"
+
+msgid "Smart Energy Monitoring and Control System"
+msgstr "Sistem Pemantauan dan Kontrol Energi Pintar"
+
+msgid "SMEC logo"
+msgstr "Logo SMEC"
+
+msgid "Log in"
+msgstr "Masuk"
+
+msgid "Overview"
+msgstr "Ikhtisar"
+
+msgid "Energy widgets will be added in Phase 7."
+msgstr "Widget energi akan ditambahkan pada Fase 7."
+
+msgid "Select language"
+msgstr "Pilih bahasa"
+
+msgid "SMEC"
+msgstr "SMEC"
+
+msgid "Skip to main content"
+msgstr "Lewati ke konten utama"
+
+msgid "Close"
+msgstr "Tutup"
+
+msgid "Main navigation"
+msgstr "Navigasi utama"
+
+msgid "Toggle navigation"
+msgstr "Tampilkan/sembunyikan navigasi"
+
+msgid "Home"
+msgstr "Beranda"
+
+msgid "Change password"
+msgstr "Ubah kata sandi"
+
+msgid "Log out"
+msgstr "Keluar"
+
+msgid "Unsupported language."
+msgstr "Bahasa tidak didukung."
+
+msgid "Tetun"
+msgstr "Tetun"
+
+msgid "Bahasa Indonesia"
+msgstr "Bahasa Indonesia"
+
+msgid "English"
+msgstr "Inggris"
+
+msgid "Português"
+msgstr "Português"
+
+msgid "Users"
+msgstr "Pengguna"
 
 msgid "Please enter a correct username and password."
 msgstr "Masukkan nama pengguna dan kata sandi yang benar."
@@ -55,66 +134,8 @@ msgstr "pengguna"
 msgid "users"
 msgstr "pengguna"
 
-msgid "Core"
-msgstr "Inti"
+msgid "Save"
+msgstr "Simpan"
 
-msgid "Unsupported language."
-msgstr "Bahasa tidak didukung."
-
-msgid "Tetun"
-msgstr "Tetun"
-
-msgid "Bahasa Indonesia"
-msgstr "Bahasa Indonesia"
-
-msgid "English"
-msgstr "Inggris"
-
-msgid "Português"
-msgstr "Português"
-
-msgid "Log in"
-msgstr "Masuk"
-
-msgid "Smart Energy Monitoring and Control System"
-msgstr "Sistem Pemantauan dan Kontrol Energi Pintar"
-
-msgid "Skip to main content"
-msgstr "Lewati ke konten utama"
-
-msgid "Close"
-msgstr "Tutup"
-
-msgid "Dashboard"
-msgstr "Dasbor"
-
-#, python-format
-msgid "Welcome, %(name)s."
-msgstr "Selamat datang, %(name)s."
-
-msgid "Welcome to the Smart Energy Monitoring and Control System."
-msgstr "Selamat datang di Sistem Pemantauan dan Kontrol Energi Pintar."
-
-msgid "Overview"
-msgstr "Ikhtisar"
-
-msgid "Energy widgets will be added in Phase 7."
-msgstr "Widget energi akan ditambahkan pada Fase 7."
-
-msgid "Select language"
-msgstr "Pilih bahasa"
-
-msgid "Main navigation"
-msgstr "Navigasi utama"
-
-msgid "SMEC logo"
-msgstr "Logo SMEC"
-
-msgid "SMEC"
-msgstr "SMEC"
-
-msgid "Toggle navigation"
-msgstr "Tampilkan/sembunyikan navigasi"
-
-msgid "Log out"
-msgstr "Keluar"
+msgid "Your password was changed."
+msgstr "Kata sandi Anda sudah diubah."

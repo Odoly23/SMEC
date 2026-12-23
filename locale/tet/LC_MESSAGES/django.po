@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:34+0900\n"
+"POT-Creation-Date: 2026-12-23 13:42+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: tet\n"
@@ -14,8 +14,113 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. Tetun proposal: pending native-speaker / INL review.
-msgid "Accounts"
-msgstr "Kontas"
+msgid "Main"
+msgstr "Prinsipál"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "You do not have permission to view this page."
+msgstr "Ita la iha permisaun atu haree pájina ne'e."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Back to home"
+msgstr "Fila ba varanda"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "The page you requested does not exist."
+msgstr "Pájina ne'ebé ita buka la iha."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Something went wrong on our side. Please try again later."
+msgstr "Iha problema iha ami-nia sistema. Favor koko fila fali tan."
+
+#. Tetun proposal: pending native-speaker / INL review.
+#, python-format
+msgid "Welcome, %(name)s."
+msgstr "Bemvindu, %(name)s."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Welcome to SMEC"
+msgstr "Bemvindu ba SMEC"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Smart Energy Monitoring and Control System"
+msgstr "Sistema Monitorizasaun no Kontrolu Enerjia Entelijente"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "SMEC logo"
+msgstr "Logu SMEC"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Log in"
+msgstr "Tama sistema"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Overview"
+msgstr "Rezumu"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Energy widgets will be added in Phase 7."
+msgstr "Widget enerjia sei aumenta iha Fase 7."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Select language"
+msgstr "Hili lian"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "SMEC"
+msgstr "SMEC"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Skip to main content"
+msgstr "Salta ba kontestu prinsipál"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Close"
+msgstr "Taka"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Main navigation"
+msgstr "Navegasaun prinsipál"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Toggle navigation"
+msgstr "Loke/taka navegasaun"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Home"
+msgstr "Varanda"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Change password"
+msgstr "Troka pasaword"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Log out"
+msgstr "Sai sistema"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Unsupported language."
+msgstr "Lian ne'e la sustenta."
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Tetun"
+msgstr "Tetun"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Bahasa Indonesia"
+msgstr "Bahasa Indonesia"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "English"
+msgstr "Ingles"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Português"
+msgstr "Português"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "Users"
+msgstr "Uza-na'in"
 
 #. Tetun proposal: pending native-speaker / INL review.
 msgid "Please enter a correct username and password."
@@ -70,86 +175,9 @@ msgid "users"
 msgstr "uza-na'in sira"
 
 #. Tetun proposal: pending native-speaker / INL review.
-msgid "Core"
-msgstr "Núkleu"
+msgid "Save"
+msgstr "Salva"
 
 #. Tetun proposal: pending native-speaker / INL review.
-msgid "Unsupported language."
-msgstr "Lian ne'e la sustenta."
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Tetun"
-msgstr "Tetun"
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Bahasa Indonesia"
-msgstr "Bahasa Indonesia"
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "English"
-msgstr "Ingles"
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Português"
-msgstr "Português"
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Log in"
-msgstr "Tama sistema"
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Smart Energy Monitoring and Control System"
-msgstr "Sistema Monitorizasaun no Kontrolu Enerjia Entelijente"
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Skip to main content"
-msgstr "Salta ba kontestu prinsipál"
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Close"
-msgstr "Taka"
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Dashboard"
-msgstr "Painel"
-
-#. Tetun proposal: pending native-speaker / INL review.
-#, python-format
-msgid "Welcome, %(name)s."
-msgstr "Bemvindu, %(name)s."
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Welcome to the Smart Energy Monitoring and Control System."
-msgstr "Bemvindu ba Sistema Monitorizasaun no Kontrolu Enerjia Entelijente."
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Overview"
-msgstr "Rezumu"
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Energy widgets will be added in Phase 7."
-msgstr "Widget enerjia sei aumenta iha Fase 7."
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Select language"
-msgstr "Hili lian"
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Main navigation"
-msgstr "Navegasaun prinsipál"
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "SMEC logo"
-msgstr "Logu SMEC"
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "SMEC"
-msgstr "SMEC"
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Toggle navigation"
-msgstr "Loke/taka navegasaun"
-
-#. Tetun proposal: pending native-speaker / INL review.
-msgid "Log out"
-msgstr "Sai sistema"
+msgid "Your password was changed."
+msgstr "Pasaword ita-nia troka ona."

@@ -67,6 +67,11 @@ Glosarium terminologi untuk seluruh antarmuka SMEC.
 | Bemvindu ⚠ | Selamat datang | Welcome | Bem-vindo(a) |
 | Hili lian ⚠ | Pilih bahasa | Select language | Selecionar idioma |
 | Taka ⚠ | Tutup | Close | Fechar |
+| Varanda ⚠ | Beranda | Home | Início |
+| Troka pasaword ⚠ | Ubah kata sandi | Change password | Alterar palavra-passe |
+| Salva ⚠ | Simpan | Save | Guardar |
+| Prinsipál ⚠ | Utama | Main | Principal |
+| Logu SMEC ⚠ | Logo SMEC | SMEC logo | Logótipo SMEC |
 
 ## Aturan penerjemahan
 

@@ -1,0 +1,50 @@
+{% load i18n static %}<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE }}">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<title>{% if title %}{{ title }} · {% endif %}{% translate "SMEC" %}</title>
+		<link rel="icon" href="{% static 'main/images/favicon.png' %}" type="image/png">
+		<!-- Bootstrap 4 -->
+		<link rel="stylesheet" href="{% static 'main/css/bootstrap.min.css' %}">
+		<link rel="stylesheet" href="{% static 'main/font-awesome/css/font-awesome.min.css' %}">
+		<link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+	</head>
+
+	<body>
+		<a class="sr-only sr-only-focusable" href="#main">{% translate "Skip to main content" %}</a>
+		{% include 'main/navbar.html' %}
+
+		<main id="main" role="main" class="container smec-main">
+			<div class="row">
+				<div class="col-md-12 smec-page-bg">
+					<div class="card">
+						<div class="card-body">
+							{% if messages %}
+								{% for message in messages %}
+									<div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} p-2 alert-dismissible fade show" role="alert">
+										{{ message }}
+										<button type="button" class="close p-2" data-dismiss="alert" aria-label="{% translate 'Close' %}"><span aria-hidden="true">&times;</span></button>
+									</div>
+								{% endfor %}
+							{% endif %}
+							{% block content %}{% endblock %}
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<footer class="smec-footer mt-5">
+			<div class="footer-copyright text-center py-3">
+				&copy; {% now "Y" %} {% translate "SMEC" %} &middot; {% translate "Smart Energy Monitoring and Control System" %}
+			</div>
+		</footer>
+
+		<script src="{% url 'javascript-catalog' %}"></script>
+		<script src="{% static 'main/js/jquery.min.js' %}"></script>
+		<script src="{% static 'main/js/bootstrap.min.js' %}"></script>
+		<script src="{% static 'main/js/app.js' %}"></script>
+		{% block scripts %}{% endblock %}
+	</body>
+</html>

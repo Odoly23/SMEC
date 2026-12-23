@@ -2,9 +2,24 @@
 
 Django project for monitoring and controlling electricity consumption.
 
-> **Status:** example skeleton. It covers Django configuration, MySQL, the four-language
-> setup (Tetun default), a language switcher, and a Bootstrap 5 layout. The real project
-> will replace this skeleton when it is uploaded. See `docs/DEVELOPMENT_PROGRESS.md`.
+> **Status:** foundation only. Django configuration, MySQL, four-language setup (Tetun
+> default), language switcher, Bootstrap 4 layout based on the owner's template, and
+> login. Energy modules are not built yet. See `docs/DEVELOPMENT_PROGRESS.md`.
+
+## Project structure
+
+```
+smec/          project settings and root URLs
+users/         custom user (role, preferred language), login, password change
+main/          layout, navbar, home, error pages, language switcher, middleware
+  templates/main/   layout.html, navbar.html, language_switcher.html
+  templates/home/   home.html, 403.html, 404.html, 500.html
+  static/main/      Bootstrap 4, jQuery, Font Awesome 4, logo, main.css, app.js
+locale/        translation catalogs (tet, id, en, pt)
+docs/          project documentation
+```
+
+Frontend: Bootstrap 4 (owner decision), jQuery, Font Awesome 4.7.
 
 ## Requirements
 
@@ -101,10 +116,14 @@ After translating, commit the `.po` and `.mo` files together.
 ```bash
 python manage.py check
 python manage.py makemigrations --check --dry-run
-python manage.py test core accounts
+python manage.py test main users
 ```
 
 Tests use MySQL, not SQLite, so MySQL-specific behavior is exercised.
+
+```bash
+python manage.py test main users
+```
 
 ## Security notes
 

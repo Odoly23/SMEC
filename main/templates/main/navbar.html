@@ -1,0 +1,43 @@
+{% load i18n static %}
+<header class="site-header">
+	<nav class="navbar navbar-expand-lg navbar-dark fixed-top smec-navbar" aria-label="{% translate 'Main navigation' %}">
+		<a class="navbar-brand d-flex align-items-center" href="{% url 'main:home' %}">
+			<span class="smec-logo-badge"><img src="{% static 'main/images/logo.png' %}" alt="{% translate 'SMEC logo' %}" width="36" height="36"></span>
+			<b class="ml-2">{% translate "SMEC" %}</b>
+		</a>
+		<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarToggle" aria-controls="navbarToggle" aria-expanded="false" aria-label="{% translate 'Toggle navigation' %}">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+
+		<div class="collapse navbar-collapse" id="navbarToggle">
+			<ul class="navbar-nav ml-auto align-items-lg-center">
+				<li class="nav-item{% if request.resolver_match.url_name == 'home' %} active{% endif %}">
+					<a class="nav-link" href="{% url 'main:home' %}"><i class="fa fa-home"></i> {% translate "Home" %}</a>
+				</li>
+				<li class="nav-item dropdown">
+					{% include 'main/language_switcher.html' %}
+				</li>
+				{% if user.is_authenticated %}
+				<li class="nav-item dropdown">
+					<a class="nav-link dropdown-toggle" href="#" id="profileMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+						<i class="fa fa-user"></i> {{ request.user.username|upper }}
+					</a>
+					<div class="dropdown-menu dropdown-menu-right" aria-labelledby="profileMenu">
+						<a class="dropdown-item" href="{% url 'users:password_change' %}"><i class="fa fa-key"></i> {% translate "Change password" %}</a>
+						<div class="dropdown-divider"></div>
+						<form method="post" action="{% url 'users:logout' %}" class="px-3 py-1 m-0">
+							{% csrf_token %}
+							<button type="submit" class="btn btn-link p-0 text-danger"><i class="fa fa-sign-out"></i> {% translate "Log out" %}</button>
+						</form>
+					</div>
+				</li>
+				{% else %}
+				<li class="nav-item">
+					<a class="nav-link" href="{% url 'users:login' %}"><i class="fa fa-sign-in"></i> {% translate "Log in" %}</a>
+				</li>
+				{% endif %}
+			</ul>
+		</div>
+	</nav>
+</header>
+<hr class="d-none"/>

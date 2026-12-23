@@ -1,0 +1,13 @@
+{% load i18n %}
+<a class="nav-link dropdown-toggle" href="#" id="languageMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="{% translate 'Select language' %}: {{ smec_current_language_name }}" lang="{{ smec_current_language }}">
+	<i class="fa fa-globe"></i> {{ smec_current_language_name }}
+</a>
+<div class="dropdown-menu dropdown-menu-right" aria-labelledby="languageMenu">
+	<form method="post" action="{% url 'main:change_language' %}" class="px-1 py-1 m-0">
+		{% csrf_token %}
+		<input type="hidden" name="next" value="{{ request.get_full_path }}">
+		{% for lang in smec_languages %}
+			<button type="submit" name="language" value="{{ lang.code }}" lang="{{ lang.code }}" class="dropdown-item{% if lang.active %} active{% endif %}"{% if lang.active %} aria-current="true"{% endif %}>{{ lang.name }}</button>
+		{% endfor %}
+	</form>
+</div>

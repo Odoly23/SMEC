@@ -1,0 +1,7 @@
+{% extends "main/layout.html" %}
+{% load i18n %}
+{% block content %}
+	<h3 align="center">403</h3>
+	<h5 align="center">{% translate "You do not have permission to view this page." %}</h5>
+	<p align="center"><a href="{% url 'main:home' %}">{% translate "Back to home" %}</a></p>
+{% endblock %}

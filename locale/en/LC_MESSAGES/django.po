@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:34+0900\n"
+"POT-Creation-Date: 2026-12-23 13:42+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: en\n"
@@ -13,8 +13,87 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Accounts"
-msgstr "Accounts"
+msgid "Main"
+msgstr "Main"
+
+msgid "You do not have permission to view this page."
+msgstr "You do not have permission to view this page."
+
+msgid "Back to home"
+msgstr "Back to home"
+
+msgid "The page you requested does not exist."
+msgstr "The page you requested does not exist."
+
+msgid "Something went wrong on our side. Please try again later."
+msgstr "Something went wrong on our side. Please try again later."
+
+#, python-format
+msgid "Welcome, %(name)s."
+msgstr "Welcome, %(name)s."
+
+msgid "Welcome to SMEC"
+msgstr "Welcome to SMEC"
+
+msgid "Smart Energy Monitoring and Control System"
+msgstr "Smart Energy Monitoring and Control System"
+
+msgid "SMEC logo"
+msgstr "SMEC logo"
+
+msgid "Log in"
+msgstr "Log in"
+
+msgid "Overview"
+msgstr "Overview"
+
+msgid "Energy widgets will be added in Phase 7."
+msgstr "Energy widgets will be added in Phase 7."
+
+msgid "Select language"
+msgstr "Select language"
+
+msgid "SMEC"
+msgstr "SMEC"
+
+msgid "Skip to main content"
+msgstr "Skip to main content"
+
+msgid "Close"
+msgstr "Close"
+
+msgid "Main navigation"
+msgstr "Main navigation"
+
+msgid "Toggle navigation"
+msgstr "Toggle navigation"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "Change password"
+msgstr "Change password"
+
+msgid "Log out"
+msgstr "Log out"
+
+msgid "Unsupported language."
+msgstr "Unsupported language."
+
+msgid "Tetun"
+msgstr "Tetun"
+
+msgid "Bahasa Indonesia"
+msgstr "Bahasa Indonesia"
+
+msgid "English"
+msgstr "English"
+
+msgid "Português"
+msgstr "Português"
+
+msgid "Users"
+msgstr "Users"
 
 msgid "Please enter a correct username and password."
 msgstr "Please enter a correct username and password."
@@ -55,66 +134,8 @@ msgstr "user"
 msgid "users"
 msgstr "users"
 
-msgid "Core"
-msgstr "Core"
+msgid "Save"
+msgstr "Save"
 
-msgid "Unsupported language."
-msgstr "Unsupported language."
-
-msgid "Tetun"
-msgstr "Tetun"
-
-msgid "Bahasa Indonesia"
-msgstr "Bahasa Indonesia"
-
-msgid "English"
-msgstr "English"
-
-msgid "Português"
-msgstr "Português"
-
-msgid "Log in"
-msgstr "Log in"
-
-msgid "Smart Energy Monitoring and Control System"
-msgstr "Smart Energy Monitoring and Control System"
-
-msgid "Skip to main content"
-msgstr "Skip to main content"
-
-msgid "Close"
-msgstr "Close"
-
-msgid "Dashboard"
-msgstr "Dashboard"
-
-#, python-format
-msgid "Welcome, %(name)s."
-msgstr "Welcome, %(name)s."
-
-msgid "Welcome to the Smart Energy Monitoring and Control System."
-msgstr "Welcome to the Smart Energy Monitoring and Control System."
-
-msgid "Overview"
-msgstr "Overview"
-
-msgid "Energy widgets will be added in Phase 7."
-msgstr "Energy widgets will be added in Phase 7."
-
-msgid "Select language"
-msgstr "Select language"
-
-msgid "Main navigation"
-msgstr "Main navigation"
-
-msgid "SMEC logo"
-msgstr "SMEC logo"
-
-msgid "SMEC"
-msgstr "SMEC"
-
-msgid "Toggle navigation"
-msgstr "Toggle navigation"
-
-msgid "Log out"
-msgstr "Log out"
+msgid "Your password was changed."
+msgstr "Your password was changed."

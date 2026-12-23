@@ -11,13 +11,13 @@ Legenda status: `selesai` · `berjalan` · `diblokir` · `belum dimulai`
 | Fase | Judul | Status | Catatan |
 |------|-------|--------|---------|
 | 0 | Membaca dan menganalisis repository | selesai | Repository kosong; tidak ada kode untuk dibaca |
-| 1 | Analisis struktur, model, view, URL, template, dan API yang ada | berjalan (sebagian) | Template dan pohon folder sudah dianalisis (`docs/PHASE1_ANALYSIS.md`); settings, models, views, URL belum tersedia |
-| 2 | Konfigurasi Django, MySQL, dan variabel lingkungan | selesai (contoh) | `smec/settings.py`, `.env.example`; diuji di MariaDB 10.11 |
-| 3 | Multibahasa dengan Tetun INL sebagai default | selesai (contoh) | Locale 4 bahasa, middleware, pemilih bahasa, 25 test; terjemahan Tetun masih draf |
-| 4 | Autentikasi Django Allauth | berjalan | Sementara: login bawaan Django (`accounts/urls.py`); Allauth belum dipasang |
+| 1 | Analisis struktur, model, view, URL, template, dan API yang ada | berjalan (sebagian) | Template dan pohon folder dianalisis (`docs/PHASE1_ANALYSIS.md`); models, views, dan URL proyek lama belum tersedia |
+| 2 | Konfigurasi Django, MySQL, dan variabel lingkungan | selesai | `smec/settings.py`, `.env.example`; diuji di MariaDB 10.11 |
+| 3 | Multibahasa dengan Tetun INL sebagai default | selesai | Empat katalog, middleware, pemilih bahasa, 27 test; terjemahan Tetun masih draf |
+| 4 | Autentikasi Django Allauth | berjalan | Login, logout, dan ganti kata sandi memakai view bawaan Django; Allauth belum dipasang |
 | 5 | Peran dan izin | belum dimulai | |
 | 6 | REST API dengan autentikasi JWT | belum dimulai | |
-| 7 | Dashboard Bootstrap 5 multibahasa | berjalan (contoh) | Layout Bootstrap 5.3.8 dan beranda placeholder; widget belum ada |
+| 7 | Dashboard Bootstrap 4 multibahasa | berjalan | Layout dari template pemilik, navbar, beranda, halaman error; widget belum ada |
 | 8 | Manajemen lokasi dan gedung | belum dimulai | |
 | 9 | Manajemen mesin | belum dimulai | |
 | 10 | Manajemen perangkat IoT dan sensor | belum dimulai | |
@@ -111,6 +111,17 @@ pengujian browser dilihat langsung (screenshot desktop dan mobile).
 - Menunggu berkas untuk Phase 1 penuh: `sjdf/settings.py`, `sjdf/urls.py`, `models.py` dan
   `views.py` tiap aplikasi, `users/urls.py`, `report/api/*.py`, `requirements.txt`, dan tiga
   template yang hilang (atau konfirmasi tidak dipakai).
+
+## Pengerjaan terbaru (proyek energi baru, Bootstrap 4)
+
+- Struktur baru: `smec/`, `users/`, `main/`, `locale/`. Contoh Bootstrap 5 dihapus dari working tree.
+- Template dari pemilik dipakai sebagai acuan: `layout.html`, `navbar.html`, `home.html`,
+  dengan perbaikan (lang mengikuti bahasa aktif, pemetaan kelas pesan, tag `h3` diperbaiki,
+  teks diterjemahkan, favicon dan logo dari logo pemilik).
+- Verifikasi: 27 test lulus di MariaDB; pemeriksaan browser (Bootstrap 4, pemilihan bahasa,
+  login, mobile) berhasil; screenshot desktop dan mobile sudah dilihat.
+- Catatan: halaman 404 di browser hanya memakai template kustom saat `DEBUG` mati; di
+  mode debug Django menampilkan halaman debug bawaan.
 
 ## Langkah berikutnya
 

@@ -6,10 +6,14 @@ from django.views.i18n import JavaScriptCatalog
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("accounts/", include("accounts.urls")),
-    path("jsi18n/", JavaScriptCatalog.as_view(packages=["core"]), name="javascript-catalog"),
-    path("", include("core.urls")),
+    path("users/", include(("users.urls", "users"), namespace="users")),
+    path("jsi18n/", JavaScriptCatalog.as_view(packages=["main"]), name="javascript-catalog"),
+    path("", include(("main.urls", "main"), namespace="main")),
 ]
 
 if settings.DEBUG:
-    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATICFILES_DIRS[0])
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+handler403 = "main.views.permission_denied"
+handler404 = "main.views.page_not_found"
+handler500 = "main.views.server_error"

@@ -8,12 +8,11 @@ setiap kali keputusan penting berubah.
 
 | Topik | Keputusan | Catatan |
 |-------|-----------|---------|
-| Target proyek | **Sistem informasi sekolah** (CSMA / SI-ECSMA), yaitu proyek yang diunggah | Spesifikasi energi di bawah berlaku hanya jika pemilik menyatakannya |
-| Frontend | **Bootstrap 4** | Menggantikan ketentuan Bootstrap 5 di §4 untuk proyek ini |
-| Repo contoh | Isi `smec/`, `core/`, `accounts/`, `templates/`, `static/` adalah contoh | Belum dihapus; menunggu persetujuan pemilik |
-
-Catatan: fase-fase yang khusus energi (IoT, monitoring listrik, simulator, AI energi)
-belum dipastikan relevan untuk sistem sekolah. Konfirmasi diperlukan sebelum fase itu dikerjakan.
+| Sistem | **Pemantauan dan kontrol energi** (spesifikasi di bawah) | Proyek baru |
+| Basis | Proyek baru; layout, navbar, dan struktur template dari proyek pemilik sebagai acuan | Modul sekolah (CSMA / SI-ECSMA) tidak dibawa |
+| Frontend | **Bootstrap 4** (jQuery, Font Awesome 4.7) | Menggantikan ketentuan Bootstrap 5 di §4 |
+| Struktur | Aplikasi `users` dan `main`, template dan static di dalam tiap aplikasi | Mengikuti pola proyek pemilik; modul energi ditambahkan per fase |
+| Repo contoh | Contoh Bootstrap 5 sudah diganti dengan proyek ini | Riwayat commit lama tetap ada |
 
 ## 1. Ringkasan
 
