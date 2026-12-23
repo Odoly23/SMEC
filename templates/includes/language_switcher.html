@@ -1,0 +1,15 @@
+{% load i18n %}
+<div class="dropdown">
+  <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" id="languageMenuButton" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{% translate 'Select language' %}: {{ smec_current_language_name }}">
+    {{ smec_current_language_name }}
+  </button>
+  <div class="dropdown-menu dropdown-menu-end" aria-labelledby="languageMenuButton">
+    <form method="post" action="{% url 'core:change_language' %}" class="px-1 py-1 m-0">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      {% for lang in smec_languages %}
+        <button type="submit" name="language" value="{{ lang.code }}" lang="{{ lang.code }}" class="dropdown-item{% if lang.active %} active{% endif %}"{% if lang.active %} aria-current="true"{% endif %}>{{ lang.name }}</button>
+      {% endfor %}
+    </form>
+  </div>
+</div>

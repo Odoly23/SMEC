@@ -1,0 +1,117 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SMEC 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 13:27+0900\n"
+"PO-Revision-Date: 2026-12-23 00:00+0900\n"
+"Last-Translator: SMEC development team\n"
+"Language-Team: id\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Accounts"
+msgstr "Akun"
+
+msgid "Please enter a correct username and password."
+msgstr "Masukkan nama pengguna dan kata sandi yang benar."
+
+msgid "This account is inactive."
+msgstr "Akun ini tidak aktif."
+
+msgid "Username"
+msgstr "Nama pengguna"
+
+msgid "Password"
+msgstr "Kata sandi"
+
+msgid "Administrator"
+msgstr "Administrator"
+
+msgid "Manager"
+msgstr "Manajer"
+
+msgid "Technician"
+msgstr "Teknisi"
+
+msgid "Operator"
+msgstr "Operator"
+
+msgid "role"
+msgstr "peran"
+
+msgid "preferred language"
+msgstr "bahasa pilihan"
+
+msgid "Language used across the interface after login."
+msgstr "Bahasa yang digunakan di seluruh antarmuka setelah masuk."
+
+msgid "user"
+msgstr "pengguna"
+
+msgid "users"
+msgstr "pengguna"
+
+msgid "Core"
+msgstr "Inti"
+
+msgid "Unsupported language."
+msgstr "Bahasa tidak didukung."
+
+msgid "Tetun"
+msgstr "Tetun"
+
+msgid "Bahasa Indonesia"
+msgstr "Bahasa Indonesia"
+
+msgid "English"
+msgstr "Inggris"
+
+msgid "Português"
+msgstr "Português"
+
+msgid "Log in"
+msgstr "Masuk"
+
+msgid "Smart Energy Monitoring and Control System"
+msgstr "Sistem Pemantauan dan Kontrol Energi Pintar"
+
+msgid "Skip to main content"
+msgstr "Lewati ke konten utama"
+
+msgid "Close"
+msgstr "Tutup"
+
+msgid "Dashboard"
+msgstr "Dasbor"
+
+#, python-format
+msgid "Welcome, %(name)s."
+msgstr "Selamat datang, %(name)s."
+
+msgid "Welcome to the Smart Energy Monitoring and Control System."
+msgstr "Selamat datang di Sistem Pemantauan dan Kontrol Energi Pintar."
+
+msgid "Overview"
+msgstr "Ikhtisar"
+
+msgid "Energy widgets will be added in Phase 7."
+msgstr "Widget energi akan ditambahkan pada Fase 7."
+
+msgid "Select language"
+msgstr "Pilih bahasa"
+
+msgid "Main navigation"
+msgstr "Navigasi utama"
+
+msgid "SMEC"
+msgstr "SMEC"
+
+msgid "Toggle navigation"
+msgstr "Tampilkan/sembunyikan navigasi"
+
+msgid "Log out"
+msgstr "Keluar"

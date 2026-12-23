@@ -1,0 +1,4 @@
+# Core
+Django>=5.2,<5.3
+mysqlclient>=2.2,<3
+python-dotenv>=1.0,<2

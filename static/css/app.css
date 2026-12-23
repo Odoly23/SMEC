@@ -1,0 +1,21 @@
+/* SMEC application styles. Bootstrap 5 is loaded first from static/vendor. */
+
+:root {
+  --smec-accent: #0d6efd;
+}
+
+.navbar .dropdown-menu {
+  min-width: 11rem;
+}
+
+.card {
+  border-radius: 0.75rem;
+}
+
+/* Keep the language switcher readable while its menu is open (Bootstrap's default
+   outline-light "active" state is too faint on the primary navbar). */
+.navbar .btn-outline-light[aria-expanded="true"] {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: #fff;
+}
