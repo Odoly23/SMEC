@@ -1,0 +1,72 @@
+{% load i18n static %}<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE }}">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<title>{% if title %}{{ title }} · {% endif %}{% translate "SMEC" %}</title>
+		<link rel="icon" href="{% static 'main/images/favicon.png' %}" type="image/png">
+		<!-- Bootstrap 4 -->
+		<link rel="stylesheet" href="{% static 'main/css/bootstrap.min.css' %}">
+		<link rel="stylesheet" href="{% static 'main/font-awesome/css/font-awesome.min.css' %}">
+		<link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+	</head>
+
+	<body>
+		<a class="sr-only sr-only-focusable" href="#main">{% translate "Skip to main content" %}</a>
+		{% include 'main/navbar.html' %}
+
+		<main id="main" role="main" class="container smec-main">
+			<div class="row">
+				<div class="col-md-12 smec-page-bg">
+					<div class="card">
+						<div class="card-body">
+							{% if messages %}
+								{% for message in messages %}
+									<div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} p-2 alert-dismissible fade show" role="alert">
+										{{ message }}
+										<button type="button" class="close p-2" data-dismiss="alert" aria-label="{% translate 'Close' %}"><span aria-hidden="true">&times;</span></button>
+									</div>
+								{% endfor %}
+							{% endif %}
+							{% block content %}{% endblock %}
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<footer class="smec-footer mt-5">
+			<div class="container py-4 small">
+				<div class="row">
+					<div class="col-md-4 mb-3">
+						<strong>{{ smec_org.name }}</strong><br>
+						{% translate "Office" %}: {{ smec_org.office }}
+					</div>
+					<div class="col-md-4 mb-3">
+						{% translate "Telephone" %}:
+						{% for phone in smec_org.phones %}<a href="tel:{{ phone|cut:' '|cut:'('|cut:')' }}">{{ phone }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}
+						<br>
+						{% translate "Email" %}:
+						{% for address in smec_org.emails %}<a href="mailto:{{ address }}">{{ address }}</a>{% if not forloop.last %}<br>{% endif %}{% endfor %}
+					</div>
+					{% if smec_social %}
+					<div class="col-md-4 mb-3">
+						{% translate "Social media" %}:
+						{% for name, url in smec_social %}<a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ name|capfirst }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}
+					</div>
+					{% endif %}
+				</div>
+			</div>
+			<div class="footer-copyright text-center py-3">
+				&copy; {% now "Y" %} {% translate "SMEC" %} &middot; {% translate "Smart Energy Monitoring and Control System" %}
+			</div>
+		</footer>
+
+		<script src="{% url 'javascript-catalog' %}"></script>
+		<script src="{% static 'main/js/jquery.min.js' %}"></script>
+		<script src="{% static 'main/js/bootstrap.min.js' %}"></script>
+		<script src="{% static 'main/js/app.js' %}"></script>
+		{% if user.is_authenticated %}<script src="{% static 'notifications/js/notifications.js' %}"></script>{% endif %}
+		{% block scripts %}{% endblock %}
+	</body>
+</html>

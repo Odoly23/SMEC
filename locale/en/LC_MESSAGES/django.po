@@ -1,0 +1,2408 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SMEC 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 15:54+0900\n"
+"PO-Revision-Date: 2026-12-23 00:00+0900\n"
+"Last-Translator: SMEC development team\n"
+"Language-Team: en\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ai/apps.py:9 ai/views.py:34 ai/views.py:35 ai/views.py:63 ai/views.py:64
+#: monitoring/templates/monitoring/monitoring.html:52
+msgid "AI analysis"
+msgstr "AI analysis"
+
+#: ai/models.py:7 maintenance/models.py:16
+#: notifications/templates/notifications/notifications.html:50
+msgid "Open"
+msgstr "Open"
+
+#: ai/models.py:8
+msgid "Acknowledged"
+msgstr "Acknowledged"
+
+#: ai/models.py:9 ai/templates/ai/analysis.html:61
+msgid "Resolved"
+msgstr "Resolved"
+
+#: ai/models.py:10 ai/templates/ai/analysis.html:62
+msgid "False alarm"
+msgstr "False alarm"
+
+#: ai/models.py:18 iot/models.py:182 monitoring/models.py:20
+msgid "sensor"
+msgstr "sensor"
+
+#: ai/models.py:22 ai/models.py:50 control/models.py:35 iot/models.py:81
+#: machines/models.py:71 maintenance/models.py:34 monitoring/models.py:61
+msgid "machine"
+msgstr "machine"
+
+#: ai/models.py:25 ai/models.py:52
+msgid "hour"
+msgstr "hour"
+
+#: ai/models.py:26
+msgid "score"
+msgstr "score"
+
+#: ai/models.py:26
+msgid "Robust z-score."
+msgstr "Robust z-score."
+
+#: ai/models.py:27 control/models.py:42
+msgid "reason"
+msgstr "reason"
+
+#: ai/models.py:29 control/models.py:45 iot/models.py:84 machines/models.py:52
+#: maintenance/models.py:54 notifications/models.py:33 reports/models.py:34
+msgid "status"
+msgstr "status"
+
+#: ai/models.py:32
+msgid "measured (kWh)"
+msgstr "measured (kWh)"
+
+#: ai/models.py:33
+msgid "expected (kWh)"
+msgstr "expected (kWh)"
+
+#: ai/models.py:34 ai/models.py:56 iot/models.py:105 locations/models.py:26
+#: locations/models.py:51 machines/models.py:66 maintenance/models.py:57
+#: notifications/models.py:37 reports/models.py:38
+msgid "created at"
+msgstr "created at"
+
+#: ai/models.py:38
+msgid "anomaly"
+msgstr "anomaly"
+
+#: ai/models.py:39
+msgid "anomalies"
+msgstr "anomalies"
+
+#: ai/models.py:52
+msgid "Start of the forecast hour, UTC."
+msgstr "Start of the forecast hour, UTC."
+
+#: ai/models.py:53
+msgid "hour end"
+msgstr "hour end"
+
+#: ai/models.py:54
+msgid "predicted (kWh)"
+msgstr "predicted (kWh)"
+
+#: ai/models.py:55
+msgid "model version"
+msgstr "model version"
+
+#: ai/models.py:60
+msgid "forecast"
+msgstr "forecast"
+
+#: ai/models.py:61
+msgid "forecasts"
+msgstr "forecasts"
+
+#: ai/templates/ai/analysis.html:6 control/templates/control/control.html:6
+#: maintenance/templates/maintenance/work_orders.html:6
+#: monitoring/templates/monitoring/energy.html:6
+#: monitoring/templates/monitoring/monitoring.html:6
+#: notifications/templates/notifications/notifications.html:6
+#: reports/templates/reports/reports.html:6
+msgid "HOME"
+msgstr "HOME"
+
+#: ai/templates/ai/analysis.html:7
+msgid "AI ANALYSIS"
+msgstr "AI ANALYSIS"
+
+#: ai/templates/ai/analysis.html:11 reports/catalog.py:108
+msgid "Unusual use"
+msgstr "Unusual use"
+
+#: ai/templates/ai/analysis.html:12 ai/templates/ai/analysis.html:114
+msgid "Forecast"
+msgstr "Forecast"
+
+#: ai/templates/ai/analysis.html:19 ai/templates/ai/analysis.html:41
+#: control/templates/control/control.html:39
+#: iot/templates/iot/device_detail.html:62
+#: iot/templates/iot/device_list.html:16 iot/templates/iot/device_list.html:38
+#: locations/templates/locations/location_detail.html:41
+#: locations/templates/locations/location_list.html:26
+#: machines/templates/machines/machine_list.html:25
+#: machines/templates/machines/machine_list.html:48
+#: maintenance/templates/maintenance/work_orders.html:15
+#: maintenance/templates/maintenance/work_orders.html:36
+#: notifications/templates/notifications/notifications.html:28
+#: reports/catalog.py:109 reports/catalog.py:138
+#: reports/templates/reports/reports.html:30
+msgid "Status"
+msgstr "Status"
+
+#: ai/templates/ai/analysis.html:21
+#: maintenance/templates/maintenance/work_orders.html:17
+msgid "All"
+msgstr "All"
+
+#: ai/templates/ai/analysis.html:26 iot/templates/iot/device_list.html:25
+#: machines/templates/machines/machine_list.html:34
+#: maintenance/templates/maintenance/work_orders.html:22
+#: monitoring/templates/monitoring/energy.html:23
+#: monitoring/templates/monitoring/monitoring.html:48
+#: monitoring/templates/monitoring/monitoring.html:160
+msgid "Filter"
+msgstr "Filter"
+
+#: ai/templates/ai/analysis.html:30
+msgid ""
+"An hour is unusual when its energy is far from the same hour in the previous "
+"4 weeks. The score is how many typical deviations it is away."
+msgstr ""
+"An hour is unusual when its energy is far from the same hour in the previous "
+"4 weeks. The score is how many typical deviations it is away."
+
+#: ai/templates/ai/analysis.html:35 monitoring/models.py:49
+#: reports/catalog.py:109
+msgid "Hour"
+msgstr "Hour"
+
+#: ai/templates/ai/analysis.html:36 ai/templates/ai/analysis.html:88
+#: control/templates/control/control.html:35 iot/forms.py:24
+#: iot/templates/iot/device_detail.html:25
+#: iot/templates/iot/device_list.html:37
+#: maintenance/templates/maintenance/work_orders.html:34
+#: maintenance/templates/maintenance/work_orders.html:85
+#: monitoring/templates/monitoring/energy.html:53
+#: monitoring/templates/monitoring/monitoring.html:66 monitoring/views.py:115
+#: reports/catalog.py:82 reports/catalog.py:109 reports/catalog.py:138
+msgid "Machine"
+msgstr "Machine"
+
+#: ai/templates/ai/analysis.html:37 reports/catalog.py:109
+msgid "Measured (kWh)"
+msgstr "Measured (kWh)"
+
+#: ai/templates/ai/analysis.html:38 reports/catalog.py:109
+msgid "Expected (kWh)"
+msgstr "Expected (kWh)"
+
+#: ai/templates/ai/analysis.html:39 reports/catalog.py:109
+msgid "Score"
+msgstr "Score"
+
+#: ai/templates/ai/analysis.html:40 control/forms.py:23
+#: control/templates/control/control.html:37 reports/catalog.py:109
+msgid "Reason"
+msgstr "Reason"
+
+#: ai/templates/ai/analysis.html:42 control/templates/control/control.html:41
+msgid "Decision"
+msgstr "Decision"
+
+#: ai/templates/ai/analysis.html:53 reports/catalog.py:92
+msgid "Higher than usual"
+msgstr "Higher than usual"
+
+#: ai/templates/ai/analysis.html:53 reports/catalog.py:93
+msgid "Lower than usual"
+msgstr "Lower than usual"
+
+#: ai/templates/ai/analysis.html:60
+msgid "Seen"
+msgstr "Seen"
+
+#: ai/templates/ai/analysis.html:69
+msgid "No unusual energy use found."
+msgstr "No unusual energy use found."
+
+#: ai/templates/ai/analysis.html:78 iot/templates/iot/device_list.html:65
+#: locations/templates/locations/location_list.html:58
+#: machines/templates/machines/machine_list.html:74
+#: maintenance/templates/maintenance/work_orders.html:60
+#: monitoring/templates/monitoring/monitoring.html:106
+#: monitoring/templates/monitoring/monitoring.html:206
+#: notifications/templates/notifications/notifications.html:64
+msgid "Previous"
+msgstr "Previous"
+
+#: ai/templates/ai/analysis.html:79
+#: maintenance/templates/maintenance/work_orders.html:61
+#: monitoring/templates/monitoring/monitoring.html:108
+#: monitoring/templates/monitoring/monitoring.html:208
+#: notifications/templates/notifications/notifications.html:66
+#, python-format
+msgid "Page %(number)s of %(total)s."
+msgstr "Page %(number)s of %(total)s."
+
+#: ai/templates/ai/analysis.html:80 iot/templates/iot/device_list.html:69
+#: locations/templates/locations/location_list.html:62
+#: machines/templates/machines/machine_list.html:78
+#: maintenance/templates/maintenance/work_orders.html:62
+#: monitoring/templates/monitoring/monitoring.html:110
+#: monitoring/templates/monitoring/monitoring.html:210
+#: notifications/templates/notifications/notifications.html:68
+msgid "Next"
+msgstr "Next"
+
+#: ai/templates/ai/analysis.html:94
+msgid "Show"
+msgstr "Show"
+
+#: ai/templates/ai/analysis.html:96
+msgid "Model"
+msgstr "Model"
+
+#: ai/templates/ai/analysis.html:104
+msgid "No machine yet."
+msgstr "No machine yet."
+
+#: ai/templates/ai/analysis.html:113
+msgid "Measured"
+msgstr "Measured"
+
+#: ai/templates/ai/analysis.html:115
+msgid ""
+"No forecast yet. The forecast job has not run, or there is not enough "
+"history (3 weeks)."
+msgstr ""
+"No forecast yet. The forecast job has not run, or there is not enough "
+"history (3 weeks)."
+
+#: ai/templates/ai/analysis.html:116
+msgid "Mean error over the last 7 days:"
+msgstr "Mean error over the last 7 days:"
+
+#: ai/templates/ai/analysis.html:117
+msgid "not enough history"
+msgstr "not enough history"
+
+#: ai/templates/ai/analysis.html:118
+#: monitoring/templates/monitoring/energy.html:86
+#: monitoring/templates/monitoring/monitoring.html:224
+msgid "The chart could not be loaded. Try again."
+msgstr "The chart could not be loaded. Try again."
+
+#: control/apps.py:8 control/views.py:30 control/views.py:31
+msgid "Simulated control"
+msgstr "Simulated control"
+
+#: control/forms.py:19 control/templates/control/control.html:34
+#: monitoring/templates/monitoring/monitoring.html:22
+#: monitoring/templates/monitoring/monitoring.html:65 monitoring/views.py:115
+msgid "Device"
+msgstr "Device"
+
+#: control/forms.py:22 control/templates/control/control.html:36
+msgid "Command"
+msgstr "Command"
+
+#: control/forms.py:23
+msgid "Why this command is needed."
+msgstr "Why this command is needed."
+
+#: control/forms.py:41
+msgid "Send for approval"
+msgstr "Send for approval"
+
+#: control/forms.py:52
+#, python-format
+msgid "This command cannot be requested now: %(reason)s."
+msgstr "This command cannot be requested now: %(reason)s."
+
+#: control/models.py:8
+msgid "Start"
+msgstr "Start"
+
+#: control/models.py:9
+msgid "Stop"
+msgstr "Stop"
+
+#: control/models.py:10
+msgid "Reset fault"
+msgstr "Reset fault"
+
+#: control/models.py:14
+msgid "Waiting for approval"
+msgstr "Waiting for approval"
+
+#: control/models.py:15
+msgid "Approved"
+msgstr "Approved"
+
+#: control/models.py:16 notifications/models.py:15
+msgid "Sent"
+msgstr "Sent"
+
+#: control/models.py:17
+msgid "Done in simulation"
+msgstr "Done in simulation"
+
+#: control/models.py:18
+msgid "Not carried out"
+msgstr "Not carried out"
+
+#: control/models.py:19 control/models.py:27
+msgid "Rejected"
+msgstr "Rejected"
+
+#: control/models.py:23
+msgid "Carried out"
+msgstr "Carried out"
+
+#: control/models.py:24
+msgid "Not allowed"
+msgstr "Not allowed"
+
+#: control/models.py:25
+msgid "Device disabled"
+msgstr "Device disabled"
+
+#: control/models.py:26
+msgid "Wrong machine state"
+msgstr "Wrong machine state"
+
+#: control/models.py:32 iot/models.py:110 iot/models.py:153
+msgid "device"
+msgstr "device"
+
+#: control/models.py:39 reports/models.py:27
+msgid "requested by"
+msgstr "requested by"
+
+#: control/models.py:41
+msgid "command"
+msgstr "command"
+
+#: control/models.py:43
+msgid "payload"
+msgstr "payload"
+
+#: control/models.py:47
+msgid "result"
+msgstr "result"
+
+#: control/models.py:48
+msgid "requested at"
+msgstr "requested at"
+
+#: control/models.py:51
+msgid "decided by"
+msgstr "decided by"
+
+#: control/models.py:53
+msgid "decided at"
+msgstr "decided at"
+
+#: control/models.py:54
+msgid "executed at"
+msgstr "executed at"
+
+#: control/models.py:58
+msgid "control command"
+msgstr "control command"
+
+#: control/models.py:59
+msgid "control commands"
+msgstr "control commands"
+
+#: control/rules.py:22
+msgid "carried out in simulation"
+msgstr "carried out in simulation"
+
+#: control/rules.py:23
+msgid "not allowed for this equipment"
+msgstr "not allowed for this equipment"
+
+#: control/rules.py:24
+msgid "the device is disabled"
+msgstr "the device is disabled"
+
+#: control/rules.py:25
+msgid "the machine is not in a state where this command applies"
+msgstr "the machine is not in a state where this command applies"
+
+#: control/rules.py:26
+msgid "rejected by an approver"
+msgstr "rejected by an approver"
+
+#: control/templates/control/control.html:7
+msgid "SIMULATED CONTROL"
+msgstr "SIMULATED CONTROL"
+
+#: control/templates/control/control.html:12
+msgid "Simulation only."
+msgstr "Simulation only."
+
+#: control/templates/control/control.html:13
+msgid ""
+"An approved command changes the machine status in SMEC. No signal is sent to "
+"the equipment."
+msgstr ""
+"An approved command changes the machine status in SMEC. No signal is sent to "
+"the equipment."
+
+#: control/templates/control/control.html:18
+msgid "Request a command"
+msgstr "Request a command"
+
+#: control/templates/control/control.html:21
+msgid ""
+"Only devices an administrator has allowed are listed. You cannot approve "
+"your own request."
+msgstr ""
+"Only devices an administrator has allowed are listed. You cannot approve "
+"your own request."
+
+#: control/templates/control/control.html:27
+msgid "Commands"
+msgstr "Commands"
+
+#: control/templates/control/control.html:33
+#: reports/templates/reports/reports.html:25
+msgid "Requested"
+msgstr "Requested"
+
+#: control/templates/control/control.html:38
+msgid "Requested by"
+msgstr "Requested by"
+
+#: control/templates/control/control.html:40
+msgid "Result"
+msgstr "Result"
+
+#: control/templates/control/control.html:59
+msgid "Approve"
+msgstr "Approve"
+
+#: control/templates/control/control.html:60
+msgid "Reject"
+msgstr "Reject"
+
+#: control/templates/control/control.html:63
+msgid "Waiting for another approver"
+msgstr "Waiting for another approver"
+
+#: control/templates/control/control.html:70
+msgid "No commands yet."
+msgstr "No commands yet."
+
+#: control/views.py:57
+msgid "The request was sent for approval."
+msgstr "The request was sent for approval."
+
+#: control/views.py:67
+msgid "This request was already decided."
+msgstr "This request was already decided."
+
+#: control/views.py:69
+msgid "You cannot approve or reject your own request."
+msgstr "You cannot approve or reject your own request."
+
+#: control/views.py:72
+msgid "The command was carried out in simulation."
+msgstr "The command was carried out in simulation."
+
+#: control/views.py:75
+msgid "The request was rejected."
+msgstr "The request was rejected."
+
+#: control/views.py:77
+msgid "Choose approve or reject."
+msgstr "Choose approve or reject."
+
+#: iot/apps.py:8 iot/templates/iot/device_detail.html:7
+#: iot/templates/iot/device_form.html:7 iot/templates/iot/device_list.html:6
+#: iot/templates/iot/sensor_form.html:7 iot/views.py:47
+#: main/templates/main/navbar.html:25
+msgid "IoT devices"
+msgstr "IoT devices"
+
+#: iot/forms.py:25 iot/templates/iot/device_detail.html:30
+#: iot/templates/iot/device_list.html:48
+#: monitoring/templates/monitoring/monitoring.html:126
+msgid "Not installed yet"
+msgstr "Not installed yet"
+
+#: iot/forms.py:65
+msgid "A device key is created when you save. It is shown only once."
+msgstr "A device key is created when you save. It is shown only once."
+
+#: iot/forms.py:120 iot/models.py:188
+msgid "This device already has a sensor of this type."
+msgstr "This device already has a sensor of this type."
+
+#: iot/models.py:20
+msgid "Energy meter"
+msgstr "Energy meter"
+
+#: iot/models.py:21
+msgid "Gateway"
+msgstr "Gateway"
+
+#: iot/models.py:22
+msgid "Simulator"
+msgstr "Simulator"
+
+#: iot/models.py:23 machines/models.py:18
+msgid "Other"
+msgstr "Other"
+
+#: iot/models.py:27
+msgid "HTTP with device key"
+msgstr "HTTP with device key"
+
+#: iot/models.py:28
+msgid "MQTT (topic smec/<serial>/readings)"
+msgstr "MQTT (topic smec/<serial>/readings)"
+
+#: iot/models.py:29
+msgid "Modbus TCP (polled by SMEC)"
+msgstr "Modbus TCP (polled by SMEC)"
+
+#: iot/models.py:33
+msgid "Unsigned 16-bit (1 register)"
+msgstr "Unsigned 16-bit (1 register)"
+
+#: iot/models.py:34
+msgid "Signed 16-bit (1 register)"
+msgstr "Signed 16-bit (1 register)"
+
+#: iot/models.py:35
+msgid "32-bit float (2 registers, big-endian)"
+msgstr "32-bit float (2 registers, big-endian)"
+
+#: iot/models.py:39
+msgid "Online"
+msgstr "Online"
+
+#: iot/models.py:40
+msgid "Offline"
+msgstr "Offline"
+
+#: iot/models.py:41
+msgid "Disabled"
+msgstr "Disabled"
+
+#: iot/models.py:45
+msgid "Voltage"
+msgstr "Voltage"
+
+#: iot/models.py:46
+msgid "Current"
+msgstr "Current"
+
+#: iot/models.py:47
+msgid "Active power"
+msgstr "Active power"
+
+#: iot/models.py:48 monitoring/templates/monitoring/monitoring.html:51
+#: reports/catalog.py:81
+msgid "Energy"
+msgstr "Energy"
+
+#: iot/models.py:49
+msgid "Temperature"
+msgstr "Temperature"
+
+#: iot/models.py:50
+msgid "Frequency"
+msgstr "Frequency"
+
+#: iot/models.py:51
+msgid "Power factor"
+msgstr "Power factor"
+
+#: iot/models.py:66
+msgid "serial number"
+msgstr "serial number"
+
+#: iot/models.py:68
+msgid "device type"
+msgstr "device type"
+
+#: iot/models.py:71
+msgid "protocol"
+msgstr "protocol"
+
+#: iot/models.py:86
+msgid "last seen"
+msgstr "last seen"
+
+#: iot/models.py:89
+msgid "host"
+msgstr "host"
+
+#: iot/models.py:89
+msgid "IP address or host name (Modbus TCP only)."
+msgstr "IP address or host name (Modbus TCP only)."
+
+#: iot/models.py:92
+msgid "port"
+msgstr "port"
+
+#: iot/models.py:92
+msgid "Leave empty for the Modbus default, 502."
+msgstr "Leave empty for the Modbus default, 502."
+
+#: iot/models.py:95
+msgid "unit ID"
+msgstr "unit ID"
+
+#: iot/models.py:95
+msgid "Modbus slave address of the device."
+msgstr "Modbus slave address of the device."
+
+#: iot/models.py:101
+msgid "control allowed"
+msgstr "control allowed"
+
+#: iot/models.py:102
+msgid ""
+"Administrators only. Approved commands may then change this machine's status "
+"in SMEC."
+msgstr ""
+"Administrators only. Approved commands may then change this machine's status "
+"in SMEC."
+
+#: iot/models.py:106 locations/models.py:27 locations/models.py:52
+#: machines/models.py:67 maintenance/models.py:58
+msgid "updated at"
+msgstr "updated at"
+
+#: iot/models.py:111
+msgid "devices"
+msgstr "devices"
+
+#: iot/models.py:126
+msgid "A Modbus TCP device needs an IP address or host name."
+msgstr "A Modbus TCP device needs an IP address or host name."
+
+#: iot/models.py:155
+msgid "sensor type"
+msgstr "sensor type"
+
+#: iot/models.py:156
+msgid "unit"
+msgstr "unit"
+
+#: iot/models.py:158
+msgid "calibration offset"
+msgstr "calibration offset"
+
+#: iot/models.py:162
+msgid "Added to every reading from this sensor."
+msgstr "Added to every reading from this sensor."
+
+#: iot/models.py:164 locations/models.py:25 locations/models.py:50
+msgid "active"
+msgstr "active"
+
+#: iot/models.py:167
+msgid "register address"
+msgstr "register address"
+
+#: iot/models.py:167
+msgid "Holding register number (Modbus TCP only)."
+msgstr "Holding register number (Modbus TCP only)."
+
+#: iot/models.py:170
+msgid "data type"
+msgstr "data type"
+
+#: iot/models.py:173
+msgid "scale"
+msgstr "scale"
+
+#: iot/models.py:177
+msgid ""
+"The raw register value is multiplied by this before the offset is added."
+msgstr ""
+"The raw register value is multiplied by this before the offset is added."
+
+#: iot/models.py:183
+msgid "sensors"
+msgstr "sensors"
+
+#: iot/models.py:198
+msgid "Give the register address for this Modbus device."
+msgstr "Give the register address for this Modbus device."
+
+#: iot/templates/iot/device_api_key.html:7
+#: iot/templates/iot/device_detail.html:35
+msgid "Device key"
+msgstr "Device key"
+
+#: iot/templates/iot/device_api_key.html:9
+msgid "Copy this key now."
+msgstr "Copy this key now."
+
+#: iot/templates/iot/device_api_key.html:10
+msgid ""
+"For security it is stored only as a hash and will not be shown again. If it "
+"is lost, create a new key; the old one then stops working."
+msgstr ""
+"For security it is stored only as a hash and will not be shown again. If it "
+"is lost, create a new key; the old one then stops working."
+
+#: iot/templates/iot/device_api_key.html:13
+msgid "Keep this key secret. The device sends it with each reading."
+msgstr "Keep this key secret. The device sends it with each reading."
+
+#: iot/templates/iot/device_api_key.html:14
+msgid "Back to device"
+msgstr "Back to device"
+
+#: iot/templates/iot/device_confirm_delete.html:7
+msgid "Delete device"
+msgstr "Delete device"
+
+#: iot/templates/iot/device_confirm_delete.html:8
+#, python-format
+msgid ""
+"Are you sure you want to delete the device “%(name)s”? This cannot be undone."
+msgstr ""
+"Are you sure you want to delete the device “%(name)s”? This cannot be undone."
+
+#: iot/templates/iot/device_confirm_delete.html:11
+#: iot/templates/iot/device_detail.html:16
+#: iot/templates/iot/device_detail.html:75
+#: iot/templates/iot/sensor_confirm_delete.html:11
+#: locations/templates/locations/building_confirm_delete.html:11
+#: locations/templates/locations/location_confirm_delete.html:11
+#: locations/templates/locations/location_detail.html:18
+#: locations/templates/locations/location_detail.html:53
+#: machines/templates/machines/machine_confirm_delete.html:11
+#: machines/templates/machines/machine_detail.html:16
+msgid "Delete"
+msgstr "Delete"
+
+#: iot/templates/iot/device_confirm_delete.html:12
+#: iot/templates/iot/sensor_confirm_delete.html:12
+#: locations/templates/locations/building_confirm_delete.html:12
+#: locations/templates/locations/location_confirm_delete.html:12
+#: machines/templates/machines/machine_confirm_delete.html:12 main/forms.py:22
+msgid "Cancel"
+msgstr "Cancel"
+
+#: iot/templates/iot/device_detail.html:5 iot/templates/iot/device_form.html:5
+#: iot/templates/iot/sensor_form.html:5
+#: locations/templates/locations/building_form.html:5
+#: locations/templates/locations/location_detail.html:5
+#: machines/templates/machines/machine_detail.html:5
+#: machines/templates/machines/machine_form.html:5
+msgid "Breadcrumb"
+msgstr "Breadcrumb"
+
+#: iot/templates/iot/device_detail.html:15
+#: iot/templates/iot/device_detail.html:74
+#: iot/templates/iot/device_list.html:53
+#: locations/templates/locations/location_detail.html:17
+#: locations/templates/locations/location_detail.html:52
+#: locations/templates/locations/location_list.html:46
+#: machines/templates/machines/machine_detail.html:15
+#: machines/templates/machines/machine_list.html:62
+#: maintenance/templates/maintenance/work_orders.html:80
+msgid "Edit"
+msgstr "Edit"
+
+#: iot/templates/iot/device_detail.html:21
+#: iot/templates/iot/device_list.html:36
+msgid "Device type"
+msgstr "Device type"
+
+#: iot/templates/iot/device_detail.html:23
+msgid "Protocol"
+msgstr "Protocol"
+
+#: iot/templates/iot/device_detail.html:32
+#: iot/templates/iot/device_list.html:39
+msgid "Last seen"
+msgstr "Last seen"
+
+#: iot/templates/iot/device_detail.html:33
+msgid "Never"
+msgstr "Never"
+
+#: iot/templates/iot/device_detail.html:37
+msgid "Key issued"
+msgstr "Key issued"
+
+#: iot/templates/iot/device_detail.html:37
+msgid "No key"
+msgstr "No key"
+
+#: iot/templates/iot/device_detail.html:40
+msgid "The current key will stop working immediately. Create a new key?"
+msgstr "The current key will stop working immediately. Create a new key?"
+
+#: iot/templates/iot/device_detail.html:42
+msgid "Create new key"
+msgstr "Create new key"
+
+#: iot/templates/iot/device_detail.html:50
+msgid "Sensors"
+msgstr "Sensors"
+
+#: iot/templates/iot/device_detail.html:51 iot/views.py:172
+msgid "New sensor"
+msgstr "New sensor"
+
+#: iot/templates/iot/device_detail.html:59
+#: monitoring/templates/monitoring/monitoring.html:31
+#: monitoring/templates/monitoring/monitoring.html:67 monitoring/views.py:116
+msgid "Sensor type"
+msgstr "Sensor type"
+
+#: iot/templates/iot/device_detail.html:60 monitoring/views.py:116
+msgid "Unit"
+msgstr "Unit"
+
+#: iot/templates/iot/device_detail.html:61
+msgid "Calibration offset"
+msgstr "Calibration offset"
+
+#: iot/templates/iot/device_detail.html:63
+#: iot/templates/iot/device_list.html:40
+#: locations/templates/locations/location_detail.html:42
+#: locations/templates/locations/location_list.html:27
+#: machines/templates/machines/machine_list.html:49
+#: notifications/templates/notifications/notifications.html:31
+msgid "Actions"
+msgstr "Actions"
+
+#: iot/templates/iot/device_detail.html:72
+#: locations/templates/locations/location_detail.html:14
+#: locations/templates/locations/location_detail.html:50
+#: locations/templates/locations/location_list.html:39
+msgid "Active"
+msgstr "Active"
+
+#: iot/templates/iot/device_detail.html:72
+#: locations/templates/locations/location_detail.html:14
+#: locations/templates/locations/location_detail.html:50
+#: locations/templates/locations/location_list.html:41
+msgid "Inactive"
+msgstr "Inactive"
+
+#: iot/templates/iot/device_detail.html:83
+msgid "This device has no sensors yet."
+msgstr "This device has no sensors yet."
+
+#: iot/templates/iot/device_list.html:7 iot/views.py:93
+msgid "New device"
+msgstr "New device"
+
+#: iot/templates/iot/device_list.html:12
+#: locations/templates/locations/location_list.html:11
+#: locations/templates/locations/location_list.html:13
+#: machines/templates/machines/machine_list.html:12
+msgid "Search"
+msgstr "Search"
+
+#: iot/templates/iot/device_list.html:13
+msgid "Search by serial number"
+msgstr "Search by serial number"
+
+#: iot/templates/iot/device_list.html:18
+#: machines/templates/machines/machine_list.html:27
+msgid "All statuses"
+msgstr "All statuses"
+
+#: iot/templates/iot/device_list.html:27
+#: machines/templates/machines/machine_list.html:36
+msgid "Clear filters"
+msgstr "Clear filters"
+
+#: iot/templates/iot/device_list.html:35
+msgid "Serial number"
+msgstr "Serial number"
+
+#: iot/templates/iot/device_list.html:52
+#: locations/templates/locations/location_list.html:45
+#: machines/templates/machines/machine_list.html:61
+msgid "View"
+msgstr "View"
+
+#: iot/templates/iot/device_list.html:62
+#: locations/templates/locations/location_list.html:55
+#: machines/templates/machines/machine_list.html:71
+msgid "Pagination"
+msgstr "Pagination"
+
+#: iot/templates/iot/device_list.html:67
+#: locations/templates/locations/location_list.html:60
+#: machines/templates/machines/machine_list.html:76
+#, python-format
+msgid "Page %(page)s of %(total)s"
+msgstr "Page %(page)s of %(total)s"
+
+#: iot/templates/iot/device_list.html:76
+msgid "No devices match your filters."
+msgstr "No devices match your filters."
+
+#: iot/templates/iot/device_list.html:76
+msgid "No devices yet. Register the first one."
+msgstr "No devices yet. Register the first one."
+
+#: iot/templates/iot/sensor_confirm_delete.html:8
+#, python-format
+msgid ""
+"Are you sure you want to delete the sensor “%(name)s”? This cannot be undone."
+msgstr ""
+"Are you sure you want to delete the sensor “%(name)s”? This cannot be undone."
+
+#: iot/views.py:102
+msgid "Device updated successfully."
+msgstr "Device updated successfully."
+
+#: iot/views.py:106
+msgid "Edit device"
+msgstr "Edit device"
+
+#: iot/views.py:121
+msgid "This device cannot be deleted because it still has sensors."
+msgstr "This device cannot be deleted because it still has sensors."
+
+#: iot/views.py:123
+#, python-format
+msgid "Device “%(name)s” was deleted."
+msgstr "Device “%(name)s” was deleted."
+
+#: iot/views.py:164
+msgid "Sensor created successfully."
+msgstr "Sensor created successfully."
+
+#: iot/views.py:181
+msgid "Sensor updated successfully."
+msgstr "Sensor updated successfully."
+
+#: iot/views.py:188
+msgid "Edit sensor"
+msgstr "Edit sensor"
+
+#: iot/views.py:206
+msgid "This sensor cannot be deleted because other records still use it."
+msgstr "This sensor cannot be deleted because other records still use it."
+
+#: iot/views.py:208
+#, python-format
+msgid "Sensor “%(name)s” was deleted."
+msgstr "Sensor “%(name)s” was deleted."
+
+#: iot/views.py:214
+msgid "Delete sensor"
+msgstr "Delete sensor"
+
+#: locations/apps.py:8 locations/templates/locations/building_form.html:7
+#: locations/templates/locations/location_detail.html:7
+#: locations/templates/locations/location_list.html:6 locations/views.py:33
+#: main/templates/main/navbar.html:19
+msgid "Locations"
+msgstr "Locations"
+
+#: locations/forms.py:71
+msgid "A building with this code already exists in this location."
+msgstr "A building with this code already exists in this location."
+
+#: locations/models.py:13
+msgid "Enter a valid time zone, for example Asia/Dili."
+msgstr "Enter a valid time zone, for example Asia/Dili."
+
+#: locations/models.py:17 locations/models.py:48 machines/models.py:37
+msgid "name"
+msgstr "name"
+
+#: locations/models.py:18
+msgid "address"
+msgstr "address"
+
+#: locations/models.py:20
+msgid "time zone"
+msgstr "time zone"
+
+#: locations/models.py:31 locations/models.py:46
+msgid "location"
+msgstr "location"
+
+#: locations/models.py:32
+msgid "locations"
+msgstr "locations"
+
+#: locations/models.py:49
+msgid "code"
+msgstr "code"
+
+#: locations/models.py:56 machines/models.py:35
+msgid "building"
+msgstr "building"
+
+#: locations/models.py:57
+msgid "buildings"
+msgstr "buildings"
+
+#: locations/templates/locations/building_confirm_delete.html:7
+#: locations/views.py:171
+msgid "Delete building"
+msgstr "Delete building"
+
+#: locations/templates/locations/building_confirm_delete.html:8
+#, python-format
+msgid ""
+"Are you sure you want to delete the building “%(name)s”? This cannot be "
+"undone."
+msgstr ""
+"Are you sure you want to delete the building “%(name)s”? This cannot be "
+"undone."
+
+#: locations/templates/locations/location_confirm_delete.html:7
+msgid "Delete location"
+msgstr "Delete location"
+
+#: locations/templates/locations/location_confirm_delete.html:8
+#, python-format
+msgid "Are you sure you want to delete “%(name)s”? This cannot be undone."
+msgstr "Are you sure you want to delete “%(name)s”? This cannot be undone."
+
+#: locations/templates/locations/location_detail.html:23
+#: locations/templates/locations/location_list.html:23
+msgid "Address"
+msgstr "Address"
+
+#: locations/templates/locations/location_detail.html:25
+#: locations/templates/locations/location_list.html:24
+msgid "Time zone"
+msgstr "Time zone"
+
+#: locations/templates/locations/location_detail.html:30
+#: locations/templates/locations/location_list.html:25
+msgid "Buildings"
+msgstr "Buildings"
+
+#: locations/templates/locations/location_detail.html:31 locations/views.py:120
+msgid "New building"
+msgstr "New building"
+
+#: locations/templates/locations/location_detail.html:39
+msgid "Code"
+msgstr "Code"
+
+#: locations/templates/locations/location_detail.html:40
+#: locations/templates/locations/location_list.html:22
+#: machines/templates/machines/machine_list.html:44
+msgid "Name"
+msgstr "Name"
+
+#: locations/templates/locations/location_detail.html:61
+msgid "This location has no buildings yet."
+msgstr "This location has no buildings yet."
+
+#: locations/templates/locations/location_list.html:7 locations/views.py:58
+msgid "New location"
+msgstr "New location"
+
+#: locations/templates/locations/location_list.html:12
+msgid "Search by name or address"
+msgstr "Search by name or address"
+
+#: locations/templates/locations/location_list.html:14
+msgid "Clear"
+msgstr "Clear"
+
+#: locations/templates/locations/location_list.html:69
+msgid "No locations match your search."
+msgstr "No locations match your search."
+
+#: locations/templates/locations/location_list.html:69
+msgid "No locations yet. Create the first one."
+msgstr "No locations yet. Create the first one."
+
+#: locations/views.py:54
+msgid "Location created successfully."
+msgstr "Location created successfully."
+
+#: locations/views.py:67
+msgid "Location updated successfully."
+msgstr "Location updated successfully."
+
+#: locations/views.py:71
+msgid "Edit location"
+msgstr "Edit location"
+
+#: locations/views.py:88
+msgid "This location cannot be deleted because it still has buildings."
+msgstr "This location cannot be deleted because it still has buildings."
+
+#: locations/views.py:91
+#, python-format
+msgid "Location “%(name)s” was deleted."
+msgstr "Location “%(name)s” was deleted."
+
+#: locations/views.py:100
+msgid "Building created successfully."
+msgstr "Building created successfully."
+
+#: locations/views.py:130
+msgid "Building updated successfully."
+msgstr "Building updated successfully."
+
+#: locations/views.py:142
+msgid "Edit building"
+msgstr "Edit building"
+
+#: locations/views.py:163
+msgid "This building cannot be deleted because other records still use it."
+msgstr "This building cannot be deleted because other records still use it."
+
+#: locations/views.py:166
+#, python-format
+msgid "Building “%(name)s” was deleted."
+msgstr "Building “%(name)s” was deleted."
+
+#: machines/apps.py:8 machines/templates/machines/machine_detail.html:7
+#: machines/templates/machines/machine_form.html:7
+#: machines/templates/machines/machine_list.html:6 machines/views.py:41
+#: main/templates/main/navbar.html:22
+msgid "Machines"
+msgstr "Machines"
+
+#: machines/forms.py:24 machines/templates/machines/machine_detail.html:23
+#: machines/templates/machines/machine_list.html:45
+#: monitoring/templates/monitoring/energy.html:54 reports/catalog.py:82
+msgid "Building"
+msgstr "Building"
+
+#: machines/forms.py:29 machines/templates/machines/machine_detail.html:31
+msgid "Responsible technicians"
+msgstr "Responsible technicians"
+
+#: machines/forms.py:30
+msgid "Only users with the technician role are listed."
+msgstr "Only users with the technician role are listed."
+
+#: machines/models.py:12
+msgid "Generator"
+msgstr "Generator"
+
+#: machines/models.py:13
+msgid "Pump"
+msgstr "Pump"
+
+#: machines/models.py:14
+msgid "Compressor"
+msgstr "Compressor"
+
+#: machines/models.py:15
+msgid "Air conditioning / HVAC"
+msgstr "Air conditioning / HVAC"
+
+#: machines/models.py:16
+msgid "Motor"
+msgstr "Motor"
+
+#: machines/models.py:17
+msgid "Lighting"
+msgstr "Lighting"
+
+#: machines/models.py:22 reports/models.py:20
+msgid "Running"
+msgstr "Running"
+
+#: machines/models.py:23
+msgid "Idle"
+msgstr "Idle"
+
+#: machines/models.py:24
+msgid "Stopped"
+msgstr "Stopped"
+
+#: machines/models.py:25
+msgid "Under maintenance"
+msgstr "Under maintenance"
+
+#: machines/models.py:26
+msgid "Fault"
+msgstr "Fault"
+
+#: machines/models.py:39
+msgid "machine type"
+msgstr "machine type"
+
+#: machines/models.py:45
+msgid "rated power (kW)"
+msgstr "rated power (kW)"
+
+#: machines/models.py:49
+msgid "Installed power of the machine."
+msgstr "Installed power of the machine."
+
+#: machines/models.py:56
+msgid "Set manually for now. Live status comes from IoT devices later."
+msgstr "Set manually for now. Live status comes from IoT devices later."
+
+#: machines/models.py:58
+msgid "installed on"
+msgstr "installed on"
+
+#: machines/models.py:64
+msgid "responsible technicians"
+msgstr "responsible technicians"
+
+#: machines/models.py:72
+msgid "machines"
+msgstr "machines"
+
+#: machines/models.py:77
+msgid "A machine with this name already exists in this building."
+msgstr "A machine with this name already exists in this building."
+
+#: machines/templates/machines/machine_confirm_delete.html:7
+msgid "Delete machine"
+msgstr "Delete machine"
+
+#: machines/templates/machines/machine_confirm_delete.html:8
+#, python-format
+msgid ""
+"Are you sure you want to delete the machine “%(name)s”? This cannot be "
+"undone."
+msgstr ""
+"Are you sure you want to delete the machine “%(name)s”? This cannot be "
+"undone."
+
+#: machines/templates/machines/machine_detail.html:21
+#: machines/templates/machines/machine_list.html:16
+#: machines/templates/machines/machine_list.html:45
+#: monitoring/templates/monitoring/energy.html:55 monitoring/views.py:115
+#: reports/catalog.py:82 reports/forms.py:27
+msgid "Location"
+msgstr "Location"
+
+#: machines/templates/machines/machine_detail.html:25
+#: machines/templates/machines/machine_list.html:46
+msgid "Type"
+msgstr "Type"
+
+#: machines/templates/machines/machine_detail.html:27
+msgid "Rated power"
+msgstr "Rated power"
+
+#: machines/templates/machines/machine_detail.html:29
+msgid "Installed on"
+msgstr "Installed on"
+
+#: machines/templates/machines/machine_detail.html:33
+msgid "None assigned."
+msgstr "None assigned."
+
+#: machines/templates/machines/machine_list.html:7 machines/views.py:74
+msgid "New machine"
+msgstr "New machine"
+
+#: machines/templates/machines/machine_list.html:13
+msgid "Search by machine name"
+msgstr "Search by machine name"
+
+#: machines/templates/machines/machine_list.html:18 reports/catalog.py:60
+#: reports/forms.py:28
+msgid "All locations"
+msgstr "All locations"
+
+#: machines/templates/machines/machine_list.html:47
+msgid "Power (kW)"
+msgstr "Power (kW)"
+
+#: machines/templates/machines/machine_list.html:85
+msgid "No machines match your filters."
+msgstr "No machines match your filters."
+
+#: machines/templates/machines/machine_list.html:85
+msgid "No machines yet. Create the first one."
+msgstr "No machines yet. Create the first one."
+
+#: machines/views.py:70
+msgid "Machine created successfully."
+msgstr "Machine created successfully."
+
+#: machines/views.py:83
+msgid "Machine updated successfully."
+msgstr "Machine updated successfully."
+
+#: machines/views.py:94
+msgid "Edit machine"
+msgstr "Edit machine"
+
+#: machines/views.py:109
+msgid "This machine cannot be deleted because other records still use it."
+msgstr "This machine cannot be deleted because other records still use it."
+
+#: machines/views.py:111
+#, python-format
+msgid "Machine “%(name)s” was deleted."
+msgstr "Machine “%(name)s” was deleted."
+
+#: main/apps.py:8
+msgid "Main"
+msgstr "Main"
+
+#: main/forms.py:16
+msgid "Save"
+msgstr "Save"
+
+#: main/forms.py:29 main/templates/home/home.html:21
+#: main/templates/main/navbar.html:70 users/templates/auth/login.html:6
+msgid "Log in"
+msgstr "Log in"
+
+#: main/templates/home/403.html:5
+msgid "You do not have permission to view this page."
+msgstr "You do not have permission to view this page."
+
+#: main/templates/home/403.html:6 main/templates/home/404.html:6
+#: main/templates/home/500.html:6
+#: users/templates/auth/change_password_done.html:5
+msgid "Back to home"
+msgstr "Back to home"
+
+#: main/templates/home/404.html:5
+msgid "The page you requested does not exist."
+msgstr "The page you requested does not exist."
+
+#: main/templates/home/500.html:5
+msgid "Something went wrong on our side. Please try again later."
+msgstr "Something went wrong on our side. Please try again later."
+
+#: main/templates/home/home.html:10
+#, python-format
+msgid "Welcome, %(name)s."
+msgstr "Welcome, %(name)s."
+
+#: main/templates/home/home.html:12
+msgid "Welcome to SMEC"
+msgstr "Welcome to SMEC"
+
+#: main/templates/home/home.html:14 main/templates/main/layout.html:61
+msgid "Smart Energy Monitoring and Control System"
+msgstr "Smart Energy Monitoring and Control System"
+
+#: main/templates/home/home.html:17 main/templates/main/navbar.html:5
+msgid "SMEC logo"
+msgstr "SMEC logo"
+
+#: main/templates/home/home.html:31
+msgid "Overview"
+msgstr "Overview"
+
+#: main/templates/home/home.html:32
+msgid "Energy widgets will be added in Phase 7."
+msgstr "Energy widgets will be added in Phase 7."
+
+#: main/templates/main/language_switcher.html:2
+msgid "Select language"
+msgstr "Select language"
+
+#: main/templates/main/layout.html:6 main/templates/main/layout.html:61
+#: main/templates/main/navbar.html:6
+msgid "SMEC"
+msgstr "SMEC"
+
+#: main/templates/main/layout.html:15
+msgid "Skip to main content"
+msgstr "Skip to main content"
+
+#: main/templates/main/layout.html:27
+msgid "Close"
+msgstr "Close"
+
+#: main/templates/main/layout.html:43
+msgid "Office"
+msgstr "Office"
+
+#: main/templates/main/layout.html:46
+msgid "Telephone"
+msgstr "Telephone"
+
+#: main/templates/main/layout.html:49 notifications/models.py:9
+msgid "Email"
+msgstr "Email"
+
+#: main/templates/main/layout.html:54
+msgid "Social media"
+msgstr "Social media"
+
+#: main/templates/main/navbar.html:3
+msgid "Main navigation"
+msgstr "Main navigation"
+
+#: main/templates/main/navbar.html:8
+msgid "Toggle navigation"
+msgstr "Toggle navigation"
+
+#: main/templates/main/navbar.html:15
+msgid "Home"
+msgstr "Home"
+
+#: main/templates/main/navbar.html:28 maintenance/apps.py:8
+#: maintenance/views.py:47 maintenance/views.py:48 maintenance/views.py:70
+#: maintenance/views.py:92 maintenance/views.py:109
+msgid "Maintenance"
+msgstr "Maintenance"
+
+#: main/templates/main/navbar.html:31
+msgid "Control"
+msgstr "Control"
+
+#: main/templates/main/navbar.html:34 reports/apps.py:8 reports/views.py:27
+#: reports/views.py:28
+msgid "Reports"
+msgstr "Reports"
+
+#: main/templates/main/navbar.html:41
+#: notifications/templates/notifications/notifications.html:55
+msgid "No notifications yet."
+msgstr "No notifications yet."
+
+#: main/templates/main/navbar.html:41 notifications/apps.py:8
+#: notifications/views.py:32 notifications/views.py:33
+#: notifications/views.py:76
+msgid "Notifications"
+msgstr "Notifications"
+
+#: main/templates/main/navbar.html:47
+msgid "See all notifications"
+msgstr "See all notifications"
+
+#: main/templates/main/navbar.html:60
+#: users/templates/auth/change_password.html:7
+msgid "Change password"
+msgstr "Change password"
+
+#: main/templates/main/navbar.html:64
+msgid "Log out"
+msgstr "Log out"
+
+#: main/views.py:25
+msgid "Unsupported language."
+msgstr "Unsupported language."
+
+#: maintenance/forms.py:21
+#: maintenance/templates/maintenance/work_orders.html:37
+#: maintenance/templates/maintenance/work_orders.html:89 reports/catalog.py:138
+#: users/models.py:9
+msgid "Technician"
+msgstr "Technician"
+
+#: maintenance/models.py:9
+msgid "Low"
+msgstr "Low"
+
+#: maintenance/models.py:10
+msgid "Medium"
+msgstr "Medium"
+
+#: maintenance/models.py:11
+msgid "High"
+msgstr "High"
+
+#: maintenance/models.py:12
+msgid "Critical"
+msgstr "Critical"
+
+#: maintenance/models.py:17
+msgid "In progress"
+msgstr "In progress"
+
+#: maintenance/models.py:18 reports/catalog.py:141 reports/models.py:21
+msgid "Done"
+msgstr "Done"
+
+#: maintenance/models.py:19
+msgid "Cancelled"
+msgstr "Cancelled"
+
+#: maintenance/models.py:42
+msgid "assigned to"
+msgstr "assigned to"
+
+#: maintenance/models.py:43
+msgid "A technician."
+msgstr "A technician."
+
+#: maintenance/models.py:49
+msgid "created by"
+msgstr "created by"
+
+#: maintenance/models.py:51
+msgid "title"
+msgstr "title"
+
+#: maintenance/models.py:52
+msgid "description"
+msgstr "description"
+
+#: maintenance/models.py:53
+msgid "priority"
+msgstr "priority"
+
+#: maintenance/models.py:55
+msgid "scheduled for"
+msgstr "scheduled for"
+
+#: maintenance/models.py:56
+msgid "completed at"
+msgstr "completed at"
+
+#: maintenance/models.py:62
+msgid "work order"
+msgstr "work order"
+
+#: maintenance/models.py:63
+msgid "work orders"
+msgstr "work orders"
+
+#: maintenance/templates/maintenance/work_orders.html:7
+msgid "MAINTENANCE"
+msgstr "MAINTENANCE"
+
+#: maintenance/templates/maintenance/work_orders.html:25
+#: maintenance/views.py:69
+msgid "New work order"
+msgstr "New work order"
+
+#: maintenance/templates/maintenance/work_orders.html:33 reports/catalog.py:138
+msgid "Title"
+msgstr "Title"
+
+#: maintenance/templates/maintenance/work_orders.html:35
+#: maintenance/templates/maintenance/work_orders.html:87 reports/catalog.py:138
+msgid "Priority"
+msgstr "Priority"
+
+#: maintenance/templates/maintenance/work_orders.html:38
+#: maintenance/templates/maintenance/work_orders.html:91 reports/catalog.py:139
+msgid "Scheduled for"
+msgstr "Scheduled for"
+
+#: maintenance/templates/maintenance/work_orders.html:47
+#: maintenance/templates/maintenance/work_orders.html:78 reports/catalog.py:141
+msgid "Overdue"
+msgstr "Overdue"
+
+#: maintenance/templates/maintenance/work_orders.html:52
+msgid "No work orders yet."
+msgstr "No work orders yet."
+
+#: maintenance/templates/maintenance/work_orders.html:93 reports/catalog.py:139
+msgid "Completed at"
+msgstr "Completed at"
+
+#: maintenance/templates/maintenance/work_orders.html:95
+msgid "Description"
+msgstr "Description"
+
+#: maintenance/templates/maintenance/work_orders.html:102
+msgid "Change status"
+msgstr "Change status"
+
+#: maintenance/templates/maintenance/work_orders.html:106
+msgid "Update"
+msgstr "Update"
+
+#: maintenance/templates/maintenance/work_orders.html:111
+msgid "Back to the list"
+msgstr "Back to the list"
+
+#: maintenance/views.py:62
+msgid "The work order was created."
+msgstr "The work order was created."
+
+#: maintenance/views.py:84
+msgid "The work order was saved."
+msgstr "The work order was saved."
+
+#: maintenance/views.py:91
+msgid "Edit work order"
+msgstr "Edit work order"
+
+#: maintenance/views.py:123
+msgid "This order cannot change to that status."
+msgstr "This order cannot change to that status."
+
+#: maintenance/views.py:130
+msgid "The status was updated."
+msgstr "The status was updated."
+
+#: monitoring/api.py:34
+msgid "Invalid device credentials."
+msgstr "Invalid device credentials."
+
+#: monitoring/api.py:36
+msgid "This device is disabled."
+msgstr "This device is disabled."
+
+#: monitoring/api.py:76
+#, python-format
+msgid "Send a list named readings with 1 to %(max)s items."
+msgstr "Send a list named readings with 1 to %(max)s items."
+
+#: monitoring/ingest.py:38
+msgid "No active sensor of this type on this device."
+msgstr "No active sensor of this type on this device."
+
+#: monitoring/models.py:9
+msgid "Good"
+msgstr "Good"
+
+#: monitoring/models.py:10
+msgid "Suspect"
+msgstr "Suspect"
+
+#: monitoring/models.py:11
+msgid "Bad"
+msgstr "Bad"
+
+#: monitoring/models.py:23
+msgid "measured at"
+msgstr "measured at"
+
+#: monitoring/models.py:24
+msgid "received at"
+msgstr "received at"
+
+#: monitoring/models.py:26
+msgid "value"
+msgstr "value"
+
+#: monitoring/models.py:28
+msgid "quality"
+msgstr "quality"
+
+#: monitoring/models.py:33
+msgid "reading"
+msgstr "reading"
+
+#: monitoring/models.py:34
+msgid "readings"
+msgstr "readings"
+
+#: monitoring/models.py:50 monitoring/templates/monitoring/energy.html:85
+msgid "Day"
+msgstr "Day"
+
+#: monitoring/models.py:51
+msgid "Month"
+msgstr "Month"
+
+#: monitoring/models.py:63
+msgid "period"
+msgstr "period"
+
+#: monitoring/models.py:64
+msgid "period start"
+msgstr "period start"
+
+#: monitoring/models.py:64
+msgid "Start of the period, UTC."
+msgstr "Start of the period, UTC."
+
+#: monitoring/models.py:65
+msgid "energy (kWh)"
+msgstr "energy (kWh)"
+
+#: monitoring/models.py:68
+msgid "meter reading (kWh)"
+msgstr "meter reading (kWh)"
+
+#: monitoring/models.py:70
+msgid "cost (USD)"
+msgstr "cost (USD)"
+
+#: monitoring/models.py:71
+msgid "calculated at"
+msgstr "calculated at"
+
+#: monitoring/models.py:75
+msgid "energy summary"
+msgstr "energy summary"
+
+#: monitoring/models.py:76
+msgid "energy summaries"
+msgstr "energy summaries"
+
+#: monitoring/serializers.py:28
+msgid "Use ISO 8601 with a time zone, for example 2026-12-23T10:00:00Z."
+msgstr "Use ISO 8601 with a time zone, for example 2026-12-23T10:00:00Z."
+
+#: monitoring/serializers.py:31
+msgid "The measurement time is in the future."
+msgstr "The measurement time is in the future."
+
+#: monitoring/templates/monitoring/energy.html:7
+#: monitoring/templates/monitoring/monitoring.html:8
+#: monitoring/templates/monitoring/monitoring.html:11
+msgid "MONITORING"
+msgstr "MONITORING"
+
+#: monitoring/templates/monitoring/energy.html:8
+msgid "ENERGY"
+msgstr "ENERGY"
+
+#: monitoring/templates/monitoring/energy.html:14 reports/catalog.py:79
+#: reports/models.py:8
+msgid "Energy per machine"
+msgstr "Energy per machine"
+
+#: monitoring/templates/monitoring/energy.html:15
+#: monitoring/templates/monitoring/monitoring.html:134
+msgid "Readings"
+msgstr "Readings"
+
+#: monitoring/templates/monitoring/energy.html:19
+#: monitoring/templates/monitoring/monitoring.html:40
+#: monitoring/templates/monitoring/monitoring.html:156 reports/forms.py:22
+msgid "From"
+msgstr "From"
+
+#: monitoring/templates/monitoring/energy.html:21
+#: monitoring/templates/monitoring/monitoring.html:44
+#: monitoring/templates/monitoring/monitoring.html:158 reports/forms.py:23
+msgid "To"
+msgstr "To"
+
+#: monitoring/templates/monitoring/energy.html:30 reports/catalog.py:84
+msgid "Total kWh"
+msgstr "Total kWh"
+
+#: monitoring/templates/monitoring/energy.html:40 reports/catalog.py:84
+msgid "Total cost (USD)"
+msgstr "Total cost (USD)"
+
+#: monitoring/templates/monitoring/energy.html:56
+#: monitoring/templates/monitoring/energy.html:84 reports/catalog.py:82
+msgid "Energy (kWh)"
+msgstr "Energy (kWh)"
+
+#: monitoring/templates/monitoring/energy.html:57 reports/catalog.py:82
+msgid "Cost (USD)"
+msgstr "Cost (USD)"
+
+#: monitoring/templates/monitoring/energy.html:71
+msgid "No energy was calculated for this period yet."
+msgstr "No energy was calculated for this period yet."
+
+#: monitoring/templates/monitoring/monitoring.html:24
+msgid "All devices"
+msgstr "All devices"
+
+#: monitoring/templates/monitoring/monitoring.html:33
+msgid "All sensor types"
+msgstr "All sensor types"
+
+#: monitoring/templates/monitoring/monitoring.html:57
+#, python-format
+msgid "Readings in range: %(total)s"
+msgstr "Readings in range: %(total)s"
+
+#: monitoring/templates/monitoring/monitoring.html:58
+#: monitoring/templates/monitoring/monitoring.html:152
+msgid "Export CSV"
+msgstr "Export CSV"
+
+#: monitoring/templates/monitoring/monitoring.html:63
+msgid "No"
+msgstr "No"
+
+#: monitoring/templates/monitoring/monitoring.html:64
+#: monitoring/templates/monitoring/monitoring.html:176
+msgid "Measured at"
+msgstr "Measured at"
+
+#: monitoring/templates/monitoring/monitoring.html:68
+#: monitoring/templates/monitoring/monitoring.html:177 monitoring/views.py:116
+msgid "Value"
+msgstr "Value"
+
+#: monitoring/templates/monitoring/monitoring.html:69
+#: monitoring/templates/monitoring/monitoring.html:178 monitoring/views.py:116
+msgid "Quality"
+msgstr "Quality"
+
+#: monitoring/templates/monitoring/monitoring.html:95
+#: monitoring/templates/monitoring/monitoring.html:199
+msgid "No readings in this period."
+msgstr "No readings in this period."
+
+#: monitoring/templates/monitoring/monitoring.html:105
+msgid "First"
+msgstr "First"
+
+#: monitoring/templates/monitoring/monitoring.html:111
+msgid "Last"
+msgstr "Last"
+
+#: monitoring/templates/monitoring/monitoring.html:137
+msgid "Minimum"
+msgstr "Minimum"
+
+#: monitoring/templates/monitoring/monitoring.html:140
+msgid "Maximum"
+msgstr "Maximum"
+
+#: monitoring/templates/monitoring/monitoring.html:143
+msgid "Average"
+msgstr "Average"
+
+#: monitoring/templates/monitoring/monitoring.html:151
+msgid "Chart"
+msgstr "Chart"
+
+#: monitoring/templates/monitoring/monitoring.html:223
+msgid "Only the first 5000 points are shown. Narrow the dates to see all."
+msgstr "Only the first 5000 points are shown. Narrow the dates to see all."
+
+#: monitoring/templates/monitoring/monitoring.html:225
+msgid "Live"
+msgstr "Live"
+
+#: monitoring/templates/monitoring/monitoring.html:226
+msgid "Reconnecting…"
+msgstr "Reconnecting…"
+
+#: monitoring/templates/monitoring/monitoring.html:227
+msgid "Live updates are only for periods that end today."
+msgstr "Live updates are only for periods that end today."
+
+#: monitoring/templates/monitoring/monitoring.html:228
+msgid "Live updates stopped."
+msgstr "Live updates stopped."
+
+#: monitoring/views.py:72 monitoring/views.py:73 monitoring/views.py:101
+#: monitoring/views.py:169
+msgid "Monitoring"
+msgstr "Monitoring"
+
+#: monitoring/views.py:115
+msgid "Measured at (local)"
+msgstr "Measured at (local)"
+
+#: monitoring/views.py:168
+msgid "Energy consumption"
+msgstr "Energy consumption"
+
+#: notifications/catalog.py:6
+msgid "Machine fault"
+msgstr "Machine fault"
+
+#: notifications/catalog.py:7
+msgid "Machine under maintenance"
+msgstr "Machine under maintenance"
+
+#: notifications/catalog.py:8
+msgid "Device offline"
+msgstr "Device offline"
+
+#: notifications/catalog.py:9 reports/catalog.py:106 reports/models.py:9
+msgid "Unusual energy use"
+msgstr "Unusual energy use"
+
+#: notifications/catalog.py:10
+msgid "Work order for you"
+msgstr "Work order for you"
+
+#: notifications/catalog.py:11
+msgid "Critical work order"
+msgstr "Critical work order"
+
+#: notifications/catalog.py:12
+msgid "Work order done"
+msgstr "Work order done"
+
+#: notifications/catalog.py:13
+msgid "Control request waiting"
+msgstr "Control request waiting"
+
+#: notifications/catalog.py:14
+msgid "Control done in simulation"
+msgstr "Control done in simulation"
+
+#: notifications/catalog.py:15
+msgid "Control not carried out"
+msgstr "Control not carried out"
+
+#: notifications/catalog.py:19
+#, python-format
+msgid "%(machine)s at %(location)s is in fault state."
+msgstr "%(machine)s at %(location)s is in fault state."
+
+#: notifications/catalog.py:20
+#, python-format
+msgid "%(machine)s at %(location)s is under maintenance."
+msgstr "%(machine)s at %(location)s is under maintenance."
+
+#: notifications/catalog.py:21
+#, python-format
+msgid "Device %(serial)s has not sent data since %(last_seen)s."
+msgstr "Device %(serial)s has not sent data since %(last_seen)s."
+
+#: notifications/catalog.py:22
+#, python-format
+msgid ""
+"%(machine)s used %(actual)s kWh at %(hour)s. Usually about %(expected)s kWh."
+msgstr ""
+"%(machine)s used %(actual)s kWh at %(hour)s. Usually about %(expected)s kWh."
+
+#: notifications/catalog.py:23
+#, python-format
+msgid "“%(title)s” on %(machine)s is given to you."
+msgstr "“%(title)s” on %(machine)s is given to you."
+
+#: notifications/catalog.py:24
+#, python-format
+msgid "“%(title)s” on %(machine)s has critical priority."
+msgstr "“%(title)s” on %(machine)s has critical priority."
+
+#: notifications/catalog.py:25
+#, python-format
+msgid "“%(title)s” on %(machine)s is done."
+msgstr "“%(title)s” on %(machine)s is done."
+
+#: notifications/catalog.py:26
+#, python-format
+msgid ""
+"%(user)s asked for “%(command)s” on %(machine)s (device %(device)s). Approve "
+"or reject it."
+msgstr ""
+"%(user)s asked for “%(command)s” on %(machine)s (device %(device)s). Approve "
+"or reject it."
+
+#: notifications/catalog.py:27
+#, python-format
+msgid ""
+"“%(command)s” on %(machine)s was carried out in simulation. The status in "
+"SMEC changed."
+msgstr ""
+"“%(command)s” on %(machine)s was carried out in simulation. The status in "
+"SMEC changed."
+
+#: notifications/catalog.py:28
+#, python-format
+msgid "“%(command)s” on %(machine)s was not carried out: %(reason)s."
+msgstr "“%(command)s” on %(machine)s was not carried out: %(reason)s."
+
+#: notifications/forms.py:22
+msgid "Send notifications by email"
+msgstr "Send notifications by email"
+
+#: notifications/forms.py:23
+msgid "Send notifications by Telegram"
+msgstr "Send notifications by Telegram"
+
+#: notifications/forms.py:24 notifications/models.py:70
+msgid "Telegram chat ID"
+msgstr "Telegram chat ID"
+
+#: notifications/forms.py:30
+msgid "Ask the administrator how to get your chat ID. It is a number."
+msgstr "Ask the administrator how to get your chat ID. It is a number."
+
+#: notifications/forms.py:50
+msgid "The chat ID is a number, for example 123456789."
+msgstr "The chat ID is a number, for example 123456789."
+
+#: notifications/forms.py:56
+msgid "Add an email address to your account first."
+msgstr "Add an email address to your account first."
+
+#: notifications/forms.py:59
+msgid "Enter your chat ID to receive Telegram messages."
+msgstr "Enter your chat ID to receive Telegram messages."
+
+#: notifications/forms.py:61
+#: notifications/templates/notifications/notifications.html:85
+msgid "Telegram is not set up on this server yet."
+msgstr "Telegram is not set up on this server yet."
+
+#: notifications/models.py:8
+msgid "In the app"
+msgstr "In the app"
+
+#: notifications/models.py:10 notifications/models.py:68
+msgid "Telegram"
+msgstr "Telegram"
+
+#: notifications/models.py:14
+msgid "Pending"
+msgstr "Pending"
+
+#: notifications/models.py:16 reports/models.py:22
+msgid "Failed"
+msgstr "Failed"
+
+#: notifications/models.py:24
+msgid "recipient"
+msgstr "recipient"
+
+#: notifications/models.py:26
+msgid "channel"
+msgstr "channel"
+
+#: notifications/models.py:28
+msgid "title key"
+msgstr "title key"
+
+#: notifications/models.py:29
+msgid "message parameters"
+msgstr "message parameters"
+
+#: notifications/models.py:30
+msgid "link"
+msgstr "link"
+
+#: notifications/models.py:31 reports/models.py:31
+msgid "language"
+msgstr "language"
+
+#: notifications/models.py:35
+msgid "sent at"
+msgstr "sent at"
+
+#: notifications/models.py:36
+msgid "read at"
+msgstr "read at"
+
+#: notifications/models.py:39
+msgid "attempts"
+msgstr "attempts"
+
+#: notifications/models.py:40
+msgid "last error"
+msgstr "last error"
+
+#: notifications/models.py:44
+msgid "notification"
+msgstr "notification"
+
+#: notifications/models.py:45
+msgid "notifications"
+msgstr "notifications"
+
+#: notifications/models.py:63 users/models.py:27
+msgid "user"
+msgstr "user"
+
+#: notifications/models.py:66
+msgid "email"
+msgstr "email"
+
+#: notifications/models.py:66
+msgid "Send a copy to the email address on the account."
+msgstr "Send a copy to the email address on the account."
+
+#: notifications/models.py:70
+msgid "A number, for example 123456789."
+msgstr "A number, for example 123456789."
+
+#: notifications/models.py:74
+msgid "notification preference"
+msgstr "notification preference"
+
+#: notifications/models.py:75
+msgid "notification preferences"
+msgstr "notification preferences"
+
+#: notifications/templates/notifications/notifications.html:7
+msgid "NOTIFICATIONS"
+msgstr "NOTIFICATIONS"
+
+#: notifications/templates/notifications/notifications.html:13
+#, python-format
+msgid "Unread: %(unread)s"
+msgstr "Unread: %(unread)s"
+
+#: notifications/templates/notifications/notifications.html:15
+msgid "Settings"
+msgstr "Settings"
+
+#: notifications/templates/notifications/notifications.html:19
+msgid "Mark all as read"
+msgstr "Mark all as read"
+
+#: notifications/templates/notifications/notifications.html:29
+msgid "Notification"
+msgstr "Notification"
+
+#: notifications/templates/notifications/notifications.html:30
+msgid "Time"
+msgstr "Time"
+
+#: notifications/templates/notifications/notifications.html:39
+msgid "Read"
+msgstr "Read"
+
+#: notifications/templates/notifications/notifications.html:41
+msgid "New"
+msgstr "New"
+
+#: notifications/templates/notifications/notifications.html:76
+msgid "Where to receive notifications"
+msgstr "Where to receive notifications"
+
+#: notifications/templates/notifications/notifications.html:77
+msgid "All notifications"
+msgstr "All notifications"
+
+#: notifications/templates/notifications/notifications.html:80
+msgid ""
+"Notifications always appear in the app. Choose whether to also get a copy by "
+"email or Telegram."
+msgstr ""
+"Notifications always appear in the app. Choose whether to also get a copy by "
+"email or Telegram."
+
+#: notifications/templates/notifications/notifications.html:82
+msgid "Your account has no email address yet, so email is not available."
+msgstr "Your account has no email address yet, so email is not available."
+
+#: notifications/views.py:65
+msgid "Your notification settings were saved."
+msgstr "Your notification settings were saved."
+
+#: notifications/views.py:75
+msgid "Notification settings"
+msgstr "Notification settings"
+
+#: reports/catalog.py:111
+msgid "Unusual hours"
+msgstr "Unusual hours"
+
+#: reports/catalog.py:135 reports/models.py:10
+msgid "Maintenance work orders"
+msgstr "Maintenance work orders"
+
+#: reports/catalog.py:137 reports/catalog.py:141
+msgid "Work orders"
+msgstr "Work orders"
+
+#: reports/catalog.py:138
+msgid "Created"
+msgstr "Created"
+
+#: reports/forms.py:19 reports/templates/reports/reports.html:26
+msgid "Report"
+msgstr "Report"
+
+#: reports/forms.py:20 reports/templates/reports/reports.html:28
+msgid "Format"
+msgstr "Format"
+
+#: reports/forms.py:21 reports/templates/reports/reports.html:29
+msgid "Language"
+msgstr "Language"
+
+#: reports/forms.py:29
+msgid "Used by the energy report."
+msgstr "Used by the energy report."
+
+#: reports/forms.py:55
+msgid "Make report"
+msgstr "Make report"
+
+#: reports/forms.py:63
+msgid "Your role cannot request this report."
+msgstr "Your role cannot request this report."
+
+#: reports/forms.py:66
+msgid "The end date must be on or after the start date."
+msgstr "The end date must be on or after the start date."
+
+#: reports/forms.py:68
+msgid "The period can be at most one year."
+msgstr "The period can be at most one year."
+
+#: reports/models.py:14
+msgid "PDF"
+msgstr "PDF"
+
+#: reports/models.py:15
+msgid "Excel"
+msgstr "Excel"
+
+#: reports/models.py:19
+msgid "Queued"
+msgstr "Queued"
+
+#: reports/models.py:29
+msgid "report"
+msgstr "report"
+
+#: reports/models.py:30
+msgid "format"
+msgstr "format"
+
+#: reports/models.py:33
+msgid "parameters"
+msgstr "parameters"
+
+#: reports/models.py:36
+msgid "file"
+msgstr "file"
+
+#: reports/models.py:37
+msgid "error"
+msgstr "error"
+
+#: reports/models.py:39
+msgid "finished at"
+msgstr "finished at"
+
+#: reports/models.py:43
+msgid "export job"
+msgstr "export job"
+
+#: reports/models.py:44
+msgid "export jobs"
+msgstr "export jobs"
+
+#: reports/render.py:58
+#, python-format
+msgid "Page %(number)d"
+msgstr "Page %(number)d"
+
+#: reports/render.py:72
+msgid "No data for this period."
+msgstr "No data for this period."
+
+#: reports/templates/reports/reports.html:7
+msgid "REPORTS"
+msgstr "REPORTS"
+
+#: reports/templates/reports/reports.html:11
+msgid "Make a report"
+msgstr "Make a report"
+
+#: reports/templates/reports/reports.html:14
+msgid ""
+"Dates are local time, both days included. Files are kept for a limited time, "
+"then removed."
+msgstr ""
+"Dates are local time, both days included. Files are kept for a limited time, "
+"then removed."
+
+#: reports/templates/reports/reports.html:19
+msgid "Your reports"
+msgstr "Your reports"
+
+#: reports/templates/reports/reports.html:27
+msgid "Period"
+msgstr "Period"
+
+#: reports/templates/reports/reports.html:31
+msgid "File"
+msgstr "File"
+
+#: reports/templates/reports/reports.html:45
+msgid "Download"
+msgstr "Download"
+
+#: reports/templates/reports/reports.html:47
+msgid "Removed after the retention period."
+msgstr "Removed after the retention period."
+
+#: reports/templates/reports/reports.html:52
+msgid "No reports yet."
+msgstr "No reports yet."
+
+#: reports/views.py:51
+msgid "The report is ready to download."
+msgstr "The report is ready to download."
+
+#: reports/views.py:53
+msgid ""
+"The report could not be made. Try a shorter period or contact the "
+"administrator."
+msgstr ""
+"The report could not be made. Try a shorter period or contact the "
+"administrator."
+
+#: simulator/apps.py:8
+msgid "Device simulator"
+msgstr "Device simulator"
+
+#: smec/settings.py:156
+msgid "Tetun"
+msgstr "Tetun"
+
+#: smec/settings.py:157
+msgid "Bahasa Indonesia"
+msgstr "Bahasa Indonesia"
+
+#: smec/settings.py:158
+msgid "English"
+msgstr "English"
+
+#: smec/settings.py:159
+msgid "Português"
+msgstr "Português"
+
+#: users/apps.py:8
+msgid "Users"
+msgstr "Users"
+
+#: users/forms.py:12
+msgid "Please enter a correct username and password."
+msgstr "Please enter a correct username and password."
+
+#: users/forms.py:13
+msgid "This account is inactive."
+msgstr "This account is inactive."
+
+#: users/forms.py:18
+msgid "Username"
+msgstr "Username"
+
+#: users/forms.py:19
+msgid "Password"
+msgstr "Password"
+
+#: users/models.py:7
+msgid "Administrator"
+msgstr "Administrator"
+
+#: users/models.py:8
+msgid "Manager"
+msgstr "Manager"
+
+#: users/models.py:10
+msgid "Operator"
+msgstr "Operator"
+
+#: users/models.py:16
+msgid "role"
+msgstr "role"
+
+#: users/models.py:19
+msgid "preferred language"
+msgstr "preferred language"
+
+#: users/models.py:23
+msgid "Language used across the interface after login."
+msgstr "Language used across the interface after login."
+
+#: users/models.py:28
+msgid "users"
+msgstr "users"
+
+#: users/templates/auth/change_password_done.html:4
+msgid "Your password was changed."
+msgstr "Your password was changed."
+
+#: users/views.py:15
+msgid "Too many failed sign-in attempts. Try again in 15 minutes."
+msgstr "Too many failed sign-in attempts. Try again in 15 minutes."

@@ -1,0 +1,21 @@
+# Reads readings that devices publish to the MQTT broker. Stores them and sends them to live charts.
+[Unit]
+Description=SMEC MQTT listener
+After=network.target mosquitto.service redis-server.service
+Wants=redis-server.service
+
+[Service]
+Type=simple
+User=smec
+Group=smec
+WorkingDirectory=/srv/smec
+EnvironmentFile=/srv/smec/.env
+ExecStart=/srv/smec/.venv/bin/python manage.py mqtt_ingest
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

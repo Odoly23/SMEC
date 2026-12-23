@@ -1,0 +1,115 @@
+{% extends "main/layout.html" %}
+{% load i18n crispy_forms_tags %}
+
+{% block content %}
+<ol class="breadcrumb mb-2 mt-1">
+	<li class="breadcrumb-item"><a href="{% url 'main:home' %}">{% translate "HOME" %}</a></li>
+	<li class="breadcrumb-item{% if page == 'list' %} active{% endif %}">{% if page == "list" %}{% translate "MAINTENANCE" %}{% else %}<a href="{% url 'maintenance:list' %}">{% translate "MAINTENANCE" %}</a>{% endif %}</li>
+	{% if page == "detail" or page == "form" %}<li class="breadcrumb-item active" aria-current="page">{{ title }}</li>{% endif %}
+</ol>
+
+{% if page == "list" %}
+<div class="card shadow-lg rounded">
+	<div class="card-header d-flex flex-wrap justify-content-between align-items-center">
+		<form method="get" class="form-inline">
+			<label class="mr-2" for="status">{% translate "Status" %}</label>
+			<select id="status" name="status" class="form-control mr-2">
+				<option value="">{% translate "All" %}</option>
+				{% for value, label in statuses %}
+				<option value="{{ value }}"{% if status_filter == value %} selected{% endif %}>{{ label }}</option>
+				{% endfor %}
+			</select>
+			<button type="submit" class="btn btn-primary"><i class="fa fa-filter"></i> {% translate "Filter" %}</button>
+		</form>
+		{% if can_create %}
+		<a class="btn btn-primary" href="{% url 'maintenance:create' %}"><i class="fa fa-plus"></i> {% translate "New work order" %}</a>
+		{% endif %}
+	</div>
+	<div class="card-body">
+		<div class="table-responsive">
+			<table class="table table-bordered table-striped mb-0">
+				<thead>
+					<tr>
+						<th>{% translate "Title" %}</th>
+						<th>{% translate "Machine" %}</th>
+						<th>{% translate "Priority" %}</th>
+						<th>{% translate "Status" %}</th>
+						<th>{% translate "Technician" %}</th>
+						<th>{% translate "Scheduled for" %}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for order in page_obj %}
+					<tr>
+						<td><a href="{{ order.get_absolute_url }}">{{ order.title }}</a></td>
+						<td>{{ order.machine.name }}</td>
+						<td>{{ order.get_priority_display }}{% if order.priority == "critical" %} <span class="badge badge-danger">!</span>{% endif %}</td>
+						<td>{{ order.get_status_display }}{% if order.is_overdue %} <span class="badge badge-warning">{% translate "Overdue" %}</span>{% endif %}</td>
+						<td>{% if order.assigned_to %}{{ order.assigned_to.get_full_name|default:order.assigned_to.username }}{% else %}–{% endif %}</td>
+						<td>{{ order.scheduled_at|date:"d M Y H:i"|default:"–" }}</td>
+					</tr>
+					{% empty %}
+					<tr><td colspan="6" class="text-center">{% translate "No work orders yet." %}</td></tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+	<div class="d-flex flex-row justify-content-end card-footer">
+		<span class="mr-2">
+			{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}&amp;status={{ status_filter }}">&lsaquo; {% translate "Previous" %}</a>{% endif %}
+			<span class="mx-2">{% blocktranslate with number=page_obj.number total=page_obj.paginator.num_pages %}Page {{ number }} of {{ total }}.{% endblocktranslate %}</span>
+			{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}&amp;status={{ status_filter }}">{% translate "Next" %} &rsaquo;</a>{% endif %}
+		</span>
+	</div>
+</div>
+
+{% elif page == "form" %}
+<div class="card shadow-lg rounded">
+	<div class="card-header">{{ title }}</div>
+	<div class="card-body">
+		{% crispy form %}
+	</div>
+</div>
+
+{% elif page == "detail" %}
+<div class="card shadow-lg rounded">
+	<div class="card-header d-flex flex-wrap justify-content-between align-items-center">
+		<span><strong>{{ order.title }}</strong> · {{ order.get_status_display }}{% if order.is_overdue %} <span class="badge badge-warning">{% translate "Overdue" %}</span>{% endif %}</span>
+		{% if can_edit %}
+		<a class="btn btn-sm btn-outline-secondary" href="{% url 'maintenance:edit' order.pk %}"><i class="fa fa-pen"></i> {% translate "Edit" %}</a>
+		{% endif %}
+	</div>
+	<div class="card-body">
+		<dl class="row mb-0">
+			<dt class="col-sm-3">{% translate "Machine" %}</dt>
+			<dd class="col-sm-9">{{ order.machine.name }} · {{ order.machine.location.name }}</dd>
+			<dt class="col-sm-3">{% translate "Priority" %}</dt>
+			<dd class="col-sm-9">{{ order.get_priority_display }}</dd>
+			<dt class="col-sm-3">{% translate "Technician" %}</dt>
+			<dd class="col-sm-9">{% if order.assigned_to %}{{ order.assigned_to.get_full_name|default:order.assigned_to.username }}{% else %}–{% endif %}</dd>
+			<dt class="col-sm-3">{% translate "Scheduled for" %}</dt>
+			<dd class="col-sm-9">{{ order.scheduled_at|date:"d M Y H:i"|default:"–" }}</dd>
+			<dt class="col-sm-3">{% translate "Completed at" %}</dt>
+			<dd class="col-sm-9">{{ order.completed_at|date:"d M Y H:i"|default:"–" }}</dd>
+			<dt class="col-sm-3">{% translate "Description" %}</dt>
+			<dd class="col-sm-9">{{ order.description|linebreaksbr|default:"–" }}</dd>
+		</dl>
+		{% if can_move and next_statuses %}
+		<hr>
+		<form method="post" action="{% url 'maintenance:move' order.pk %}" class="form-inline">
+			{% csrf_token %}
+			<label class="mr-2" for="new_status">{% translate "Change status" %}</label>
+			<select id="new_status" name="status" class="form-control mr-2">
+				{% for value, label in next_statuses %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+			</select>
+			<button type="submit" class="btn btn-primary">{% translate "Update" %}</button>
+		</form>
+		{% endif %}
+	</div>
+	<div class="card-footer">
+		<a href="{% url 'maintenance:list' %}">&lsaquo; {% translate "Back to the list" %}</a>
+	</div>
+</div>
+{% endif %}
+{% endblock %}

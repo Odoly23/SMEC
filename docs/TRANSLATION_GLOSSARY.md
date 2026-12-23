@@ -63,6 +63,15 @@ Glosarium terminologi untuk seluruh antarmuka SMEC.
 | Ordem servisu ⚠ | Perintah kerja | Work order | Ordem de trabalho |
 | Notifikasaun Telegram ⚠ | Notifikasi Telegram | Telegram notification | Notificação do Telegram |
 | Tempu real ⚠ | Waktu nyata | Real-time | Tempo real |
+| Rezumu ⚠ | Ikhtisar | Overview | Visão geral |
+| Bemvindu ⚠ | Selamat datang | Welcome | Bem-vindo(a) |
+| Hili lian ⚠ | Pilih bahasa | Select language | Selecionar idioma |
+| Taka ⚠ | Tutup | Close | Fechar |
+| Varanda ⚠ | Beranda | Home | Início |
+| Troka pasaword ⚠ | Ubah kata sandi | Change password | Alterar palavra-passe |
+| Salva ⚠ | Simpan | Save | Guardar |
+| Prinsipál ⚠ | Utama | Main | Principal |
+| Logu SMEC ⚠ | Logo SMEC | SMEC logo | Logótipo SMEC |
 
 ## Aturan penerjemahan
 

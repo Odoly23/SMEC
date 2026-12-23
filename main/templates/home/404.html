@@ -1,0 +1,7 @@
+{% extends "main/layout.html" %}
+{% load i18n %}
+{% block content %}
+	<h3 align="center">404</h3>
+	<h5 align="center">{% translate "The page you requested does not exist." %}</h5>
+	<p align="center"><a href="{% url 'main:home' %}">{% translate "Back to home" %}</a></p>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "main/layout.html" %}
+{% load i18n crispy_forms_tags %}
+
+{% block content %}
+<ol class="breadcrumb mb-2 mt-1">
+	<li class="breadcrumb-item"><a href="{% url 'main:home' %}">{% translate "HOME" %}</a></li>
+	<li class="breadcrumb-item active" aria-current="page">{% translate "REPORTS" %}</li>
+</ol>
+
+<div class="card shadow-lg rounded mb-4">
+	<div class="card-header">{% translate "Make a report" %}</div>
+	<div class="card-body">
+		{% crispy form %}
+		<small class="form-text text-muted mt-2">{% translate "Dates are local time, both days included. Files are kept for a limited time, then removed." %}</small>
+	</div>
+</div>
+
+<div class="card shadow-lg rounded">
+	<div class="card-header">{% translate "Your reports" %}</div>
+	<div class="card-body">
+		<div class="table-responsive">
+			<table class="table table-bordered table-striped mb-0">
+				<thead>
+					<tr>
+						<th>{% translate "Requested" %}</th>
+						<th>{% translate "Report" %}</th>
+						<th>{% translate "Period" %}</th>
+						<th>{% translate "Format" %}</th>
+						<th>{% translate "Language" %}</th>
+						<th>{% translate "Status" %}</th>
+						<th class="text-right">{% translate "File" %}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for job in jobs %}
+					<tr>
+						<td>{{ job.created_at|date:"d M Y H:i" }}{% if user.role == "administrator" or user.role == "manager" %}<br><small class="text-muted">{{ job.requested_by.username }}</small>{% endif %}</td>
+						<td>{{ job.get_report_type_display }}</td>
+						<td>{{ job.parameters.date_from }} – {{ job.parameters.date_to }}</td>
+						<td>{{ job.get_file_format_display }}</td>
+						<td>{{ job.language }}</td>
+						<td>{{ job.get_status_display }}{% if job.status == "failed" %}<br><small class="text-danger">{{ job.error_message }}</small>{% endif %}</td>
+						<td class="text-right">
+							{% if job.has_file %}
+							<a class="btn btn-sm btn-outline-primary" href="{% url 'reports:download' job.pk %}"><i class="fa fa-download"></i> {% translate "Download" %}</a>
+							{% elif job.status == "done" %}
+							<span class="small text-muted">{% translate "Removed after the retention period." %}</span>
+							{% else %}–{% endif %}
+						</td>
+					</tr>
+					{% empty %}
+					<tr><td colspan="7" class="text-center">{% translate "No reports yet." %}</td></tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+{% endblock %}

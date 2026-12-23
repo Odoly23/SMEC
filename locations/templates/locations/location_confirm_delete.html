@@ -1,0 +1,16 @@
+{% extends "main/layout.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="row justify-content-center">
+	<div class="col-md-8 col-lg-6">
+		<h3 class="mb-3">{% translate "Delete location" %}</h3>
+		<p>{% blocktranslate with name=object.name %}Are you sure you want to delete “{{ name }}”? This cannot be undone.{% endblocktranslate %}</p>
+		<form method="post">
+			{% csrf_token %}
+			<button type="submit" class="btn btn-danger">{% translate "Delete" %}</button>
+			<a class="btn btn-link" href="{{ object.get_absolute_url }}">{% translate "Cancel" %}</a>
+		</form>
+	</div>
+</div>
+{% endblock %}

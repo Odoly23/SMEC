@@ -1,0 +1,21 @@
+# Polls Modbus TCP devices every 10 seconds (devices that SMEC reads itself).
+[Unit]
+Description=SMEC Modbus poller
+After=network.target redis-server.service
+Wants=redis-server.service
+
+[Service]
+Type=simple
+User=smec
+Group=smec
+WorkingDirectory=/srv/smec
+EnvironmentFile=/srv/smec/.env
+ExecStart=/srv/smec/.venv/bin/python manage.py modbus_poll --interval 10
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

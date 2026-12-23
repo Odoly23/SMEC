@@ -1,0 +1,33 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Django
+db.sqlite3
+staticfiles/
+media/
+# Generated reports are private: never served as static media.
+private_reports/
+*.log
+
+# Backups and dumps
+*.sql
+*.sql.gz
+backups/
+
+# Editor and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Note: compiled gettext catalogs (*.mo) ARE committed so that Windows
+# developers can run the project without installing GNU gettext tools.

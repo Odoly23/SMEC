@@ -1,0 +1,20 @@
+# SMEC scheduled jobs for the smec user.
+# Install (or update) with:  sudo crontab -u smec /srv/smec/deploy/cron/smec.crontab
+# Logs go to /var/log/smec/ (created by deploy/scripts/install.sh).
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+
+# every 5 minutes: mark devices that stopped sending as offline and notify administrators
+*/5 * * * * cd /srv/smec && .venv/bin/python manage.py check_device_status --minutes 15 >> /var/log/smec/status.log 2>&1
+# every hour: recalculate the last 2 days of energy (safe to run again)
+0 * * * * cd /srv/smec && .venv/bin/python manage.py calculate_energy >> /var/log/smec/energy.log 2>&1
+# every day at 02:30: keep hourly totals, delete raw readings older than READING_RETENTION_DAYS
+30 2 * * * cd /srv/smec && .venv/bin/python manage.py purge_readings >> /var/log/smec/energy.log 2>&1
+# every hour, 5 minutes after calculate_energy: look for unusual hours and send notifications
+5 * * * * cd /srv/smec && .venv/bin/python manage.py detect_anomalies >> /var/log/smec/ai.log 2>&1
+# every hour: store the 24-hour forecast and print its accuracy for the last 7 days
+10 * * * * cd /srv/smec && .venv/bin/python manage.py forecast_consumption --hours 24 --backtest 7 >> /var/log/smec/ai.log 2>&1
+# every minute: send queued email and Telegram messages (flock stops two runs from sending the same message)
+* * * * * cd /srv/smec && flock -n /var/lock/smec-notify.lock .venv/bin/python manage.py send_notifications >> /var/log/smec/notify.log 2>&1
+# every day at 03:00: delete generated report files older than REPORT_RETENTION_DAYS
+0 3 * * * cd /srv/smec && .venv/bin/python manage.py purge_report_files >> /var/log/smec/reports.log 2>&1
