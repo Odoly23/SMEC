@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 15:06+0900\n"
+"POT-Creation-Date: 2026-12-23 15:20+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: id\n"
@@ -61,7 +61,7 @@ msgid "reason"
 msgstr "alasan"
 
 #: ai/models.py:29 control/models.py:45 iot/models.py:84 machines/models.py:52
-#: maintenance/models.py:54 notifications/models.py:33
+#: maintenance/models.py:54 notifications/models.py:33 reports/models.py:34
 msgid "status"
 msgstr "status"
 
@@ -75,7 +75,7 @@ msgstr "diharapkan (kWh)"
 
 #: ai/models.py:34 ai/models.py:56 iot/models.py:105 locations/models.py:26
 #: locations/models.py:51 machines/models.py:66 maintenance/models.py:57
-#: notifications/models.py:37
+#: notifications/models.py:37 reports/models.py:38
 msgid "created at"
 msgstr "dibuat pada"
 
@@ -116,6 +116,7 @@ msgstr "prakiraan"
 #: monitoring/templates/monitoring/energy.html:6
 #: monitoring/templates/monitoring/monitoring.html:6
 #: notifications/templates/notifications/notifications.html:6
+#: reports/templates/reports/reports.html:6
 msgid "HOME"
 msgstr "BERANDA"
 
@@ -123,7 +124,7 @@ msgstr "BERANDA"
 msgid "AI ANALYSIS"
 msgstr "ANALISIS AI"
 
-#: ai/templates/ai/analysis.html:11
+#: ai/templates/ai/analysis.html:11 reports/catalog.py:108
 msgid "Unusual use"
 msgstr "Pemakaian tidak biasa"
 
@@ -142,6 +143,8 @@ msgstr "Prakiraan"
 #: maintenance/templates/maintenance/work_orders.html:15
 #: maintenance/templates/maintenance/work_orders.html:36
 #: notifications/templates/notifications/notifications.html:28
+#: reports/catalog.py:109 reports/catalog.py:138
+#: reports/templates/reports/reports.html:44
 msgid "Status"
 msgstr "Status"
 
@@ -168,6 +171,7 @@ msgstr ""
 "sebelumnya. Skor menunjukkan berapa simpangan khas jaraknya."
 
 #: ai/templates/ai/analysis.html:35 monitoring/models.py:49
+#: reports/catalog.py:109
 msgid "Hour"
 msgstr "Jam"
 
@@ -179,23 +183,24 @@ msgstr "Jam"
 #: maintenance/templates/maintenance/work_orders.html:98
 #: monitoring/templates/monitoring/energy.html:53
 #: monitoring/templates/monitoring/monitoring.html:66 monitoring/views.py:115
+#: reports/catalog.py:82 reports/catalog.py:109 reports/catalog.py:138
 msgid "Machine"
 msgstr "Mesin"
 
-#: ai/templates/ai/analysis.html:37
+#: ai/templates/ai/analysis.html:37 reports/catalog.py:109
 msgid "Measured (kWh)"
 msgstr "Terukur (kWh)"
 
-#: ai/templates/ai/analysis.html:38
+#: ai/templates/ai/analysis.html:38 reports/catalog.py:109
 msgid "Expected (kWh)"
 msgstr "Diharapkan (kWh)"
 
-#: ai/templates/ai/analysis.html:39
+#: ai/templates/ai/analysis.html:39 reports/catalog.py:109
 msgid "Score"
 msgstr "Skor"
 
 #: ai/templates/ai/analysis.html:40 control/forms.py:19
-#: control/templates/control/control.html:50
+#: control/templates/control/control.html:50 reports/catalog.py:109
 msgid "Reason"
 msgstr "Alasan"
 
@@ -203,11 +208,11 @@ msgstr "Alasan"
 msgid "Decision"
 msgstr "Keputusan"
 
-#: ai/templates/ai/analysis.html:53
+#: ai/templates/ai/analysis.html:53 reports/catalog.py:92
 msgid "Higher than usual"
 msgstr "Lebih tinggi dari biasa"
 
-#: ai/templates/ai/analysis.html:53
+#: ai/templates/ai/analysis.html:53 reports/catalog.py:93
 msgid "Lower than usual"
 msgstr "Lebih rendah dari biasa"
 
@@ -365,7 +370,7 @@ msgstr "Status mesin tidak sesuai"
 msgid "device"
 msgstr "perangkat"
 
-#: control/models.py:39
+#: control/models.py:39 reports/models.py:27
 msgid "requested by"
 msgstr "diminta oleh"
 
@@ -462,6 +467,7 @@ msgid "Commands"
 msgstr "Perintah"
 
 #: control/templates/control/control.html:46
+#: reports/templates/reports/reports.html:39
 msgid "Requested"
 msgstr "Diminta"
 
@@ -595,6 +601,7 @@ msgid "Active power"
 msgstr "Daya aktif"
 
 #: iot/models.py:48 monitoring/templates/monitoring/monitoring.html:51
+#: reports/catalog.py:81
 msgid "Energy"
 msgstr "Energi"
 
@@ -1193,7 +1200,7 @@ msgstr "Mesin"
 
 #: machines/forms.py:21 machines/templates/machines/machine_detail.html:23
 #: machines/templates/machines/machine_list.html:45
-#: monitoring/templates/monitoring/energy.html:54
+#: monitoring/templates/monitoring/energy.html:54 reports/catalog.py:82
 msgid "Building"
 msgstr "Gedung"
 
@@ -1229,7 +1236,7 @@ msgstr "Motor"
 msgid "Lighting"
 msgstr "Penerangan"
 
-#: machines/models.py:22
+#: machines/models.py:22 reports/models.py:20
 msgid "Running"
 msgstr "Beroperasi"
 
@@ -1299,6 +1306,7 @@ msgstr ""
 #: machines/templates/machines/machine_list.html:16
 #: machines/templates/machines/machine_list.html:45
 #: monitoring/templates/monitoring/energy.html:55 monitoring/views.py:115
+#: reports/catalog.py:82 reports/forms.py:23
 msgid "Location"
 msgstr "Lokasi"
 
@@ -1327,7 +1335,8 @@ msgstr "Mesin baru"
 msgid "Search by machine name"
 msgstr "Cari berdasarkan nama mesin"
 
-#: machines/templates/machines/machine_list.html:18
+#: machines/templates/machines/machine_list.html:18 reports/catalog.py:60
+#: reports/forms.py:24
 msgid "All locations"
 msgstr "Semua lokasi"
 
@@ -1403,7 +1412,7 @@ msgstr "Sistem Pemantauan dan Kontrol Energi Pintar"
 msgid "SMEC logo"
 msgstr "Logo SMEC"
 
-#: main/templates/home/home.html:21 main/templates/main/navbar.html:67
+#: main/templates/home/home.html:21 main/templates/main/navbar.html:70
 #: users/templates/auth/login.html:6 users/templates/auth/login.html:27
 msgid "Log in"
 msgstr "Masuk"
@@ -1471,27 +1480,32 @@ msgstr "Pemeliharaan"
 msgid "Control"
 msgstr "Kontrol"
 
-#: main/templates/main/navbar.html:38
+#: main/templates/main/navbar.html:34 reports/apps.py:8 reports/views.py:27
+#: reports/views.py:28
+msgid "Reports"
+msgstr "Laporan"
+
+#: main/templates/main/navbar.html:41
 #: notifications/templates/notifications/notifications.html:55
 msgid "No notifications yet."
 msgstr "Belum ada notifikasi."
 
-#: main/templates/main/navbar.html:38 notifications/apps.py:8
+#: main/templates/main/navbar.html:41 notifications/apps.py:8
 #: notifications/views.py:32 notifications/views.py:33
 #: notifications/views.py:76
 msgid "Notifications"
 msgstr "Notifikasi"
 
-#: main/templates/main/navbar.html:44
+#: main/templates/main/navbar.html:47
 msgid "See all notifications"
 msgstr "Lihat semua notifikasi"
 
-#: main/templates/main/navbar.html:57
+#: main/templates/main/navbar.html:60
 #: users/templates/auth/change_password.html:6
 msgid "Change password"
 msgstr "Ubah kata sandi"
 
-#: main/templates/main/navbar.html:61
+#: main/templates/main/navbar.html:64
 msgid "Log out"
 msgstr "Keluar"
 
@@ -1501,7 +1515,8 @@ msgstr "Bahasa tidak didukung."
 
 #: maintenance/forms.py:18
 #: maintenance/templates/maintenance/work_orders.html:37
-#: maintenance/templates/maintenance/work_orders.html:102 users/models.py:9
+#: maintenance/templates/maintenance/work_orders.html:102
+#: reports/catalog.py:138 users/models.py:9
 msgid "Technician"
 msgstr "Teknisi"
 
@@ -1525,7 +1540,7 @@ msgstr "Kritis"
 msgid "In progress"
 msgstr "Sedang dikerjakan"
 
-#: maintenance/models.py:18
+#: maintenance/models.py:18 reports/catalog.py:141 reports/models.py:21
 msgid "Done"
 msgstr "Selesai"
 
@@ -1583,21 +1598,25 @@ msgid "New work order"
 msgstr "Perintah kerja baru"
 
 #: maintenance/templates/maintenance/work_orders.html:33
+#: reports/catalog.py:138
 msgid "Title"
 msgstr "Judul"
 
 #: maintenance/templates/maintenance/work_orders.html:35
 #: maintenance/templates/maintenance/work_orders.html:100
+#: reports/catalog.py:138
 msgid "Priority"
 msgstr "Prioritas"
 
 #: maintenance/templates/maintenance/work_orders.html:38
 #: maintenance/templates/maintenance/work_orders.html:104
+#: reports/catalog.py:139
 msgid "Scheduled for"
 msgstr "Dijadwalkan untuk"
 
 #: maintenance/templates/maintenance/work_orders.html:47
 #: maintenance/templates/maintenance/work_orders.html:91
+#: reports/catalog.py:141
 msgid "Overdue"
 msgstr "Terlambat"
 
@@ -1606,6 +1625,7 @@ msgid "No work orders yet."
 msgstr "Belum ada perintah kerja."
 
 #: maintenance/templates/maintenance/work_orders.html:106
+#: reports/catalog.py:139
 msgid "Completed at"
 msgstr "Selesai pada"
 
@@ -1760,7 +1780,8 @@ msgstr "MONITORING"
 msgid "ENERGY"
 msgstr "ENERGI"
 
-#: monitoring/templates/monitoring/energy.html:14
+#: monitoring/templates/monitoring/energy.html:14 reports/catalog.py:79
+#: reports/models.py:8
 msgid "Energy per machine"
 msgstr "Energi per mesin"
 
@@ -1771,30 +1792,30 @@ msgstr "Pembacaan"
 
 #: monitoring/templates/monitoring/energy.html:19
 #: monitoring/templates/monitoring/monitoring.html:40
-#: monitoring/templates/monitoring/monitoring.html:156
+#: monitoring/templates/monitoring/monitoring.html:156 reports/forms.py:18
 msgid "From"
 msgstr "Dari"
 
 #: monitoring/templates/monitoring/energy.html:21
 #: monitoring/templates/monitoring/monitoring.html:44
-#: monitoring/templates/monitoring/monitoring.html:158
+#: monitoring/templates/monitoring/monitoring.html:158 reports/forms.py:19
 msgid "To"
 msgstr "Sampai"
 
-#: monitoring/templates/monitoring/energy.html:30
+#: monitoring/templates/monitoring/energy.html:30 reports/catalog.py:84
 msgid "Total kWh"
 msgstr "Total kWh"
 
-#: monitoring/templates/monitoring/energy.html:40
+#: monitoring/templates/monitoring/energy.html:40 reports/catalog.py:84
 msgid "Total cost (USD)"
 msgstr "Total biaya (USD)"
 
 #: monitoring/templates/monitoring/energy.html:56
-#: monitoring/templates/monitoring/energy.html:84
+#: monitoring/templates/monitoring/energy.html:84 reports/catalog.py:82
 msgid "Energy (kWh)"
 msgstr "Energi (kWh)"
 
-#: monitoring/templates/monitoring/energy.html:57
+#: monitoring/templates/monitoring/energy.html:57 reports/catalog.py:82
 msgid "Cost (USD)"
 msgstr "Biaya (USD)"
 
@@ -1915,7 +1936,7 @@ msgstr "Mesin sedang diperawatan"
 msgid "Device offline"
 msgstr "Perangkat offline"
 
-#: notifications/catalog.py:9
+#: notifications/catalog.py:9 reports/catalog.py:106 reports/models.py:9
 msgid "Unusual energy use"
 msgstr "Pemakaian energi tidak biasa"
 
@@ -2045,7 +2066,7 @@ msgstr "Telegram"
 msgid "Pending"
 msgstr "Menunggu"
 
-#: notifications/models.py:16
+#: notifications/models.py:16 reports/models.py:22
 msgid "Failed"
 msgstr "Gagal"
 
@@ -2069,7 +2090,7 @@ msgstr "parameter pesan"
 msgid "link"
 msgstr "tautan"
 
-#: notifications/models.py:31
+#: notifications/models.py:31 reports/models.py:31
 msgid "language"
 msgstr "bahasa"
 
@@ -2187,23 +2208,176 @@ msgstr "Pengaturan notifikasi Anda sudah disimpan."
 msgid "Notification settings"
 msgstr "Pengaturan notifikasi"
 
+#: reports/catalog.py:111
+msgid "Unusual hours"
+msgstr "Jam tidak biasa"
+
+#: reports/catalog.py:135 reports/models.py:10
+msgid "Maintenance work orders"
+msgstr "Perintah kerja pemeliharaan"
+
+#: reports/catalog.py:137 reports/catalog.py:141
+msgid "Work orders"
+msgstr "Perintah kerja"
+
+#: reports/catalog.py:138
+msgid "Created"
+msgstr "Dibuat pada"
+
+#: reports/forms.py:15 reports/templates/reports/reports.html:40
+msgid "Report"
+msgstr "Laporan"
+
+#: reports/forms.py:16 reports/templates/reports/reports.html:42
+msgid "Format"
+msgstr "Format"
+
+#: reports/forms.py:17 reports/templates/reports/reports.html:43
+msgid "Language"
+msgstr "Bahasa"
+
+#: reports/forms.py:25
+msgid "Used by the energy report."
+msgstr "Dipakai untuk laporan energi."
+
+#: reports/forms.py:43
+msgid "Your role cannot request this report."
+msgstr "Peran Anda tidak dapat meminta laporan ini."
+
+#: reports/forms.py:46
+msgid "The end date must be on or after the start date."
+msgstr "Tanggal akhir harus sama dengan atau setelah tanggal awal."
+
+#: reports/forms.py:48
+msgid "The period can be at most one year."
+msgstr "Periode paling lama satu tahun."
+
+#: reports/models.py:14
+msgid "PDF"
+msgstr "PDF"
+
+#: reports/models.py:15
+msgid "Excel"
+msgstr "Excel"
+
+#: reports/models.py:19
+msgid "Queued"
+msgstr "Menunggu"
+
+#: reports/models.py:29
+msgid "report"
+msgstr "laporan"
+
+#: reports/models.py:30
+msgid "format"
+msgstr "format"
+
+#: reports/models.py:33
+msgid "parameters"
+msgstr "parameter"
+
+#: reports/models.py:36
+msgid "file"
+msgstr "berkas"
+
+#: reports/models.py:37
+msgid "error"
+msgstr "galat"
+
+#: reports/models.py:39
+msgid "finished at"
+msgstr "selesai pada"
+
+#: reports/models.py:43
+msgid "export job"
+msgstr "tugas ekspor"
+
+#: reports/models.py:44
+msgid "export jobs"
+msgstr "tugas ekspor"
+
+#: reports/render.py:58
+#, python-format
+msgid "Page %(number)d"
+msgstr "Halaman %(number)d"
+
+#: reports/render.py:72
+msgid "No data for this period."
+msgstr "Tidak ada data untuk periode ini."
+
+#: reports/templates/reports/reports.html:7
+msgid "REPORTS"
+msgstr "LAPORAN"
+
+#: reports/templates/reports/reports.html:11
+msgid "Make a report"
+msgstr "Buat laporan"
+
+#: reports/templates/reports/reports.html:26
+msgid "Make report"
+msgstr "Buat laporan"
+
+#: reports/templates/reports/reports.html:27
+msgid ""
+"Dates are local time, both days included. Files are kept for a limited time,"
+" then removed."
+msgstr ""
+"Tanggal menurut waktu lokal, kedua hari termasuk. Berkas disimpan untuk "
+"waktu terbatas, lalu dihapus."
+
+#: reports/templates/reports/reports.html:33
+msgid "Your reports"
+msgstr "Laporan Anda"
+
+#: reports/templates/reports/reports.html:41
+msgid "Period"
+msgstr "Periode"
+
+#: reports/templates/reports/reports.html:45
+msgid "File"
+msgstr "Berkas"
+
+#: reports/templates/reports/reports.html:59
+msgid "Download"
+msgstr "Unduh"
+
+#: reports/templates/reports/reports.html:61
+msgid "Removed after the retention period."
+msgstr "Dihapus setelah masa retensi."
+
+#: reports/templates/reports/reports.html:66
+msgid "No reports yet."
+msgstr "Belum ada laporan."
+
+#: reports/views.py:51
+msgid "The report is ready to download."
+msgstr "Laporan siap diunduh."
+
+#: reports/views.py:53
+msgid ""
+"The report could not be made. Try a shorter period or contact the "
+"administrator."
+msgstr ""
+"Laporan tidak dapat dibuat. Coba periode yang lebih pendek atau hubungi "
+"administrator."
+
 #: simulator/apps.py:8
 msgid "Device simulator"
 msgstr "Simulator perangkat"
 
-#: smec/settings.py:148
+#: smec/settings.py:149
 msgid "Tetun"
 msgstr "Tetun"
 
-#: smec/settings.py:149
+#: smec/settings.py:150
 msgid "Bahasa Indonesia"
 msgstr "Bahasa Indonesia"
 
-#: smec/settings.py:150
+#: smec/settings.py:151
 msgid "English"
 msgstr "Inggris"
 
-#: smec/settings.py:151
+#: smec/settings.py:152
 msgid "Português"
 msgstr "Português"
 

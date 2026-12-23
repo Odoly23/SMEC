@@ -206,8 +206,10 @@ Tambahan di `iot_device`: `control_allowed` (BOOLEAN, default false). Hanya admi
 | language | VARCHAR(10) | Bahasa laporan |
 | parameters | JSON | Rentang tanggal, lokasi, filter |
 | status | VARCHAR(20) | `queued`, `running`, `done`, `failed` |
-| file_path | VARCHAR(255), NULL | Lokasi file yang dihasilkan |
+| file_path | VARCHAR(255), NULL | Lokasi file yang dihasilkan, relatif terhadap `REPORTS_ROOT`. Kosong setelah dihapus. |
+| error_message | VARCHAR(255) | Nama jenis galat saja; detail ada di log |
 | created_at | DATETIME | |
+| finished_at | DATETIME, NULL | |
 
 ## Hubungan utama
 

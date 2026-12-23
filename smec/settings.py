@@ -63,6 +63,7 @@ INSTALLED_APPS = [
     "ai",
     "maintenance",
     "control",
+    "reports",
     "rest_framework",
     "channels",
 ]
@@ -252,3 +253,9 @@ ORGANIZATION = {
         "youtube": os.environ.get("SOCIAL_YOUTUBE", ""),
     },
 }
+
+# Reports (Phase 19). Generated files go here, NOT under MEDIA_ROOT: media is served without login
+# in production, reports are not. Downloads go through a view that checks the user.
+REPORTS_ROOT = BASE_DIR / "private_reports"
+REPORT_RETENTION_DAYS = int(os.environ.get("REPORT_RETENTION_DAYS", "30"))
+REPORT_MAX_DAYS = 366

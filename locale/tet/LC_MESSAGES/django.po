@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 15:06+0900\n"
+"POT-Creation-Date: 2026-12-23 15:20+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: tet\n"
@@ -61,7 +61,7 @@ msgid "reason"
 msgstr "razaun"
 
 #: ai/models.py:29 control/models.py:45 iot/models.py:84 machines/models.py:52
-#: maintenance/models.py:54 notifications/models.py:33
+#: maintenance/models.py:54 notifications/models.py:33 reports/models.py:34
 msgid "status"
 msgstr "estadu"
 
@@ -75,7 +75,7 @@ msgstr "espera (kWh)"
 
 #: ai/models.py:34 ai/models.py:56 iot/models.py:105 locations/models.py:26
 #: locations/models.py:51 machines/models.py:66 maintenance/models.py:57
-#: notifications/models.py:37
+#: notifications/models.py:37 reports/models.py:38
 msgid "created at"
 msgstr "kria iha"
 
@@ -116,6 +116,7 @@ msgstr "previzaun sira"
 #: monitoring/templates/monitoring/energy.html:6
 #: monitoring/templates/monitoring/monitoring.html:6
 #: notifications/templates/notifications/notifications.html:6
+#: reports/templates/reports/reports.html:6
 msgid "HOME"
 msgstr "VARANDA"
 
@@ -123,7 +124,7 @@ msgstr "VARANDA"
 msgid "AI ANALYSIS"
 msgstr "ANÁLIZE AI"
 
-#: ai/templates/ai/analysis.html:11
+#: ai/templates/ai/analysis.html:11 reports/catalog.py:108
 msgid "Unusual use"
 msgstr "Uza ne'ebé la normal"
 
@@ -142,6 +143,8 @@ msgstr "Previzaun"
 #: maintenance/templates/maintenance/work_orders.html:15
 #: maintenance/templates/maintenance/work_orders.html:36
 #: notifications/templates/notifications/notifications.html:28
+#: reports/catalog.py:109 reports/catalog.py:138
+#: reports/templates/reports/reports.html:44
 msgid "Status"
 msgstr "Estadu"
 
@@ -168,6 +171,7 @@ msgstr ""
 "semana 4 liu ba. Skor hatudu kuantu desviasaun tipiku mak ninia distánsia."
 
 #: ai/templates/ai/analysis.html:35 monitoring/models.py:49
+#: reports/catalog.py:109
 msgid "Hour"
 msgstr "Oras"
 
@@ -179,23 +183,24 @@ msgstr "Oras"
 #: maintenance/templates/maintenance/work_orders.html:98
 #: monitoring/templates/monitoring/energy.html:53
 #: monitoring/templates/monitoring/monitoring.html:66 monitoring/views.py:115
+#: reports/catalog.py:82 reports/catalog.py:109 reports/catalog.py:138
 msgid "Machine"
 msgstr "Mesin"
 
-#: ai/templates/ai/analysis.html:37
+#: ai/templates/ai/analysis.html:37 reports/catalog.py:109
 msgid "Measured (kWh)"
 msgstr "Medidu (kWh)"
 
-#: ai/templates/ai/analysis.html:38
+#: ai/templates/ai/analysis.html:38 reports/catalog.py:109
 msgid "Expected (kWh)"
 msgstr "Espera (kWh)"
 
-#: ai/templates/ai/analysis.html:39
+#: ai/templates/ai/analysis.html:39 reports/catalog.py:109
 msgid "Score"
 msgstr "Skor"
 
 #: ai/templates/ai/analysis.html:40 control/forms.py:19
-#: control/templates/control/control.html:50
+#: control/templates/control/control.html:50 reports/catalog.py:109
 msgid "Reason"
 msgstr "Razaun"
 
@@ -203,11 +208,11 @@ msgstr "Razaun"
 msgid "Decision"
 msgstr "Desizaun"
 
-#: ai/templates/ai/analysis.html:53
+#: ai/templates/ai/analysis.html:53 reports/catalog.py:92
 msgid "Higher than usual"
 msgstr "Aas liu normál"
 
-#: ai/templates/ai/analysis.html:53
+#: ai/templates/ai/analysis.html:53 reports/catalog.py:93
 msgid "Lower than usual"
 msgstr "Ki'ik liu normál"
 
@@ -286,7 +291,6 @@ msgstr "istóriu la to'o"
 msgid "The chart could not be loaded. Try again."
 msgstr "Grafiku la loke. Tenta fali."
 
-#. REVIEW: draft Tetun, pending native review
 #: control/apps.py:8 control/views.py:30 control/views.py:31
 msgid "Simulated control"
 msgstr "Kontrolu simulasaun"
@@ -297,43 +301,35 @@ msgstr "Kontrolu simulasaun"
 msgid "Device"
 msgstr "Perangkat"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/forms.py:18 control/templates/control/control.html:49
 msgid "Command"
 msgstr "Komandu"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/forms.py:19
 msgid "Why this command is needed."
 msgstr "Tanba sa komandu ne'e presiza."
 
-#. REVIEW: draft Tetun, pending native review
 #: control/forms.py:34
 #, python-format
 msgid "This command cannot be requested now: %(reason)s."
 msgstr "Komandu ne'e la bele pede agora: %(reason)s."
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:8
 msgid "Start"
 msgstr "Hahu"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:9
 msgid "Stop"
 msgstr "Para"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:10
 msgid "Reset fault"
 msgstr "Hadia falla"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:14
 msgid "Waiting for approval"
 msgstr "Hein aprovasaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:15
 msgid "Approved"
 msgstr "Aprova ona"
@@ -342,37 +338,30 @@ msgstr "Aprova ona"
 msgid "Sent"
 msgstr "Haruka ona"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:17
 msgid "Done in simulation"
 msgstr "Halo ona iha simulasaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:18
 msgid "Not carried out"
 msgstr "La halo"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:19 control/models.py:27
 msgid "Rejected"
 msgstr "Rejeita ona"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:23
 msgid "Carried out"
 msgstr "Halo ona"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:24
 msgid "Not allowed"
 msgstr "La permiti"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:25
 msgid "Device disabled"
 msgstr "Perangkat nonaktivu"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:26
 msgid "Wrong machine state"
 msgstr "Estadu makina la loos"
@@ -381,92 +370,74 @@ msgstr "Estadu makina la loos"
 msgid "device"
 msgstr "perangkat"
 
-#. REVIEW: draft Tetun, pending native review
-#: control/models.py:39
+#: control/models.py:39 reports/models.py:27
 msgid "requested by"
 msgstr "pede husi"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:41
 msgid "command"
 msgstr "komandu"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:43
 msgid "payload"
 msgstr "karga"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:47
 msgid "result"
 msgstr "resultadu"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:48
 msgid "requested at"
 msgstr "pede iha"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:51
 msgid "decided by"
 msgstr "deside husi"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:53
 msgid "decided at"
 msgstr "deside iha"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:54
 msgid "executed at"
 msgstr "halo iha"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:58
 msgid "control command"
 msgstr "komandu kontrolu"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/models.py:59
 msgid "control commands"
 msgstr "komandu kontrolu sira"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/rules.py:22
 msgid "carried out in simulation"
 msgstr "halo ona iha simulasaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/rules.py:23
 msgid "not allowed for this equipment"
 msgstr "la permiti ba ekipamentu ne'e"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/rules.py:24
 msgid "the device is disabled"
 msgstr "perangkat ne'e nonaktivu"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/rules.py:25
 msgid "the machine is not in a state where this command applies"
 msgstr "makina la iha estadu ne'ebé komandu ne'e aplika"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/rules.py:26
 msgid "rejected by an approver"
 msgstr "rejeita husi aprovadór"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/templates/control/control.html:7
 msgid "SIMULATED CONTROL"
 msgstr "KONTROLU SIMULASAUN"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/templates/control/control.html:12
 msgid "Simulation only."
 msgstr "Simulasaun deit."
 
-#. REVIEW: draft Tetun, pending native review
 #: control/templates/control/control.html:13
 msgid ""
 "An approved command changes the machine status in SMEC. No signal is sent to"
@@ -475,17 +446,14 @@ msgstr ""
 "Komandu aprova ona muda estadu makina iha SMEC. Sinal la haruka ba "
 "ekipamentu."
 
-#. REVIEW: draft Tetun, pending native review
 #: control/templates/control/control.html:18
 msgid "Request a command"
 msgstr "Pede komandu"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/templates/control/control.html:32
 msgid "Send for approval"
 msgstr "Haruka ba aprovasaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/templates/control/control.html:33
 msgid ""
 "Only devices an administrator has allowed are listed. You cannot approve "
@@ -494,72 +462,59 @@ msgstr ""
 "Perangkat ne'ebé administradór permiti deit mak hatudu. Ita la bele aprova "
 "ita-nia pedidu rasik."
 
-#. REVIEW: draft Tetun, pending native review
 #: control/templates/control/control.html:40
 msgid "Commands"
 msgstr "Komandu sira"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/templates/control/control.html:46
+#: reports/templates/reports/reports.html:39
 msgid "Requested"
 msgstr "Pede ona"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/templates/control/control.html:51
 msgid "Requested by"
 msgstr "Pede husi"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/templates/control/control.html:53
 msgid "Result"
 msgstr "Resultadu"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/templates/control/control.html:72
 msgid "Approve"
 msgstr "Aprova"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/templates/control/control.html:73
 msgid "Reject"
 msgstr "Rejeita"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/templates/control/control.html:76
 msgid "Waiting for another approver"
 msgstr "Hein aprovadór seluk"
 
-#. REVIEW: draft Tetun, pending native review
 #: control/templates/control/control.html:83
 msgid "No commands yet."
 msgstr "Seidauk iha komandu."
 
-#. REVIEW: draft Tetun, pending native review
 #: control/views.py:57
 msgid "The request was sent for approval."
 msgstr "Pedidu ne'e haruka ona ba aprovasaun."
 
-#. REVIEW: draft Tetun, pending native review
 #: control/views.py:67
 msgid "This request was already decided."
 msgstr "Pedidu ne'e deside ona."
 
-#. REVIEW: draft Tetun, pending native review
 #: control/views.py:69
 msgid "You cannot approve or reject your own request."
 msgstr "Ita la bele aprova ka rejeita ita-nia pedidu rasik."
 
-#. REVIEW: draft Tetun, pending native review
 #: control/views.py:72
 msgid "The command was carried out in simulation."
 msgstr "Komandu halo ona iha simulasaun."
 
-#. REVIEW: draft Tetun, pending native review
 #: control/views.py:75
 msgid "The request was rejected."
 msgstr "Pedidu rejeita ona."
 
-#. REVIEW: draft Tetun, pending native review
 #: control/views.py:77
 msgid "Choose approve or reject."
 msgstr "Hili aprova ka rejeita."
@@ -646,6 +601,7 @@ msgid "Active power"
 msgstr "Potênsia ativa"
 
 #: iot/models.py:48 monitoring/templates/monitoring/monitoring.html:51
+#: reports/catalog.py:81
 msgid "Energy"
 msgstr "Enerjia"
 
@@ -701,12 +657,10 @@ msgstr "ID unidade"
 msgid "Modbus slave address of the device."
 msgstr "Endereçu slave Modbus husi perangkat."
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:101
 msgid "control allowed"
 msgstr "permite kontrolu"
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:102
 msgid ""
 "Administrators only. Approved commands may then change this machine's status"
@@ -1237,7 +1191,7 @@ msgstr "Mesin"
 
 #: machines/forms.py:21 machines/templates/machines/machine_detail.html:23
 #: machines/templates/machines/machine_list.html:45
-#: monitoring/templates/monitoring/energy.html:54
+#: monitoring/templates/monitoring/energy.html:54 reports/catalog.py:82
 msgid "Building"
 msgstr "Prédiu"
 
@@ -1273,7 +1227,7 @@ msgstr "Motór"
 msgid "Lighting"
 msgstr "Iluminasaun"
 
-#: machines/models.py:22
+#: machines/models.py:22 reports/models.py:20
 msgid "Running"
 msgstr "Hala'o"
 
@@ -1341,6 +1295,7 @@ msgstr "Ita hakarak hasai mesin “%(name)s” ka? Ida ne'e la bele fila fali."
 #: machines/templates/machines/machine_list.html:16
 #: machines/templates/machines/machine_list.html:45
 #: monitoring/templates/monitoring/energy.html:55 monitoring/views.py:115
+#: reports/catalog.py:82 reports/forms.py:23
 msgid "Location"
 msgstr "Lokalizasaun"
 
@@ -1369,7 +1324,8 @@ msgstr "Mesin foun"
 msgid "Search by machine name"
 msgstr "Buka liu-husi naran mesin"
 
-#: machines/templates/machines/machine_list.html:18
+#: machines/templates/machines/machine_list.html:18 reports/catalog.py:60
+#: reports/forms.py:24
 msgid "All locations"
 msgstr "Lokalizasaun hotu"
 
@@ -1445,7 +1401,7 @@ msgstr "Sistema Monitorizasaun no Kontrolu Enerjia Entelijente"
 msgid "SMEC logo"
 msgstr "Logu SMEC"
 
-#: main/templates/home/home.html:21 main/templates/main/navbar.html:67
+#: main/templates/home/home.html:21 main/templates/main/navbar.html:70
 #: users/templates/auth/login.html:6 users/templates/auth/login.html:27
 msgid "Log in"
 msgstr "Tama sistema"
@@ -1475,12 +1431,10 @@ msgstr "Salta ba kontestu prinsipál"
 msgid "Close"
 msgstr "Taka"
 
-#. REVIEW: draft Tetun, pending native review
 #: main/templates/main/layout.html:43
 msgid "Office"
 msgstr "Eskritóriu"
 
-#. REVIEW: draft Tetun, pending native review
 #: main/templates/main/layout.html:46
 msgid "Telephone"
 msgstr "Telefone"
@@ -1489,7 +1443,6 @@ msgstr "Telefone"
 msgid "Email"
 msgstr "Email"
 
-#. REVIEW: draft Tetun, pending native review
 #: main/templates/main/layout.html:54
 msgid "Social media"
 msgstr "Redes sosiais"
@@ -1506,39 +1459,43 @@ msgstr "Loke/taka navegasaun"
 msgid "Home"
 msgstr "Varanda"
 
-#. REVIEW: draft Tetun, pending native review
 #: main/templates/main/navbar.html:28 maintenance/apps.py:8
 #: maintenance/views.py:47 maintenance/views.py:48 maintenance/views.py:70
 #: maintenance/views.py:92 maintenance/views.py:109
 msgid "Maintenance"
 msgstr "Manutensaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: main/templates/main/navbar.html:31
 msgid "Control"
 msgstr "Kontrolu"
 
-#: main/templates/main/navbar.html:38
+#. REVIEW: draft Tetun, pending native review
+#: main/templates/main/navbar.html:34 reports/apps.py:8 reports/views.py:27
+#: reports/views.py:28
+msgid "Reports"
+msgstr "Relatóriu"
+
+#: main/templates/main/navbar.html:41
 #: notifications/templates/notifications/notifications.html:55
 msgid "No notifications yet."
 msgstr "Seidauk iha notifikasaun."
 
-#: main/templates/main/navbar.html:38 notifications/apps.py:8
+#: main/templates/main/navbar.html:41 notifications/apps.py:8
 #: notifications/views.py:32 notifications/views.py:33
 #: notifications/views.py:76
 msgid "Notifications"
 msgstr "Notifikasaun"
 
-#: main/templates/main/navbar.html:44
+#: main/templates/main/navbar.html:47
 msgid "See all notifications"
 msgstr "Haree notifikasaun hotu"
 
-#: main/templates/main/navbar.html:57
+#: main/templates/main/navbar.html:60
 #: users/templates/auth/change_password.html:6
 msgid "Change password"
 msgstr "Troka pasaword"
 
-#: main/templates/main/navbar.html:61
+#: main/templates/main/navbar.html:64
 msgid "Log out"
 msgstr "Sai sistema"
 
@@ -1548,180 +1505,152 @@ msgstr "Lian ne'e la sustenta."
 
 #: maintenance/forms.py:18
 #: maintenance/templates/maintenance/work_orders.html:37
-#: maintenance/templates/maintenance/work_orders.html:102 users/models.py:9
+#: maintenance/templates/maintenance/work_orders.html:102
+#: reports/catalog.py:138 users/models.py:9
 msgid "Technician"
 msgstr "Teknisiu"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/models.py:9
 msgid "Low"
 msgstr "Ki'ik"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/models.py:10
 msgid "Medium"
 msgstr "Médiu"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/models.py:11
 msgid "High"
 msgstr "Aas"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/models.py:12
 msgid "Critical"
 msgstr "Krítiku"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/models.py:17
 msgid "In progress"
 msgstr "Hala'o"
 
-#. REVIEW: draft Tetun, pending native review
-#: maintenance/models.py:18
+#: maintenance/models.py:18 reports/catalog.py:141 reports/models.py:21
 msgid "Done"
 msgstr "Remata ona"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/models.py:19
 msgid "Cancelled"
 msgstr "Kansela ona"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/models.py:42
 msgid "assigned to"
 msgstr "hetan atribuisaun ba"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/models.py:43
 msgid "A technician."
 msgstr "Teknisiu ida."
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/models.py:49
 msgid "created by"
 msgstr "kria husi"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/models.py:51
 msgid "title"
 msgstr "títulu"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/models.py:52
 msgid "description"
 msgstr "deskrisaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/models.py:53
 msgid "priority"
 msgstr "prioridade"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/models.py:55
 msgid "scheduled for"
 msgstr "planeadu ba"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/models.py:56
 msgid "completed at"
 msgstr "remata iha"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/models.py:62
 msgid "work order"
 msgstr "ordem serbisu"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/models.py:63
 msgid "work orders"
 msgstr "ordem serbisu sira"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/templates/maintenance/work_orders.html:7
 msgid "MAINTENANCE"
 msgstr "MANUTENSAUN"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/templates/maintenance/work_orders.html:25
 #: maintenance/views.py:69
 msgid "New work order"
 msgstr "Ordem serbisu foun"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/templates/maintenance/work_orders.html:33
+#: reports/catalog.py:138
 msgid "Title"
 msgstr "Títulu"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/templates/maintenance/work_orders.html:35
 #: maintenance/templates/maintenance/work_orders.html:100
+#: reports/catalog.py:138
 msgid "Priority"
 msgstr "Prioridade"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/templates/maintenance/work_orders.html:38
 #: maintenance/templates/maintenance/work_orders.html:104
+#: reports/catalog.py:139
 msgid "Scheduled for"
 msgstr "Planeadu ba"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/templates/maintenance/work_orders.html:47
 #: maintenance/templates/maintenance/work_orders.html:91
+#: reports/catalog.py:141
 msgid "Overdue"
 msgstr "Atrasadu"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/templates/maintenance/work_orders.html:52
 msgid "No work orders yet."
 msgstr "Seidauk iha ordem serbisu."
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/templates/maintenance/work_orders.html:106
+#: reports/catalog.py:139
 msgid "Completed at"
 msgstr "Remata iha"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/templates/maintenance/work_orders.html:108
 msgid "Description"
 msgstr "Deskrisaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/templates/maintenance/work_orders.html:115
 msgid "Change status"
 msgstr "Troka estadu"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/templates/maintenance/work_orders.html:119
 msgid "Update"
 msgstr "Atualiza"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/templates/maintenance/work_orders.html:124
 msgid "Back to the list"
 msgstr "Fila ba lista"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/views.py:62
 msgid "The work order was created."
 msgstr "Ordem serbisu kria ona."
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/views.py:84
 msgid "The work order was saved."
 msgstr "Ordem serbisu salva ona."
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/views.py:91
 msgid "Edit work order"
 msgstr "Muda ordem serbisu"
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/views.py:123
 msgid "This order cannot change to that status."
 msgstr "Ordem ne'e la bele troka ba estadu ne'ebé."
 
-#. REVIEW: draft Tetun, pending native review
 #: maintenance/views.py:130
 msgid "The status was updated."
 msgstr "Estadu atualiza ona."
@@ -1841,7 +1770,8 @@ msgstr "MONITORIZASAUN"
 msgid "ENERGY"
 msgstr "ENERJIA"
 
-#: monitoring/templates/monitoring/energy.html:14
+#: monitoring/templates/monitoring/energy.html:14 reports/catalog.py:79
+#: reports/models.py:8
 msgid "Energy per machine"
 msgstr "Enerjia kada mesin"
 
@@ -1852,30 +1782,30 @@ msgstr "Leitura"
 
 #: monitoring/templates/monitoring/energy.html:19
 #: monitoring/templates/monitoring/monitoring.html:40
-#: monitoring/templates/monitoring/monitoring.html:156
+#: monitoring/templates/monitoring/monitoring.html:156 reports/forms.py:18
 msgid "From"
 msgstr "Husi"
 
 #: monitoring/templates/monitoring/energy.html:21
 #: monitoring/templates/monitoring/monitoring.html:44
-#: monitoring/templates/monitoring/monitoring.html:158
+#: monitoring/templates/monitoring/monitoring.html:158 reports/forms.py:19
 msgid "To"
 msgstr "Ba"
 
-#: monitoring/templates/monitoring/energy.html:30
+#: monitoring/templates/monitoring/energy.html:30 reports/catalog.py:84
 msgid "Total kWh"
 msgstr "Total kWh"
 
-#: monitoring/templates/monitoring/energy.html:40
+#: monitoring/templates/monitoring/energy.html:40 reports/catalog.py:84
 msgid "Total cost (USD)"
 msgstr "Total custu (USD)"
 
 #: monitoring/templates/monitoring/energy.html:56
-#: monitoring/templates/monitoring/energy.html:84
+#: monitoring/templates/monitoring/energy.html:84 reports/catalog.py:82
 msgid "Energy (kWh)"
 msgstr "Enerjia (kWh)"
 
-#: monitoring/templates/monitoring/energy.html:57
+#: monitoring/templates/monitoring/energy.html:57 reports/catalog.py:82
 msgid "Cost (USD)"
 msgstr "Custu (USD)"
 
@@ -1994,36 +1924,30 @@ msgstr "Mesin iha manutensaun"
 msgid "Device offline"
 msgstr "Perangkat offline"
 
-#: notifications/catalog.py:9
+#: notifications/catalog.py:9 reports/catalog.py:106 reports/models.py:9
 msgid "Unusual energy use"
 msgstr "Uza enerjia ne'ebé la normal"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:10
 msgid "Work order for you"
 msgstr "Ordem serbisu ba ita"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:11
 msgid "Critical work order"
 msgstr "Ordem serbisu krítiku"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:12
 msgid "Work order done"
 msgstr "Ordem serbisu remata ona"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:13
 msgid "Control request waiting"
 msgstr "Pedidu kontrolu hein"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:14
 msgid "Control done in simulation"
 msgstr "Kontrolu halo ona iha simulasaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:15
 msgid "Control not carried out"
 msgstr "Kontrolu la halo"
@@ -2051,25 +1975,21 @@ msgstr ""
 "%(machine)s uza %(actual)s kWh iha %(hour)s. Normalmente sa'e besik "
 "%(expected)s kWh."
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:23
 #, python-format
 msgid "“%(title)s” on %(machine)s is given to you."
 msgstr "“%(title)s” iha %(machine)s, ne'e atribui ba ita."
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:24
 #, python-format
 msgid "“%(title)s” on %(machine)s has critical priority."
 msgstr "“%(title)s” iha %(machine)s, prioridade krítiku."
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:25
 #, python-format
 msgid "“%(title)s” on %(machine)s is done."
 msgstr "“%(title)s” iha %(machine)s, remata ona."
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:26
 #, python-format
 msgid ""
@@ -2079,7 +1999,6 @@ msgstr ""
 "%(user)s pede “%(command)s” iha %(machine)s (perangkat %(device)s). Aprova "
 "ka rejeita."
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:27
 #, python-format
 msgid ""
@@ -2089,7 +2008,6 @@ msgstr ""
 "“%(command)s” iha %(machine)s halo ona iha simulasaun. Estadu iha SMEC muda "
 "ona."
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:28
 #, python-format
 msgid "“%(command)s” on %(machine)s was not carried out: %(reason)s."
@@ -2136,7 +2054,7 @@ msgstr "Telegram"
 msgid "Pending"
 msgstr "Sei hein"
 
-#: notifications/models.py:16
+#: notifications/models.py:16 reports/models.py:22
 msgid "Failed"
 msgstr "Falha"
 
@@ -2160,7 +2078,7 @@ msgstr "parámetru mensajen"
 msgid "link"
 msgstr "ligasaun"
 
-#: notifications/models.py:31
+#: notifications/models.py:31 reports/models.py:31
 msgid "language"
 msgstr "lian"
 
@@ -2278,23 +2196,211 @@ msgstr "Konfigurasaun notifikasaun ita-nian salva ona."
 msgid "Notification settings"
 msgstr "Konfigurasaun notifikasaun"
 
+#. REVIEW: draft Tetun, pending native review
+#: reports/catalog.py:111
+msgid "Unusual hours"
+msgstr "Oras ne'ebé la normal"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/catalog.py:135 reports/models.py:10
+msgid "Maintenance work orders"
+msgstr "Ordem serbisu manutensaun"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/catalog.py:137 reports/catalog.py:141
+msgid "Work orders"
+msgstr "Ordem serbisu"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/catalog.py:138
+msgid "Created"
+msgstr "Kria iha"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/forms.py:15 reports/templates/reports/reports.html:40
+msgid "Report"
+msgstr "Relatóriu"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/forms.py:16 reports/templates/reports/reports.html:42
+msgid "Format"
+msgstr "Formatu"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/forms.py:17 reports/templates/reports/reports.html:43
+msgid "Language"
+msgstr "Lian"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/forms.py:25
+msgid "Used by the energy report."
+msgstr "Uza ba relatóriu enerjia."
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/forms.py:43
+msgid "Your role cannot request this report."
+msgstr "Ita-nia papél la bele pede relatóriu ne'e."
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/forms.py:46
+msgid "The end date must be on or after the start date."
+msgstr "Data remata tenke iha ka depois de data hahu."
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/forms.py:48
+msgid "The period can be at most one year."
+msgstr "Períodu maksimu tinan ida deit."
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/models.py:14
+msgid "PDF"
+msgstr "PDF"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/models.py:15
+msgid "Excel"
+msgstr "Excel"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/models.py:19
+msgid "Queued"
+msgstr "Hein atu halo"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/models.py:29
+msgid "report"
+msgstr "relatóriu"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/models.py:30
+msgid "format"
+msgstr "formatu"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/models.py:33
+msgid "parameters"
+msgstr "parámetru"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/models.py:36
+msgid "file"
+msgstr "ficheiru"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/models.py:37
+msgid "error"
+msgstr "erru"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/models.py:39
+msgid "finished at"
+msgstr "remata iha"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/models.py:43
+msgid "export job"
+msgstr "serbisu esporta"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/models.py:44
+msgid "export jobs"
+msgstr "serbisu esporta sira"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/render.py:58
+#, python-format
+msgid "Page %(number)d"
+msgstr "Pájina %(number)d"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/render.py:72
+msgid "No data for this period."
+msgstr "Laiha dadus ba períodu ne'e."
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/templates/reports/reports.html:7
+msgid "REPORTS"
+msgstr "RELATÓRIU"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/templates/reports/reports.html:11
+msgid "Make a report"
+msgstr "Halo relatóriu"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/templates/reports/reports.html:26
+msgid "Make report"
+msgstr "Halo relatóriu"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/templates/reports/reports.html:27
+msgid ""
+"Dates are local time, both days included. Files are kept for a limited time,"
+" then removed."
+msgstr ""
+"Data hanesan oras lokal, loron rua inklui. Ficheiru manten ba tempu "
+"limitadu, depois hamoos."
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/templates/reports/reports.html:33
+msgid "Your reports"
+msgstr "Relatóriu ita-nian"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/templates/reports/reports.html:41
+msgid "Period"
+msgstr "Períodu"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/templates/reports/reports.html:45
+msgid "File"
+msgstr "Ficheiru"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/templates/reports/reports.html:59
+msgid "Download"
+msgstr "Hasai"
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/templates/reports/reports.html:61
+msgid "Removed after the retention period."
+msgstr "Hamoos depois períodu retensaun."
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/templates/reports/reports.html:66
+msgid "No reports yet."
+msgstr "Seidauk iha relatóriu."
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/views.py:51
+msgid "The report is ready to download."
+msgstr "Relatóriu prontu ona atu hasai."
+
+#. REVIEW: draft Tetun, pending native review
+#: reports/views.py:53
+msgid ""
+"The report could not be made. Try a shorter period or contact the "
+"administrator."
+msgstr ""
+"Relatóriu la bele halo. Tenta períodu badak liu ka kontaktu administradór."
+
 #: simulator/apps.py:8
 msgid "Device simulator"
 msgstr "Simulador perangkat"
 
-#: smec/settings.py:148
+#: smec/settings.py:149
 msgid "Tetun"
 msgstr "Tetun"
 
-#: smec/settings.py:149
+#: smec/settings.py:150
 msgid "Bahasa Indonesia"
 msgstr "Bahasa Indonesia"
 
-#: smec/settings.py:150
+#: smec/settings.py:151
 msgid "English"
 msgstr "Ingles"
 
-#: smec/settings.py:151
+#: smec/settings.py:152
 msgid "Português"
 msgstr "Português"
 

@@ -29,7 +29,7 @@ Legenda status: `selesai` · `berjalan` · `diblokir` · `belum dimulai`
 | 16 | Deteksi anomali dan prediksi AI | berjalan | Anomali per jam (robust z-score terhadap 4 minggu sebelumnya) dan prediksi 24 jam; halaman `/ai/`; notifikasi; 214 test |
 | 17 | Notifikasi (email, Telegram, dalam aplikasi) | berjalan | Email dan Telegram lewat antrean (`send_notifications` tiap menit); preferensi per pengguna; percobaan ulang dan galat tanpa token; badge dan daftar hanya dalam aplikasi; 232 test |
 | 18 | Pemeliharaan dan simulasi kontrol peralatan yang diotorisasi | berjalan | Perintah kerja pemeliharaan; kontrol simulasi dengan persetujuan orang lain dan izin administrator per perangkat; kontak organisasi di footer; 263 test |
-| 19 | Laporan PDF dan Excel multibahasa | belum dimulai | |
+| 19 | Laporan PDF dan Excel multibahasa | berjalan | Laporan PDF dan Excel untuk energi per mesin, jam tidak biasa, dan perintah kerja; empat bahasa; unduhan dengan pemeriksaan izin; file di luar folder media; pembersihan terjadwal; 282 test |
 | 20 | Keamanan, performa, dan test otomatis | belum dimulai | |
 | 21 | Konfigurasi deployment produksi | belum dimulai | |
 | 22 | Dokumentasi lengkap dan verifikasi akhir | belum dimulai | |
@@ -112,7 +112,18 @@ pengujian browser dilihat langsung (screenshot desktop dan mobile).
   `views.py` tiap aplikasi, `users/urls.py`, `report/api/*.py`, `requirements.txt`, dan tiga
   template yang hilang (atau konfirmasi tidak dipakai).
 
-## Pengerjaan terbaru: pemeliharaan dan simulasi kontrol (Phase 18)
+## Pengerjaan terbaru: laporan PDF dan Excel (Phase 19)
+
+- App `reports`: `ExportJob` sesuai skema. Tiga jenis laporan, masing-masing satu fungsi data (`reports/catalog.py`) yang dipakai bersama oleh PDF dan Excel, sehingga isinya sama.
+- Konten diambil dari data yang sama dengan halaman energi (`EnergySummary`, `Anomaly`, `WorkOrder`). Total energi di laporan cocok dengan halaman energi.
+- Bahasa: teks laporan dibuat di bawah `translation.override(bahasa)`. Angka tetap angka, sehingga Excel bisa menjumlahkan.
+- Keamanan: file disimpan di `private_reports/`, di luar folder media. Unduhan memeriksa pemilik atau peran; permintaan milik orang lain dijawab 404. Jalur file dicek agar tidak keluar dari folder laporan.
+- Kegagalan dicatat di job (nama jenis galat saja), detail ke log. Pengguna tidak melihat jejak galat.
+- Pustaka: `openpyxl`, `reportlab`. Font DejaVu disalin ke repositori agar PDF bisa memuat huruf Tetun dan Portugis di server mana pun.
+- Verifikasi: 282 test lulus. Di browser: laporan PDF dibuat dalam bahasa Tetun dan dapat diunduh dengan tipe `application/pdf`. Excel dengan bahasa Portugis memuat header yang benar.
+- Keputusan terbuka: laporan dibuat saat diminta, bukan lewat antrean pekerja. Untuk periode sangat panjang, sebaiknya dipindah ke proses terpisah. Status `queued` sudah ada di skema.
+
+## Pengerjaan sebelumnya: pemeliharaan dan simulasi kontrol (Phase 18)
 
 - App `maintenance`: `WorkOrder` sesuai skema dengan transisi status yang dibatasi (`done` bersifat final, `cancelled` bisa dibuka lagi), teknisi penanggung jawab, dan notifikasi.
 - App `control`: `ControlCommand` sesuai skema dengan tiga perintah tertutup. Hanya simulasi. Persetujuan oleh orang lain; pemeriksaan ulang saat disetujui (mesin atau perangkat bisa sudah berubah).

@@ -450,6 +450,25 @@ Catatan:
   Tautan media sosial diisi lewat `SOCIAL_WEBSITE`, `SOCIAL_FACEBOOK`, `SOCIAL_INSTAGRAM`, `SOCIAL_LINKEDIN`, `SOCIAL_YOUTUBE`
   di `.env`. Kosong berarti tidak ditampilkan.
 
+## Laporan PDF dan Excel
+
+Laporan dibuat dari halaman **Laporan** (`/reports/`). Ada tiga jenis: konsumsi energi per mesin, jam energi
+tidak biasa, dan perintah kerja pemeliharaan. Bahasa laporan bisa dipilih: Tetun, Bahasa Indonesia, English, atau Português.
+
+- File disimpan di `REPORTS_ROOT` (default `private_reports/`), **bukan** di folder media. Folder media dilayani
+  tanpa login di produksi, sedangkan laporan hanya bisa diunduh oleh orang yang membuatnya, atau oleh administrator dan manajer.
+  Jangan arahkan Nginx ke `private_reports/`.
+- Laporan dibuat langsung saat diminta. Periode maksimum 366 hari.
+- File dihapus setelah `REPORT_RETENTION_DAYS` hari (default 30). Catatan permintaan tetap ada, tanpa file.
+
+Jalankan sekali sehari, misalnya jam 03:00:
+
+```bash
+0 3 * * * cd /srv/smec && .venv/bin/python manage.py purge_report_files >> /var/log/smec-reports.log 2>&1
+```
+
+Font untuk PDF ada di `reports/fonts/` (DejaVu Sans, lisensi di `LICENSE-DejaVu.txt`). Tidak perlu dipasang di server.
+
 ## Hal yang perlu diperhatikan
 
 - **Cadangan database.** Gunakan `mysqldump` terjadwal dan simpan di tempat lain. Tabel pembacaan akan
