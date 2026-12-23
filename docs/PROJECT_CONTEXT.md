@@ -125,7 +125,7 @@ Hak akses per peran akan dirinci di Phase 5.
    ini dan struktur folder akan disesuaikan dengan proyek tersebut.
 2. Jika belum ada proyek, apakah kerangka Django baru boleh dibuat dengan struktur
    usulan di `DATABASE_SCHEMA.md` dan roadmap di `DEVELOPMENT_PROGRESS.md`?
-3. Pustaka AI mana yang diizinkan (misalnya scikit-learn atau statsmodels)?
+3. Pustaka AI mana yang diizinkan (misalnya scikit-learn atau statsmodels)? *Dijawab di Phase 16: belum memakai pustaka tambahan; metode statistik sederhana dulu.*
 4. Perangkat IoT dan meter energi apa yang akan dipakai (protokol MQTT, HTTP, Modbus)?
 5. Apakah repository boleh tetap publik? Karena repository ini publik, pastikan tidak
    ada data sensitif yang di-commit.

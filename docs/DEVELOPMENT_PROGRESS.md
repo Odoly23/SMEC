@@ -26,7 +26,7 @@ Legenda status: `selesai` · `berjalan` · `diblokir` · `belum dimulai`
 | 13 | Integrasi perangkat fisik | berjalan | Protokol MQTT (listener dengan ACL broker) dan Modbus TCP (poller); satu jalur ingest untuk semua protokol; diuji dengan Mosquitto dan server Modbus simulasi; 171 test |
 | 14 | Monitoring real-time dengan WebSocket (Django Channels) | berjalan | Grafik sensor menerima titik baru lewat WebSocket (`/ws/monitoring/sensor/<id>/`), dengan Redis sebagai channel layer; diuji lintas proses (poller Modbus ke browser); 177 test |
 | 15 | Perhitungan konsumsi energi | berjalan | Konsumsi per mesin per jam, hari, dan bulan (dari sensor energi atau daya); halaman dan API konsumsi; retensi pembacaan mentah; 193 test |
-| 16 | Deteksi anomali dan prediksi AI | belum dimulai | |
+| 16 | Deteksi anomali dan prediksi AI | berjalan | Anomali per jam (robust z-score terhadap 4 minggu sebelumnya) dan prediksi 24 jam; halaman `/ai/`; notifikasi; 214 test |
 | 17 | Notifikasi (email, Telegram, dalam aplikasi) | belum dimulai | |
 | 18 | Pemeliharaan dan simulasi kontrol peralatan yang diotorisasi | belum dimulai | |
 | 19 | Laporan PDF dan Excel multibahasa | belum dimulai | |
@@ -112,7 +112,16 @@ pengujian browser dilihat langsung (screenshot desktop dan mobile).
   `views.py` tiap aplikasi, `users/urls.py`, `report/api/*.py`, `requirements.txt`, dan tiga
   template yang hilang (atau konfirmasi tidak dipakai).
 
-## Pengerjaan terbaru: konsumsi energi dan retensi (Phase 15)
+## Pengerjaan terbaru: analisis AI (Phase 16)
+
+- App `ai`: tabel `ai_anomaly` dan `ai_forecast` sesuai skema, plus kolom `actual_kwh` dan `expected_kwh` agar anomali bisa dinilai. Keduanya tidak menyimpan prediksi sebelum riwayat cukup.
+- Metode sederhana dan bisa dijelaskan: median musiman 4 minggu dengan MAD. Tidak memakai scikit-learn atau statsmodels; keputusan ini menjawab pertanyaan terbuka tentang pustaka AI.
+- `manage.py detect_anomalies` (notifikasi hanya untuk anomali baru), `manage.py forecast_consumption` (`--backtest` untuk mengukur ketepatan).
+- Halaman `/ai/` (status anomali; operator hanya melihat) dan `/ai/forecast/`; API `/ai/api/forecast/`.
+- Verifikasi: 214 test lulus. Pada data demo (5 jam), perintah berjalan dan melaporkan "riwayat belum cukup" dengan benar; halaman tampil tanpa error. Pengujian dengan 4 minggu data nyata belum dilakukan.
+- Keputusan terbuka: model yang lebih canggih (misalnya Prophet atau gradient boosting) belum dipakai. Metode ini bisa diganti karena fungsi `baseline` dan tabel tetap sama.
+
+## Pengerjaan sebelumnya: konsumsi energi dan retensi (Phase 15)
 
 - Tabel `monitoring_energy_summary` (sesuai skema): per mesin, per jam, hari, dan bulan. Jam dihitung dari pembacaan, hari dan bulan adalah jumlah jam.
 - Sumber konsumsi: sensor energi (selisih penghitung, reset dihitung sebagai nilai baru) atau sensor daya (kW × waktu, celah > 30 menit tidak dihitung). Jika ada penghitung, daya tidak dipakai, agar tidak dihitung dua kali.

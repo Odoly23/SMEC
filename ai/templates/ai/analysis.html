@@ -1,0 +1,152 @@
+{% extends "main/layout.html" %}
+{% load i18n static %}
+
+{% block content %}
+<ol class="breadcrumb mb-2 mt-1">
+	<li class="breadcrumb-item"><a href="{% url 'main:home' %}">{% translate "HOME" %}</a></li>
+	<li class="breadcrumb-item active" aria-current="page">{% translate "AI ANALYSIS" %}</li>
+</ol>
+
+<ul class="nav nav-tabs mb-3">
+	<li class="nav-item"><a class="nav-link{% if page == 'list' %} active{% endif %}" href="{% url 'ai:anomalies' %}">{% translate "Unusual use" %}</a></li>
+	<li class="nav-item"><a class="nav-link{% if page == 'forecast' %} active{% endif %}" href="{% url 'ai:forecast' %}">{% translate "Forecast" %}</a></li>
+</ul>
+
+{% if page == "list" %}
+<div class="card shadow-lg rounded">
+	<div class="card-header d-flex flex-wrap justify-content-between align-items-center">
+		<form method="get" class="form-inline">
+			<label class="mr-2" for="status">{% translate "Status" %}</label>
+			<select id="status" name="status" class="form-control mr-2">
+				<option value="">{% translate "All" %}</option>
+				{% for value, label in statuses %}
+				<option value="{{ value }}"{% if status_filter == value %} selected{% endif %}>{{ label }}</option>
+				{% endfor %}
+			</select>
+			<button type="submit" class="btn btn-primary"><i class="fa fa-filter"></i> {% translate "Filter" %}</button>
+		</form>
+	</div>
+	<div class="card-body">
+		<p class="small text-muted">{% translate "An hour is unusual when its energy is far from the same hour in the previous 4 weeks. The score is how many typical deviations it is away." %}</p>
+		<div class="table-responsive">
+			<table class="table table-bordered table-striped mb-0">
+				<thead>
+					<tr>
+						<th>{% translate "Hour" %}</th>
+						<th>{% translate "Machine" %}</th>
+						<th class="text-right">{% translate "Measured (kWh)" %}</th>
+						<th class="text-right">{% translate "Expected (kWh)" %}</th>
+						<th class="text-right">{% translate "Score" %}</th>
+						<th>{% translate "Reason" %}</th>
+						<th>{% translate "Status" %}</th>
+						{% if can_decide %}<th class="text-right">{% translate "Decision" %}</th>{% endif %}
+					</tr>
+				</thead>
+				<tbody>
+					{% for item in page_obj %}
+					<tr>
+						<td>{{ item.detected_at|date:"d M Y H:i" }}</td>
+						<td>{{ item.machine.name|default:"–" }}</td>
+						<td class="text-right">{{ item.actual_kwh|floatformat:2|default:"–" }}</td>
+						<td class="text-right">{{ item.expected_kwh|floatformat:2|default:"–" }}</td>
+						<td class="text-right">{{ item.score|floatformat:1 }}</td>
+						<td>{% if item.reason_key == "energy_above_normal" %}{% translate "Higher than usual" %}{% else %}{% translate "Lower than usual" %}{% endif %}</td>
+						<td><span class="badge badge-secondary">{{ item.get_status_display }}</span></td>
+						{% if can_decide %}
+						<td class="text-right">
+							<form method="post" action="{% url 'ai:anomaly_status' item.pk %}" class="d-inline">
+								{% csrf_token %}
+								<input type="hidden" name="next" value="{{ request.get_full_path }}">
+								<button name="status" value="acknowledged" class="btn btn-sm btn-outline-primary">{% translate "Seen" %}</button>
+								<button name="status" value="resolved" class="btn btn-sm btn-outline-success">{% translate "Resolved" %}</button>
+								<button name="status" value="false_positive" class="btn btn-sm btn-outline-secondary">{% translate "False alarm" %}</button>
+							</form>
+						</td>
+						{% endif %}
+					</tr>
+					{% empty %}
+					<tr>
+						<td colspan="{% if can_decide %}8{% else %}7{% endif %}" class="text-center">{% translate "No unusual energy use found." %}</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+	<div class="d-flex flex-row justify-content-end card-footer">
+		<span class="mr-2">
+			{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}&amp;status={{ status_filter }}">&lsaquo; {% translate "Previous" %}</a>{% endif %}
+			<span class="mx-2">{% blocktranslate with number=page_obj.number total=page_obj.paginator.num_pages %}Page {{ number }} of {{ total }}.{% endblocktranslate %}</span>
+			{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}&amp;status={{ status_filter }}">{% translate "Next" %} &rsaquo;</a>{% endif %}
+		</span>
+	</div>
+</div>
+{% elif page == "forecast" %}
+<div class="card shadow-lg rounded">
+	<div class="card-header d-flex flex-wrap justify-content-between align-items-center">
+		<form method="get" class="form-inline">
+			<label class="mr-2" for="machine">{% translate "Machine" %}</label>
+			<select id="machine" name="machine" class="form-control mr-2">
+				{% for item in machines %}
+				<option value="{{ item.pk }}"{% if machine and item.pk == machine.pk %} selected{% endif %}>{{ item.name }}</option>
+				{% endfor %}
+			</select>
+			<button type="submit" class="btn btn-primary"><i class="fa fa-filter"></i> {% translate "Show" %}</button>
+		</form>
+		<span class="small text-muted">{% translate "Model" %}: {{ model_version }}</span>
+	</div>
+	<div class="card-body">
+		{% if machine %}
+		<p id="forecast_accuracy" class="mb-2"></p>
+		<div id="chart_forecast" style="height: 340px;"></div>
+		<p id="forecast_note" class="small text-muted mt-2 mb-0"></p>
+		{% else %}
+		<p class="text-center">{% translate "No machine yet." %}</p>
+		{% endif %}
+	</div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if page == "forecast" and machine %}
+{% translate "Measured" as msg_measured %}
+{% translate "Forecast" as msg_forecast %}
+{% translate "No forecast yet. The forecast job has not run, or there is not enough history (3 weeks)." as msg_no_forecast %}
+{% translate "Mean error over the last 7 days:" as msg_accuracy %}
+{% translate "not enough history" as msg_not_enough %}
+{% translate "The chart could not be loaded. Try again." as msg_chart_error %}
+<script src="{% static 'main/js/highcharts.js' %}"></script>
+<script type="text/javascript">
+	$(document).ready(function () {
+		$.ajax({
+			method: "GET",
+			url: "{% url 'ai:api_forecast' %}?machine={{ machine.pk }}",
+			success: function (data) {
+				var accuracy = data.accuracy_percent === null ? "{{ msg_not_enough|escapejs }}" : data.accuracy_percent + "%";
+				$("#forecast_accuracy").text("{{ msg_accuracy|escapejs }} " + accuracy);
+				if (!data.forecast.length) {
+					$("#forecast_note").text("{{ msg_no_forecast|escapejs }}");
+				}
+				Highcharts.chart('chart_forecast', {
+					chart: { type: 'line', zoomType: 'x', height: 340 },
+					title: { text: '' },
+					xAxis: { type: 'datetime' },
+					yAxis: { min: 0, title: { text: data.unit } },
+					credits: { enabled: false },
+					legend: { enabled: true },
+					series: [
+						{ name: "{{ msg_measured|escapejs }}", data: data.actual, color: '#a4041c' },
+						{ name: "{{ msg_forecast|escapejs }}", data: data.forecast, color: '#2c7fb8', dashStyle: 'Dash' }
+					]
+				});
+			},
+			error: function (error_data) {
+				console.log("Error fetching forecast", error_data);
+				$("#forecast_note").text("{{ msg_chart_error|escapejs }}");
+			}
+		});
+	});
+</script>
+{% endif %}
+{% endblock %}

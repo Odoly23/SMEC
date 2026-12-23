@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     "monitoring",
     "simulator",
     "notifications",
+    "ai",
     "rest_framework",
     "channels",
 ]

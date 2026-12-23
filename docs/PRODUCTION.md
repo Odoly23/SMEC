@@ -387,6 +387,25 @@ Variabel di `.env`:
 Pembacaan dari perangkat yang belum ditugaskan ke mesin tidak punya total, dan akan ikut terhapus saat purge.
 Setelah pembacaan dihapus, totalnya tidak bisa dihitung ulang dari data mentah.
 
+## Analisis AI: anomali dan prediksi
+
+Metode (versi `seasonal-median-4w-v1`, di `ai/analytics.py`), tanpa pustaka tambahan:
+
+- Konsumsi yang diharapkan untuk sebuah jam = median jam yang sama dalam 4 minggu sebelumnya (perbedaan 168 jam).
+- Jam dianggap tidak biasa jika skor robust z ≥ 3,5 dan selisihnya ≥ 1 kWh. Skor memakai MAD (median absolute deviation).
+- Prediksi memakai data yang sudah ada saja. Jika riwayat kurang dari 3 minggu, tidak ada prediksi untuk jam itu.
+
+Dua perintah dijalankan terjadwal, setelah `calculate_energy`:
+
+```bash
+# tiap jam, 5 menit setelah calculate_energy: cari anomali 24 jam terakhir dan kirim notifikasi
+5 * * * * cd /srv/smec && .venv/bin/python manage.py detect_anomalies >> /var/log/smec-ai.log 2>&1
+# tiap jam: simpan prediksi 24 jam ke depan, dan cetak ketepatan 7 hari terakhir
+10 * * * * cd /srv/smec && .venv/bin/python manage.py forecast_consumption --hours 24 --backtest 7 >> /var/log/smec-ai.log 2>&1
+```
+
+Halaman: `/ai/` (daftar anomali; admin, manajer, dan teknisi dapat mengubah status) dan `/ai/forecast/` (grafik terukur dan prediksi).
+
 ## Hal yang perlu diperhatikan
 
 - **Cadangan database.** Gunakan `mysqldump` terjadwal dan simpan di tempat lain. Tabel pembacaan akan
