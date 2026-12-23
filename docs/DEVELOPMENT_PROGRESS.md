@@ -104,6 +104,14 @@ Dijalankan di Python 3.13, Django 5.2.20, MariaDB 10.11 (protokol MySQL):
 Catatan: pengujian dilakukan di lingkungan lokal, bukan di server produksi. Hasil
 pengujian browser dilihat langsung (screenshot desktop dan mobile).
 
+## Keputusan pemilik
+
+- Target proyek: sistem informasi sekolah (CSMA / SI-ECSMA). Lihat `PROJECT_CONTEXT.md` §0.
+- Frontend: Bootstrap 4 (menggantikan Bootstrap 5 untuk proyek ini).
+- Menunggu berkas untuk Phase 1 penuh: `sjdf/settings.py`, `sjdf/urls.py`, `models.py` dan
+  `views.py` tiap aplikasi, `users/urls.py`, `report/api/*.py`, `requirements.txt`, dan tiga
+  template yang hilang (atau konfirmasi tidak dipakai).
+
 ## Langkah berikutnya
 
 1. Menunggu proyek asli dari pemilik. Contoh ini akan digantikan setelah diunggah,

@@ -4,6 +4,17 @@ Dokumen ini merangkum tujuan, lingkup, batasan, dan keputusan teknis proyek.
 Sumber kebenaran untuk kode adalah repository ini. Dokumen ini harus diperbarui
 setiap kali keputusan penting berubah.
 
+## 0. Keputusan pemilik (2026-12-23)
+
+| Topik | Keputusan | Catatan |
+|-------|-----------|---------|
+| Target proyek | **Sistem informasi sekolah** (CSMA / SI-ECSMA), yaitu proyek yang diunggah | Spesifikasi energi di bawah berlaku hanya jika pemilik menyatakannya |
+| Frontend | **Bootstrap 4** | Menggantikan ketentuan Bootstrap 5 di §4 untuk proyek ini |
+| Repo contoh | Isi `smec/`, `core/`, `accounts/`, `templates/`, `static/` adalah contoh | Belum dihapus; menunggu persetujuan pemilik |
+
+Catatan: fase-fase yang khusus energi (IoT, monitoring listrik, simulator, AI energi)
+belum dipastikan relevan untuk sistem sekolah. Konfirmasi diperlukan sebelum fase itu dikerjakan.
+
 ## 1. Ringkasan
 
 Sistem pemantauan dan kontrol konsumsi listrik untuk gedung, lokasi, dan mesin.
