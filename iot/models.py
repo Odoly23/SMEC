@@ -95,6 +95,12 @@ class Device(models.Model):
         _("unit ID"), default=1, help_text=_("Modbus slave address of the device.")
     )
     # Only the hash of the device key is stored. The key itself is shown once.
+    # Only administrators can change this. When on, approved control commands may change the machine
+    # in simulation (Phase 18). Off by default: no device is controllable until an administrator allows it.
+    control_allowed = models.BooleanField(
+        _("control allowed"), default=False,
+        help_text=_("Administrators only. Approved commands may then change this machine's status in SMEC."),
+    )
     api_key_hash = models.CharField(max_length=128, blank=True, default="", editable=False)
     created_at = models.DateTimeField(_("created at"), auto_now_add=True)
     updated_at = models.DateTimeField(_("updated at"), auto_now=True)

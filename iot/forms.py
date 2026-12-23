@@ -23,15 +23,21 @@ class DeviceForm(forms.ModelForm):
 
     class Meta:
         model = Device
-        fields = ["serial_number", "device_type", "protocol", "host", "port", "unit_id", "machine", "status"]
+        fields = [
+            "serial_number", "device_type", "protocol", "host", "port", "unit_id", "machine", "status",
+            "control_allowed",
+        ]
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, can_control=False, **kwargs):
         super().__init__(*args, **kwargs)
         for field in self.fields.values():
             field.widget.attrs["class"] = "form-control"
         self.fields["serial_number"].widget.attrs["autofocus"] = True
         # Optional in the form: an empty value falls back to the model default, as in clean_unit_id.
         self.fields["unit_id"].required = False
+        # Only administrators may allow simulated control; everyone else cannot see or change the flag.
+        if not can_control:
+            del self.fields["control_allowed"]
 
     def clean_unit_id(self):
         return self.cleaned_data.get("unit_id") or 1

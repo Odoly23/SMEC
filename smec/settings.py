@@ -61,6 +61,8 @@ INSTALLED_APPS = [
     "simulator",
     "notifications",
     "ai",
+    "maintenance",
+    "control",
     "rest_framework",
     "channels",
 ]
@@ -91,6 +93,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "main.context_processors.languages",
+                "main.context_processors.organization",
             ],
         },
     },
@@ -229,3 +232,23 @@ SITE_URL = os.environ.get("SITE_URL", "http://127.0.0.1:8000").rstrip("/")
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 # A message is tried this many times, then marked failed.
 NOTIFICATION_MAX_ATTEMPTS = int(os.environ.get("NOTIFICATION_MAX_ATTEMPTS", "3"))
+
+# Organization contact, shown in the footer of every page (Phase 18).
+# Social links come from .env and are shown only when filled in.
+ORGANIZATION = {
+    "name": "Funan Santalum UNIP.LDA",
+    "office": "Delta I, Dom Aleixo, Dili, Timor-Leste",
+    "phones": ["(+670) 78065311", "(+670) 73173135", "(+670) 77406577"],
+    "emails": [
+        "funansantalumtl@yahoo.com",
+        "godinho_72@yahoo.com",
+        "m.godinho@funansantalum.tl",
+    ],
+    "social": {
+        "website": os.environ.get("SOCIAL_WEBSITE", ""),
+        "facebook": os.environ.get("SOCIAL_FACEBOOK", ""),
+        "instagram": os.environ.get("SOCIAL_INSTAGRAM", ""),
+        "linkedin": os.environ.get("SOCIAL_LINKEDIN", ""),
+        "youtube": os.environ.get("SOCIAL_YOUTUBE", ""),
+    },
+}

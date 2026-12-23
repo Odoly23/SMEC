@@ -1,0 +1,91 @@
+{% extends "main/layout.html" %}
+{% load i18n %}
+
+{% block content %}
+<ol class="breadcrumb mb-2 mt-1">
+	<li class="breadcrumb-item"><a href="{% url 'main:home' %}">{% translate "HOME" %}</a></li>
+	<li class="breadcrumb-item active" aria-current="page">{% translate "SIMULATED CONTROL" %}</li>
+</ol>
+
+{% if page == "list" %}
+<div class="alert alert-warning">
+	<strong>{% translate "Simulation only." %}</strong>
+	{% translate "An approved command changes the machine status in SMEC. No signal is sent to the equipment." %}
+</div>
+
+{% if can_request %}
+<div class="card shadow-lg rounded mb-4">
+	<div class="card-header">{% translate "Request a command" %}</div>
+	<div class="card-body">
+		<form method="post" action="{% url 'control:request' %}">
+			{% csrf_token %}
+			{% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+			<div class="form-row">
+				{% for field in form %}
+				<div class="form-group col-md-3">
+					<label for="{{ field.id_for_label }}">{{ field.label }}</label>
+					{{ field }}
+					{% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+				</div>
+				{% endfor %}
+			</div>
+			<button type="submit" class="btn btn-primary"><i class="fa fa-paper-plane"></i> {% translate "Send for approval" %}</button>
+			<small class="form-text text-muted">{% translate "Only devices an administrator has allowed are listed. You cannot approve your own request." %}</small>
+		</form>
+	</div>
+</div>
+{% endif %}
+
+<div class="card shadow-lg rounded">
+	<div class="card-header">{% translate "Commands" %}</div>
+	<div class="card-body">
+		<div class="table-responsive">
+			<table class="table table-bordered table-striped mb-0">
+				<thead>
+					<tr>
+						<th>{% translate "Requested" %}</th>
+						<th>{% translate "Device" %}</th>
+						<th>{% translate "Machine" %}</th>
+						<th>{% translate "Command" %}</th>
+						<th>{% translate "Reason" %}</th>
+						<th>{% translate "Requested by" %}</th>
+						<th>{% translate "Status" %}</th>
+						<th>{% translate "Result" %}</th>
+						<th class="text-right">{% translate "Decision" %}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for item in commands %}
+					<tr>
+						<td>{{ item.requested_at|date:"d M Y H:i" }}</td>
+						<td>{{ item.device.serial_number }}</td>
+						<td>{{ item.machine.name }}</td>
+						<td>{{ item.get_command_display }}</td>
+						<td>{{ item.reason }}</td>
+						<td>{{ item.requested_by.username }}</td>
+						<td>{{ item.get_status_display }}</td>
+						<td>{% if item.result_code %}{{ item.get_result_code_display }}{% else %}–{% endif %}</td>
+						<td class="text-right">
+							{% if can_decide and item.is_pending and item.requested_by_id != user_id %}
+							<form method="post" action="{% url 'control:decide' item.pk %}" class="d-inline">
+								{% csrf_token %}
+								<button name="decision" value="approve" class="btn btn-sm btn-outline-success">{% translate "Approve" %}</button>
+								<button name="decision" value="reject" class="btn btn-sm btn-outline-secondary">{% translate "Reject" %}</button>
+							</form>
+							{% elif item.is_pending %}
+							<span class="small text-muted">{% translate "Waiting for another approver" %}</span>
+							{% else %}
+							<span class="small text-muted">{% if item.decided_by %}{{ item.decided_by.username }}{% endif %}</span>
+							{% endif %}
+						</td>
+					</tr>
+					{% empty %}
+					<tr><td colspan="9" class="text-center">{% translate "No commands yet." %}</td></tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+{% endif %}
+{% endblock %}

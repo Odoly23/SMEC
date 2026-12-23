@@ -36,6 +36,27 @@
 		</main>
 
 		<footer class="smec-footer mt-5">
+			<div class="container py-4 small">
+				<div class="row">
+					<div class="col-md-4 mb-3">
+						<strong>{{ smec_org.name }}</strong><br>
+						{% translate "Office" %}: {{ smec_org.office }}
+					</div>
+					<div class="col-md-4 mb-3">
+						{% translate "Telephone" %}:
+						{% for phone in smec_org.phones %}<a href="tel:{{ phone|cut:' '|cut:'('|cut:')' }}">{{ phone }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}
+						<br>
+						{% translate "Email" %}:
+						{% for address in smec_org.emails %}<a href="mailto:{{ address }}">{{ address }}</a>{% if not forloop.last %}<br>{% endif %}{% endfor %}
+					</div>
+					{% if smec_social %}
+					<div class="col-md-4 mb-3">
+						{% translate "Social media" %}:
+						{% for name, url in smec_social %}<a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ name|capfirst }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}
+					</div>
+					{% endif %}
+				</div>
+			</div>
 			<div class="footer-copyright text-center py-3">
 				&copy; {% now "Y" %} {% translate "SMEC" %} &middot; {% translate "Smart Energy Monitoring and Control System" %}
 			</div>

@@ -435,6 +435,21 @@ Catatan:
 - Chat ID Telegram diisi pengguna sendiri. Administrator dapat memberi tahu cara mendapatkannya, misalnya dengan mengirim pesan ke bot lalu membaca ID dari pembaruan bot.
 - Galat pengiriman dicatat di kolom `last_error` tanpa token. Lihat di admin Django (`Notifikasi`).
 
+## Pemeliharaan, kontrol simulasi, dan kontak organisasi
+
+- **Pemeliharaan** (`/maintenance/`): perintah kerja dengan prioritas, teknisi penanggung jawab, dan
+  status `open` → `in_progress` → `done`. Teknisi hanya bisa mengubah status perintah yang diberikan kepadanya.
+  Perintah kritis memberi notifikasi ke administrator dan manajer.
+- **Kontrol simulasi** (`/control/`): **bukan kontrol fisik**. Hanya ada tiga perintah: `start`, `stop`, dan
+  `reset_fault`, yang didefinisikan di `control/rules.py`. Perintah yang disetujui hanya mengubah status mesin di SMEC.
+  Tidak ada sinyal yang dikirim ke peralatan. Kontrol fisik memerlukan desain tersendiri yang ditinjau.
+  - Administrator mengizinkan perangkat dengan mencentang **control allowed** di formulir perangkat.
+  - Pengaju tidak bisa menyetujui permintaannya sendiri. Persetujuan dilakukan oleh administrator atau manajer lain.
+  - Hasil dicatat di kolom `result_code`. Teks hasil di notifikasi mengikuti bahasa penyetuju.
+- **Kontak organisasi**: nama, alamat kantor, telepon, dan email tampil di footer. Diatur di `ORGANIZATION` (`smec/settings.py`).
+  Tautan media sosial diisi lewat `SOCIAL_WEBSITE`, `SOCIAL_FACEBOOK`, `SOCIAL_INSTAGRAM`, `SOCIAL_LINKEDIN`, `SOCIAL_YOUTUBE`
+  di `.env`. Kosong berarti tidak ditampilkan.
+
 ## Hal yang perlu diperhatikan
 
 - **Cadangan database.** Gunakan `mysqldump` terjadwal dan simpan di tempat lain. Tabel pembacaan akan

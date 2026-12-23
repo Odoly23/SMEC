@@ -14,3 +14,10 @@ def languages(request):
         "smec_current_language": current,
         "smec_current_language_name": names.get(current, current),
     }
+
+
+def organization(request):
+    """Organization name, office, phones, emails, and the social links that are filled in."""
+    org = settings.ORGANIZATION
+    social = [(name, url) for name, url in org["social"].items() if url]
+    return {"smec_org": org, "smec_social": social}

@@ -12,6 +12,8 @@ urlpatterns = [
     path("iot/", include(("iot.urls", "iot"), namespace="iot")),
     path("monitoring/", include(("monitoring.urls", "monitoring"), namespace="monitoring")),
     path("ai/", include(("ai.urls", "ai"), namespace="ai")),
+    path("maintenance/", include(("maintenance.urls", "maintenance"), namespace="maintenance")),
+    path("control/", include(("control.urls", "control"), namespace="control")),
     path("notifications/", include(("notifications.urls", "notifications"), namespace="notifications")),
     path("jsi18n/", JavaScriptCatalog.as_view(packages=["main"]), name="javascript-catalog"),
     path("", include(("main.urls", "main"), namespace="main")),

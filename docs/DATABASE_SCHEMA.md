@@ -173,6 +173,7 @@ UNIQUE (`machine_id`, `period_type`, `period_start`).
 | status | VARCHAR(20) | `open`, `in_progress`, `done`, `cancelled` |
 | scheduled_at | DATETIME, NULL | |
 | completed_at | DATETIME, NULL | |
+| created_at, updated_at | DATETIME | |
 
 ### `control_command`
 Perintah kontrol hanya untuk simulasi dan peralatan yang diotorisasi.
@@ -184,8 +185,15 @@ Perintah kontrol hanya untuk simulasi dan peralatan yang diotorisasi.
 | command | VARCHAR(40) | Daftar perintah yang diizinkan, ditentukan di Phase 18 |
 | payload | JSON | |
 | status | VARCHAR(20) | `requested`, `approved`, `sent`, `acknowledged`, `failed`, `rejected` |
+| machine_id | FK → machines_machine | Mesin saat diminta |
+| reason | VARCHAR(255) | Alasan permintaan |
+| result_code | VARCHAR(20) | `ok`, `not_allowed`, `disabled`, `wrong_state`, `rejected` |
 | requested_at | DATETIME | |
+| decided_by_id | FK → accounts_user, NULL | Penyetuju (berbeda dari pengaju) |
+| decided_at | DATETIME, NULL | |
 | executed_at | DATETIME, NULL | |
+
+Tambahan di `iot_device`: `control_allowed` (BOOLEAN, default false). Hanya administrator yang bisa mengubahnya.
 
 ## 9. Laporan (`reports`)
 

@@ -10,6 +10,8 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
+from users.models import Role
+
 from .forms import DeviceForm, SensorForm
 from .models import Device, DeviceStatus, Sensor
 
@@ -62,7 +64,16 @@ class DeviceDetailView(LoginRequiredMixin, DetailView):
         return context
 
 
-class DeviceCreateView(LoginRequiredMixin, CreateView):
+class DeviceFormControlMixin:
+    """Pass can_control to DeviceForm: only administrators see the control-allowed switch."""
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["can_control"] = self.request.user.role == Role.ADMINISTRATOR
+        return kwargs
+
+
+class DeviceCreateView(LoginRequiredMixin, DeviceFormControlMixin, CreateView):
     model = Device
     form_class = DeviceForm
     template_name = "iot/device_form.html"
@@ -80,7 +91,7 @@ class DeviceCreateView(LoginRequiredMixin, CreateView):
         return context
 
 
-class DeviceUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
+class DeviceUpdateView(LoginRequiredMixin, DeviceFormControlMixin, SuccessMessageMixin, UpdateView):
     model = Device
     form_class = DeviceForm
     template_name = "iot/device_form.html"

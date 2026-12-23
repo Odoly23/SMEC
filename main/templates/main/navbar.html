@@ -24,6 +24,12 @@
 				<li class="nav-item{% if request.resolver_match.namespace == 'iot' %} active{% endif %}">
 					<a class="nav-link" href="{% url 'iot:list' %}"><i class="fa fa-microchip"></i> {% translate "IoT devices" %}</a>
 				</li>
+				<li class="nav-item{% if request.resolver_match.namespace == 'maintenance' %} active{% endif %}">
+					<a class="nav-link" href="{% url 'maintenance:list' %}"><i class="fa fa-wrench"></i> {% translate "Maintenance" %}</a>
+				</li>
+				<li class="nav-item{% if request.resolver_match.namespace == 'control' %} active{% endif %}">
+					<a class="nav-link" href="{% url 'control:list' %}"><i class="fa fa-sliders-h"></i> {% translate "Control" %}</a>
+				</li>
 				{% endif %}
 				{% if user.is_authenticated %}
 				<li class="nav-item dropdown">

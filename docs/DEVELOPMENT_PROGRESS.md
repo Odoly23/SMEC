@@ -28,7 +28,7 @@ Legenda status: `selesai` · `berjalan` · `diblokir` · `belum dimulai`
 | 15 | Perhitungan konsumsi energi | berjalan | Konsumsi per mesin per jam, hari, dan bulan (dari sensor energi atau daya); halaman dan API konsumsi; retensi pembacaan mentah; 193 test |
 | 16 | Deteksi anomali dan prediksi AI | berjalan | Anomali per jam (robust z-score terhadap 4 minggu sebelumnya) dan prediksi 24 jam; halaman `/ai/`; notifikasi; 214 test |
 | 17 | Notifikasi (email, Telegram, dalam aplikasi) | berjalan | Email dan Telegram lewat antrean (`send_notifications` tiap menit); preferensi per pengguna; percobaan ulang dan galat tanpa token; badge dan daftar hanya dalam aplikasi; 232 test |
-| 18 | Pemeliharaan dan simulasi kontrol peralatan yang diotorisasi | belum dimulai | |
+| 18 | Pemeliharaan dan simulasi kontrol peralatan yang diotorisasi | berjalan | Perintah kerja pemeliharaan; kontrol simulasi dengan persetujuan orang lain dan izin administrator per perangkat; kontak organisasi di footer; 263 test |
 | 19 | Laporan PDF dan Excel multibahasa | belum dimulai | |
 | 20 | Keamanan, performa, dan test otomatis | belum dimulai | |
 | 21 | Konfigurasi deployment produksi | belum dimulai | |
@@ -112,7 +112,16 @@ pengujian browser dilihat langsung (screenshot desktop dan mobile).
   `views.py` tiap aplikasi, `users/urls.py`, `report/api/*.py`, `requirements.txt`, dan tiga
   template yang hilang (atau konfirmasi tidak dipakai).
 
-## Pengerjaan terbaru: notifikasi email dan Telegram (Phase 17)
+## Pengerjaan terbaru: pemeliharaan dan simulasi kontrol (Phase 18)
+
+- App `maintenance`: `WorkOrder` sesuai skema dengan transisi status yang dibatasi (`done` bersifat final, `cancelled` bisa dibuka lagi), teknisi penanggung jawab, dan notifikasi.
+- App `control`: `ControlCommand` sesuai skema dengan tiga perintah tertutup. Hanya simulasi. Persetujuan oleh orang lain; pemeriksaan ulang saat disetujui (mesin atau perangkat bisa sudah berubah).
+- `iot_device.control_allowed`: hanya administrator yang bisa mengubahnya.
+- Footer menampilkan kontak organisasi dari gambar yang diberikan (kantor Delta I, Dom Aleixo, Dili; tiga telepon; tiga email). Media sosial belum tersedia dan ditampilkan bila diisi.
+- Verifikasi: 263 test lulus. Di browser, permintaan yang tidak sesuai kondisi mesin ditolak, persetujuan oleh manajer mengubah status simulasi, perintah kerja tersimpan dan tampil dengan status terlambat, dan footer menampilkan kontak dengan tautan `tel:` dan `mailto:`.
+- Keputusan terbuka: kontrol fisik tidak dibuat. Daftar perintah dan aturan status perlu ditinjau sebelum dipakai untuk peralatan sungguhan. Tautan media sosial belum ada.
+
+## Pengerjaan sebelumnya: notifikasi email dan Telegram (Phase 17)
 
 - Preferensi per pengguna (`NotificationPreference`), halaman `/notifikasi/pengaturan/` dengan validasi: email hanya jika akun punya alamat, Telegram hanya jika token diatur dan chat ID berupa angka.
 - Antrean: `notify()` membuat baris dalam aplikasi dan baris `pending` untuk email atau Telegram. `manage.py send_notifications` mengirimnya; galat dicatat dengan token disensor; setelah 3 percobaan ditandai gagal.
