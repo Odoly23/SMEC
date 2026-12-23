@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 15:29+0900\n"
+"POT-Creation-Date: 2026-12-23 15:46+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: en\n"
@@ -133,8 +133,8 @@ msgid "Forecast"
 msgstr "Forecast"
 
 #: ai/templates/ai/analysis.html:19 ai/templates/ai/analysis.html:41
-#: control/templates/control/control.html:52
-#: iot/templates/iot/device_detail.html:60
+#: control/templates/control/control.html:39
+#: iot/templates/iot/device_detail.html:62
 #: iot/templates/iot/device_list.html:16 iot/templates/iot/device_list.html:38
 #: locations/templates/locations/location_detail.html:41
 #: locations/templates/locations/location_list.html:26
@@ -144,7 +144,7 @@ msgstr "Forecast"
 #: maintenance/templates/maintenance/work_orders.html:36
 #: notifications/templates/notifications/notifications.html:28
 #: reports/catalog.py:109 reports/catalog.py:138
-#: reports/templates/reports/reports.html:44
+#: reports/templates/reports/reports.html:30
 msgid "Status"
 msgstr "Status"
 
@@ -176,11 +176,11 @@ msgid "Hour"
 msgstr "Hour"
 
 #: ai/templates/ai/analysis.html:36 ai/templates/ai/analysis.html:88
-#: control/templates/control/control.html:48 iot/forms.py:20
+#: control/templates/control/control.html:35 iot/forms.py:24
 #: iot/templates/iot/device_detail.html:25
 #: iot/templates/iot/device_list.html:37
 #: maintenance/templates/maintenance/work_orders.html:34
-#: maintenance/templates/maintenance/work_orders.html:98
+#: maintenance/templates/maintenance/work_orders.html:86
 #: monitoring/templates/monitoring/energy.html:53
 #: monitoring/templates/monitoring/monitoring.html:66 monitoring/views.py:115
 #: reports/catalog.py:82 reports/catalog.py:109 reports/catalog.py:138
@@ -199,12 +199,12 @@ msgstr "Expected (kWh)"
 msgid "Score"
 msgstr "Score"
 
-#: ai/templates/ai/analysis.html:40 control/forms.py:19
-#: control/templates/control/control.html:50 reports/catalog.py:109
+#: ai/templates/ai/analysis.html:40 control/forms.py:23
+#: control/templates/control/control.html:37 reports/catalog.py:109
 msgid "Reason"
 msgstr "Reason"
 
-#: ai/templates/ai/analysis.html:42 control/templates/control/control.html:54
+#: ai/templates/ai/analysis.html:42 control/templates/control/control.html:41
 msgid "Decision"
 msgstr "Decision"
 
@@ -295,21 +295,25 @@ msgstr "The chart could not be loaded. Try again."
 msgid "Simulated control"
 msgstr "Simulated control"
 
-#: control/forms.py:15 control/templates/control/control.html:47
+#: control/forms.py:19 control/templates/control/control.html:34
 #: monitoring/templates/monitoring/monitoring.html:22
 #: monitoring/templates/monitoring/monitoring.html:65 monitoring/views.py:115
 msgid "Device"
 msgstr "Device"
 
-#: control/forms.py:18 control/templates/control/control.html:49
+#: control/forms.py:22 control/templates/control/control.html:36
 msgid "Command"
 msgstr "Command"
 
-#: control/forms.py:19
+#: control/forms.py:23
 msgid "Why this command is needed."
 msgstr "Why this command is needed."
 
-#: control/forms.py:34
+#: control/forms.py:41
+msgid "Send for approval"
+msgstr "Send for approval"
+
+#: control/forms.py:52
 #, python-format
 msgid "This command cannot be requested now: %(reason)s."
 msgstr "This command cannot be requested now: %(reason)s."
@@ -450,11 +454,7 @@ msgstr ""
 msgid "Request a command"
 msgstr "Request a command"
 
-#: control/templates/control/control.html:32
-msgid "Send for approval"
-msgstr "Send for approval"
-
-#: control/templates/control/control.html:33
+#: control/templates/control/control.html:21
 msgid ""
 "Only devices an administrator has allowed are listed. You cannot approve "
 "your own request."
@@ -462,36 +462,36 @@ msgstr ""
 "Only devices an administrator has allowed are listed. You cannot approve "
 "your own request."
 
-#: control/templates/control/control.html:40
+#: control/templates/control/control.html:27
 msgid "Commands"
 msgstr "Commands"
 
-#: control/templates/control/control.html:46
-#: reports/templates/reports/reports.html:39
+#: control/templates/control/control.html:33
+#: reports/templates/reports/reports.html:25
 msgid "Requested"
 msgstr "Requested"
 
-#: control/templates/control/control.html:51
+#: control/templates/control/control.html:38
 msgid "Requested by"
 msgstr "Requested by"
 
-#: control/templates/control/control.html:53
+#: control/templates/control/control.html:40
 msgid "Result"
 msgstr "Result"
 
-#: control/templates/control/control.html:72
+#: control/templates/control/control.html:59
 msgid "Approve"
 msgstr "Approve"
 
-#: control/templates/control/control.html:73
+#: control/templates/control/control.html:60
 msgid "Reject"
 msgstr "Reject"
 
-#: control/templates/control/control.html:76
+#: control/templates/control/control.html:63
 msgid "Waiting for another approver"
 msgstr "Waiting for another approver"
 
-#: control/templates/control/control.html:83
+#: control/templates/control/control.html:70
 msgid "No commands yet."
 msgstr "No commands yet."
 
@@ -526,13 +526,17 @@ msgstr "Choose approve or reject."
 msgid "IoT devices"
 msgstr "IoT devices"
 
-#: iot/forms.py:21 iot/templates/iot/device_detail.html:30
+#: iot/forms.py:25 iot/templates/iot/device_detail.html:30
 #: iot/templates/iot/device_list.html:48
 #: monitoring/templates/monitoring/monitoring.html:126
 msgid "Not installed yet"
 msgstr "Not installed yet"
 
-#: iot/forms.py:80 iot/models.py:188
+#: iot/forms.py:65
+msgid "A device key is created when you save. It is shown only once."
+msgstr "A device key is created when you save. It is shown only once."
+
+#: iot/forms.py:120 iot/models.py:188
 msgid "This device already has a sensor of this type."
 msgstr "This device already has a sensor of this type."
 
@@ -772,7 +776,7 @@ msgstr ""
 
 #: iot/templates/iot/device_confirm_delete.html:11
 #: iot/templates/iot/device_detail.html:16
-#: iot/templates/iot/device_detail.html:73
+#: iot/templates/iot/device_detail.html:75
 #: iot/templates/iot/sensor_confirm_delete.html:11
 #: locations/templates/locations/building_confirm_delete.html:11
 #: locations/templates/locations/location_confirm_delete.html:11
@@ -784,16 +788,16 @@ msgid "Delete"
 msgstr "Delete"
 
 #: iot/templates/iot/device_confirm_delete.html:12
-#: iot/templates/iot/device_form.html:30
+#: iot/templates/iot/device_form.html:16
 #: iot/templates/iot/sensor_confirm_delete.html:12
-#: iot/templates/iot/sensor_form.html:35
+#: iot/templates/iot/sensor_form.html:17
 #: locations/templates/locations/building_confirm_delete.html:12
-#: locations/templates/locations/building_form.html:34
+#: locations/templates/locations/building_form.html:17
 #: locations/templates/locations/location_confirm_delete.html:12
-#: locations/templates/locations/location_form.html:27
+#: locations/templates/locations/location_form.html:9
 #: machines/templates/machines/machine_confirm_delete.html:12
-#: machines/templates/machines/machine_form.html:29
-#: maintenance/templates/maintenance/work_orders.html:83
+#: machines/templates/machines/machine_form.html:16
+#: maintenance/templates/maintenance/work_orders.html:72
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -807,14 +811,14 @@ msgid "Breadcrumb"
 msgstr "Breadcrumb"
 
 #: iot/templates/iot/device_detail.html:15
-#: iot/templates/iot/device_detail.html:72
+#: iot/templates/iot/device_detail.html:74
 #: iot/templates/iot/device_list.html:53
 #: locations/templates/locations/location_detail.html:17
 #: locations/templates/locations/location_detail.html:52
 #: locations/templates/locations/location_list.html:46
 #: machines/templates/machines/machine_detail.html:15
 #: machines/templates/machines/machine_list.html:62
-#: maintenance/templates/maintenance/work_orders.html:93
+#: maintenance/templates/maintenance/work_orders.html:81
 msgid "Edit"
 msgstr "Edit"
 
@@ -844,37 +848,37 @@ msgstr "Key issued"
 msgid "No key"
 msgstr "No key"
 
-#: iot/templates/iot/device_detail.html:39
+#: iot/templates/iot/device_detail.html:40
 msgid "The current key will stop working immediately. Create a new key?"
 msgstr "The current key will stop working immediately. Create a new key?"
 
-#: iot/templates/iot/device_detail.html:41
+#: iot/templates/iot/device_detail.html:42
 msgid "Create new key"
 msgstr "Create new key"
 
-#: iot/templates/iot/device_detail.html:48
+#: iot/templates/iot/device_detail.html:50
 msgid "Sensors"
 msgstr "Sensors"
 
-#: iot/templates/iot/device_detail.html:49 iot/views.py:172
+#: iot/templates/iot/device_detail.html:51 iot/views.py:172
 msgid "New sensor"
 msgstr "New sensor"
 
-#: iot/templates/iot/device_detail.html:57
+#: iot/templates/iot/device_detail.html:59
 #: monitoring/templates/monitoring/monitoring.html:31
 #: monitoring/templates/monitoring/monitoring.html:67 monitoring/views.py:116
 msgid "Sensor type"
 msgstr "Sensor type"
 
-#: iot/templates/iot/device_detail.html:58 monitoring/views.py:116
+#: iot/templates/iot/device_detail.html:60 monitoring/views.py:116
 msgid "Unit"
 msgstr "Unit"
 
-#: iot/templates/iot/device_detail.html:59
+#: iot/templates/iot/device_detail.html:61
 msgid "Calibration offset"
 msgstr "Calibration offset"
 
-#: iot/templates/iot/device_detail.html:61
+#: iot/templates/iot/device_detail.html:63
 #: iot/templates/iot/device_list.html:40
 #: locations/templates/locations/location_detail.html:42
 #: locations/templates/locations/location_list.html:27
@@ -883,37 +887,23 @@ msgstr "Calibration offset"
 msgid "Actions"
 msgstr "Actions"
 
-#: iot/templates/iot/device_detail.html:70
+#: iot/templates/iot/device_detail.html:72
 #: locations/templates/locations/location_detail.html:14
 #: locations/templates/locations/location_detail.html:50
 #: locations/templates/locations/location_list.html:39
 msgid "Active"
 msgstr "Active"
 
-#: iot/templates/iot/device_detail.html:70
+#: iot/templates/iot/device_detail.html:72
 #: locations/templates/locations/location_detail.html:14
 #: locations/templates/locations/location_detail.html:50
 #: locations/templates/locations/location_list.html:41
 msgid "Inactive"
 msgstr "Inactive"
 
-#: iot/templates/iot/device_detail.html:81
+#: iot/templates/iot/device_detail.html:83
 msgid "This device has no sensors yet."
 msgstr "This device has no sensors yet."
-
-#: iot/templates/iot/device_form.html:28
-msgid "A device key is created when you save. It is shown only once."
-msgstr "A device key is created when you save. It is shown only once."
-
-#: iot/templates/iot/device_form.html:29 iot/templates/iot/sensor_form.html:34
-#: locations/templates/locations/building_form.html:33
-#: locations/templates/locations/location_form.html:26
-#: machines/templates/machines/machine_form.html:28
-#: maintenance/templates/maintenance/work_orders.html:82
-#: notifications/templates/notifications/notifications.html:108
-#: users/templates/auth/change_password.html:16
-msgid "Save"
-msgstr "Save"
 
 #: iot/templates/iot/device_list.html:7 iot/views.py:93
 msgid "New device"
@@ -1029,7 +1019,7 @@ msgstr "Delete sensor"
 msgid "Locations"
 msgstr "Locations"
 
-#: locations/forms.py:45
+#: locations/forms.py:71
 msgid "A building with this code already exists in this location."
 msgstr "A building with this code already exists in this location."
 
@@ -1195,17 +1185,17 @@ msgstr "Building “%(name)s” was deleted."
 msgid "Machines"
 msgstr "Machines"
 
-#: machines/forms.py:21 machines/templates/machines/machine_detail.html:23
+#: machines/forms.py:24 machines/templates/machines/machine_detail.html:23
 #: machines/templates/machines/machine_list.html:45
 #: monitoring/templates/monitoring/energy.html:54 reports/catalog.py:82
 msgid "Building"
 msgstr "Building"
 
-#: machines/forms.py:26 machines/templates/machines/machine_detail.html:31
+#: machines/forms.py:29 machines/templates/machines/machine_detail.html:31
 msgid "Responsible technicians"
 msgstr "Responsible technicians"
 
-#: machines/forms.py:27
+#: machines/forms.py:30
 msgid "Only users with the technician role are listed."
 msgstr "Only users with the technician role are listed."
 
@@ -1302,7 +1292,7 @@ msgstr ""
 #: machines/templates/machines/machine_list.html:16
 #: machines/templates/machines/machine_list.html:45
 #: monitoring/templates/monitoring/energy.html:55 monitoring/views.py:115
-#: reports/catalog.py:82 reports/forms.py:23
+#: reports/catalog.py:82 reports/forms.py:27
 msgid "Location"
 msgstr "Location"
 
@@ -1332,7 +1322,7 @@ msgid "Search by machine name"
 msgstr "Search by machine name"
 
 #: machines/templates/machines/machine_list.html:18 reports/catalog.py:60
-#: reports/forms.py:24
+#: reports/forms.py:28
 msgid "All locations"
 msgstr "All locations"
 
@@ -1373,6 +1363,10 @@ msgstr "Machine “%(name)s” was deleted."
 msgid "Main"
 msgstr "Main"
 
+#: main/forms.py:9
+msgid "Save"
+msgstr "Save"
+
 #: main/templates/home/403.html:5
 msgid "You do not have permission to view this page."
 msgstr "You do not have permission to view this page."
@@ -1409,7 +1403,7 @@ msgid "SMEC logo"
 msgstr "SMEC logo"
 
 #: main/templates/home/home.html:21 main/templates/main/navbar.html:70
-#: users/templates/auth/login.html:6 users/templates/auth/login.html:27
+#: users/forms.py:28 users/templates/auth/login.html:6
 msgid "Log in"
 msgstr "Log in"
 
@@ -1509,9 +1503,9 @@ msgstr "Log out"
 msgid "Unsupported language."
 msgstr "Unsupported language."
 
-#: maintenance/forms.py:18
+#: maintenance/forms.py:21
 #: maintenance/templates/maintenance/work_orders.html:37
-#: maintenance/templates/maintenance/work_orders.html:102
+#: maintenance/templates/maintenance/work_orders.html:90
 #: reports/catalog.py:138 users/models.py:9
 msgid "Technician"
 msgstr "Technician"
@@ -1599,19 +1593,19 @@ msgid "Title"
 msgstr "Title"
 
 #: maintenance/templates/maintenance/work_orders.html:35
-#: maintenance/templates/maintenance/work_orders.html:100
+#: maintenance/templates/maintenance/work_orders.html:88
 #: reports/catalog.py:138
 msgid "Priority"
 msgstr "Priority"
 
 #: maintenance/templates/maintenance/work_orders.html:38
-#: maintenance/templates/maintenance/work_orders.html:104
+#: maintenance/templates/maintenance/work_orders.html:92
 #: reports/catalog.py:139
 msgid "Scheduled for"
 msgstr "Scheduled for"
 
 #: maintenance/templates/maintenance/work_orders.html:47
-#: maintenance/templates/maintenance/work_orders.html:91
+#: maintenance/templates/maintenance/work_orders.html:79
 #: reports/catalog.py:141
 msgid "Overdue"
 msgstr "Overdue"
@@ -1620,24 +1614,24 @@ msgstr "Overdue"
 msgid "No work orders yet."
 msgstr "No work orders yet."
 
-#: maintenance/templates/maintenance/work_orders.html:106
+#: maintenance/templates/maintenance/work_orders.html:94
 #: reports/catalog.py:139
 msgid "Completed at"
 msgstr "Completed at"
 
-#: maintenance/templates/maintenance/work_orders.html:108
+#: maintenance/templates/maintenance/work_orders.html:96
 msgid "Description"
 msgstr "Description"
 
-#: maintenance/templates/maintenance/work_orders.html:115
+#: maintenance/templates/maintenance/work_orders.html:103
 msgid "Change status"
 msgstr "Change status"
 
-#: maintenance/templates/maintenance/work_orders.html:119
+#: maintenance/templates/maintenance/work_orders.html:107
 msgid "Update"
 msgstr "Update"
 
-#: maintenance/templates/maintenance/work_orders.html:124
+#: maintenance/templates/maintenance/work_orders.html:112
 msgid "Back to the list"
 msgstr "Back to the list"
 
@@ -1788,13 +1782,13 @@ msgstr "Readings"
 
 #: monitoring/templates/monitoring/energy.html:19
 #: monitoring/templates/monitoring/monitoring.html:40
-#: monitoring/templates/monitoring/monitoring.html:156 reports/forms.py:18
+#: monitoring/templates/monitoring/monitoring.html:156 reports/forms.py:22
 msgid "From"
 msgstr "From"
 
 #: monitoring/templates/monitoring/energy.html:21
 #: monitoring/templates/monitoring/monitoring.html:44
-#: monitoring/templates/monitoring/monitoring.html:158 reports/forms.py:19
+#: monitoring/templates/monitoring/monitoring.html:158 reports/forms.py:23
 msgid "To"
 msgstr "To"
 
@@ -2018,31 +2012,35 @@ msgstr ""
 msgid "“%(command)s” on %(machine)s was not carried out: %(reason)s."
 msgstr "“%(command)s” on %(machine)s was not carried out: %(reason)s."
 
-#: notifications/forms.py:17
+#: notifications/forms.py:22
 msgid "Send notifications by email"
 msgstr "Send notifications by email"
 
-#: notifications/forms.py:18
+#: notifications/forms.py:23
 msgid "Send notifications by Telegram"
 msgstr "Send notifications by Telegram"
 
-#: notifications/forms.py:19 notifications/models.py:70
+#: notifications/forms.py:24 notifications/models.py:70
 msgid "Telegram chat ID"
 msgstr "Telegram chat ID"
 
-#: notifications/forms.py:29
+#: notifications/forms.py:30
+msgid "Ask the administrator how to get your chat ID. It is a number."
+msgstr "Ask the administrator how to get your chat ID. It is a number."
+
+#: notifications/forms.py:50
 msgid "The chat ID is a number, for example 123456789."
 msgstr "The chat ID is a number, for example 123456789."
 
-#: notifications/forms.py:35
+#: notifications/forms.py:56
 msgid "Add an email address to your account first."
 msgstr "Add an email address to your account first."
 
-#: notifications/forms.py:38
+#: notifications/forms.py:59
 msgid "Enter your chat ID to receive Telegram messages."
 msgstr "Enter your chat ID to receive Telegram messages."
 
-#: notifications/forms.py:40
+#: notifications/forms.py:61
 #: notifications/templates/notifications/notifications.html:85
 msgid "Telegram is not set up on this server yet."
 msgstr "Telegram is not set up on this server yet."
@@ -2188,10 +2186,6 @@ msgstr ""
 msgid "Your account has no email address yet, so email is not available."
 msgstr "Your account has no email address yet, so email is not available."
 
-#: notifications/templates/notifications/notifications.html:105
-msgid "Ask the administrator how to get your chat ID. It is a number."
-msgstr "Ask the administrator how to get your chat ID. It is a number."
-
 #: notifications/views.py:65
 msgid "Your notification settings were saved."
 msgstr "Your notification settings were saved."
@@ -2216,31 +2210,35 @@ msgstr "Work orders"
 msgid "Created"
 msgstr "Created"
 
-#: reports/forms.py:15 reports/templates/reports/reports.html:40
+#: reports/forms.py:19 reports/templates/reports/reports.html:26
 msgid "Report"
 msgstr "Report"
 
-#: reports/forms.py:16 reports/templates/reports/reports.html:42
+#: reports/forms.py:20 reports/templates/reports/reports.html:28
 msgid "Format"
 msgstr "Format"
 
-#: reports/forms.py:17 reports/templates/reports/reports.html:43
+#: reports/forms.py:21 reports/templates/reports/reports.html:29
 msgid "Language"
 msgstr "Language"
 
-#: reports/forms.py:25
+#: reports/forms.py:29
 msgid "Used by the energy report."
 msgstr "Used by the energy report."
 
-#: reports/forms.py:43
+#: reports/forms.py:55
+msgid "Make report"
+msgstr "Make report"
+
+#: reports/forms.py:63
 msgid "Your role cannot request this report."
 msgstr "Your role cannot request this report."
 
-#: reports/forms.py:46
+#: reports/forms.py:66
 msgid "The end date must be on or after the start date."
 msgstr "The end date must be on or after the start date."
 
-#: reports/forms.py:48
+#: reports/forms.py:68
 msgid "The period can be at most one year."
 msgstr "The period can be at most one year."
 
@@ -2305,11 +2303,7 @@ msgstr "REPORTS"
 msgid "Make a report"
 msgstr "Make a report"
 
-#: reports/templates/reports/reports.html:26
-msgid "Make report"
-msgstr "Make report"
-
-#: reports/templates/reports/reports.html:27
+#: reports/templates/reports/reports.html:14
 msgid ""
 "Dates are local time, both days included. Files are kept for a limited time,"
 " then removed."
@@ -2317,27 +2311,27 @@ msgstr ""
 "Dates are local time, both days included. Files are kept for a limited time,"
 " then removed."
 
-#: reports/templates/reports/reports.html:33
+#: reports/templates/reports/reports.html:19
 msgid "Your reports"
 msgstr "Your reports"
 
-#: reports/templates/reports/reports.html:41
+#: reports/templates/reports/reports.html:27
 msgid "Period"
 msgstr "Period"
 
-#: reports/templates/reports/reports.html:45
+#: reports/templates/reports/reports.html:31
 msgid "File"
 msgstr "File"
 
-#: reports/templates/reports/reports.html:59
+#: reports/templates/reports/reports.html:45
 msgid "Download"
 msgstr "Download"
 
-#: reports/templates/reports/reports.html:61
+#: reports/templates/reports/reports.html:47
 msgid "Removed after the retention period."
 msgstr "Removed after the retention period."
 
-#: reports/templates/reports/reports.html:66
+#: reports/templates/reports/reports.html:52
 msgid "No reports yet."
 msgstr "No reports yet."
 
@@ -2357,19 +2351,19 @@ msgstr ""
 msgid "Device simulator"
 msgstr "Device simulator"
 
-#: smec/settings.py:149
+#: smec/settings.py:156
 msgid "Tetun"
 msgstr "Tetun"
 
-#: smec/settings.py:150
+#: smec/settings.py:157
 msgid "Bahasa Indonesia"
 msgstr "Bahasa Indonesia"
 
-#: smec/settings.py:151
+#: smec/settings.py:158
 msgid "English"
 msgstr "English"
 
-#: smec/settings.py:152
+#: smec/settings.py:159
 msgid "Português"
 msgstr "Português"
 
@@ -2377,19 +2371,19 @@ msgstr "Português"
 msgid "Users"
 msgstr "Users"
 
-#: users/forms.py:8
+#: users/forms.py:12
 msgid "Please enter a correct username and password."
 msgstr "Please enter a correct username and password."
 
-#: users/forms.py:9
+#: users/forms.py:13
 msgid "This account is inactive."
 msgstr "This account is inactive."
 
-#: users/forms.py:14
+#: users/forms.py:18
 msgid "Username"
 msgstr "Username"
 
-#: users/forms.py:15
+#: users/forms.py:19
 msgid "Password"
 msgstr "Password"
 

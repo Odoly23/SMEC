@@ -1,7 +1,11 @@
+from crispy_forms.helper import FormHelper
+from crispy_forms.layout import Column, Layout, Row
 from django import forms
+from django.urls import reverse
 from django.utils.translation import gettext, gettext_lazy as _
 
 from iot.models import Device
+from main.forms import save_button
 
 from .models import Command
 from .rules import RESULT_TEXT, check
@@ -20,8 +24,22 @@ class ControlRequestForm(forms.Form):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        for field in self.fields.values():
-            field.widget.attrs["class"] = "form-control"
+        # The request is sent from the control page, so the form posts to the request URL.
+        self.helper = FormHelper()
+        self.helper.form_method = "post"
+        self.helper.form_action = reverse("control:request")
+        self.helper.layout = Layout(
+            Row(
+                Column("device", css_class="form-group col-md-6 mb-0"),
+                Column("command", css_class="form-group col-md-6 mb-0"),
+                css_class="form-row",
+            ),
+            Row(
+                Column("reason", css_class="form-group col-md-12 mb-0"),
+                css_class="form-row",
+            ),
+            save_button(_("Send for approval"), css_class="btn btn-primary"),
+        )
 
     def clean(self):
         cleaned = super().clean()

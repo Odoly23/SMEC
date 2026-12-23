@@ -1,0 +1,21 @@
+# Web server: Django over HTTP and WebSocket (Daphne). Nginx forwards to 127.0.0.1:8000.
+[Unit]
+Description=SMEC web server (Daphne)
+After=network.target redis-server.service
+Wants=redis-server.service
+
+[Service]
+Type=simple
+User=smec
+Group=smec
+WorkingDirectory=/srv/smec
+EnvironmentFile=/srv/smec/.env
+ExecStart=/srv/smec/.venv/bin/daphne -b 127.0.0.1 -p 8000 smec.asgi:application
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

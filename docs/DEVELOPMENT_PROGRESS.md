@@ -31,7 +31,7 @@ Legenda status: `selesai` · `berjalan` · `diblokir` · `belum dimulai`
 | 18 | Pemeliharaan dan simulasi kontrol peralatan yang diotorisasi | berjalan | Perintah kerja pemeliharaan; kontrol simulasi dengan persetujuan orang lain dan izin administrator per perangkat; kontak organisasi di footer; 263 test |
 | 19 | Laporan PDF dan Excel multibahasa | berjalan | Laporan PDF dan Excel untuk energi per mesin, jam tidak biasa, dan perintah kerja; empat bahasa; unduhan dengan pemeriksaan izin; file di luar folder media; pembersihan terjadwal; 282 test |
 | 20 | Keamanan, performa, dan test otomatis | berjalan | Pembatasan peran untuk data aset (sebelumnya terbuka untuk semua pengguna masuk); pembatasan percobaan login; test keamanan untuk semua URL; test performa daftar; cache bersama lewat Redis |
-| 21 | Konfigurasi deployment produksi | belum dimulai | |
+| 21 | Konfigurasi deployment produksi | berjalan | Skrip pemasangan dan pembaruan, unit systemd untuk web, MQTT, dan Modbus, jadwal cron, konfigurasi Nginx, dan test untuk berkas deployment; form memakai crispy-forms |
 | 22 | Dokumentasi lengkap dan verifikasi akhir | belum dimulai | |
 
 Urutan fase mengikuti spesifikasi terbaru dan menggantikan penomoran sebelumnya.
@@ -112,7 +112,17 @@ pengujian browser dilihat langsung (screenshot desktop dan mobile).
   `views.py` tiap aplikasi, `users/urls.py`, `report/api/*.py`, `requirements.txt`, dan tiga
   template yang hilang (atau konfirmasi tidak dipakai).
 
-## Pengerjaan terbaru: keamanan dan performa (Phase 20)
+## Pengerjaan terbaru: deployment produksi (Phase 21)
+
+- **Pemasangan dan pembaruan.** `deploy/scripts/install.sh` memasang semuanya untuk pertama kali dan bisa dijalankan ulang. `deploy/scripts/update.sh` menarik commit terbaru (hanya maju), memasang dependensi, migrasi, mengumpulkan static, lalu me-restart service.
+- **Service.** `smec-web` (Daphne), `smec-mqtt`, dan `smec-modbus` berjalan sebagai user `smec`, dengan `NoNewPrivileges`, `PrivateTmp`, dan `ProtectSystem=full`. User `smec` hanya boleh me-restart ketiga service itu (sudoers).
+- **Jadwal.** `deploy/cron/smec.crontab` berisi tujuh tugas. Semua log ke `/var/log/smec/`. Sebelumnya log ditulis ke `/var/log/`, yang tidak bisa ditulis user `smec`.
+- **Nginx.** `deploy/nginx/smec.conf`. Uji sintaks dengan sertifikat sementara lolos. Batas laju untuk kiriman perangkat dipindah ke level `http`, karena `limit_req_zone` tidak boleh di dalam `server`.
+- **Pemeriksaan.** `systemd-analyze verify` tidak menemukan kesalahan sintaks. `shellcheck` lulus untuk kedua skrip. `main/test_deploy.py` memastikan setiap perintah di unit dan cron ada, dan bahwa `check --deploy` dengan nilai produksi hanya menyisakan dua peringatan HSTS yang disengaja.
+- **Form (crispy-forms).** Semua form memakai `FormHelper` dengan `Layout`, `Row`, dan `Column`, seperti contoh. Paket: `django-crispy-forms` 2.7 dengan paket Bootstrap 4 (`crispy-bootstrap4`). Tombol kirim memakai `main/forms.py`. Label dan kelas tombol mengikuti halaman. Form inline memakai `form_action` agar tetap mengirim ke URL yang sama. Template memanggil `{% crispy form %}` dan tidak lagi merender field satu per satu.
+- **Belum diverifikasi.** Skrip belum dijalankan di server sungguhan. `systemd` dan `nginx` diuji secara statis saja. Redis, MariaDB, dan mosquitto tidak dijalankan di sini.
+
+## Pengerjaan sebelumnya: keamanan dan performa (Phase 20)
 
 - **Celah yang ditemukan dan diperbaiki.** View tambah, ubah, dan hapus untuk mesin, lokasi, gedung, perangkat, dan sensor hanya memeriksa "sudah login". Operator bisa membuat atau mengubah data aset, dan kunci API perangkat bisa dibuat ulang oleh siapa saja yang sudah masuk. Sekarang hanya administrator dan manajer.
 - **Test yang ikut diperbaiki.** Beberapa test memakai akun bernama `manager1` tanpa peran, sehingga default-nya operator. Peran diset ke manajer sesuai namanya (`machines`, `locations`, `iot`).

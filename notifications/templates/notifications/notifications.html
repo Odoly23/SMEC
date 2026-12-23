@@ -1,5 +1,5 @@
 {% extends "main/layout.html" %}
-{% load i18n %}
+{% load i18n crispy_forms_tags %}
 
 {% block content %}
 <ol class="breadcrumb mb-2 mt-1">
@@ -84,29 +84,7 @@
 		{% if not telegram_ready %}
 		<div class="alert alert-info small">{% translate "Telegram is not set up on this server yet." %}</div>
 		{% endif %}
-		<form method="post" action="{% url 'notifications:settings' %}">
-			{% csrf_token %}
-			{% if form.non_field_errors %}
-			<div class="alert alert-danger">{{ form.non_field_errors }}</div>
-			{% endif %}
-			<div class="form-check mb-3">
-				{{ form.email_enabled }}
-				<label class="form-check-label" for="{{ form.email_enabled.id_for_label }}">{{ form.email_enabled.label }}</label>
-				{% for error in form.email_enabled.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
-			</div>
-			<div class="form-check mb-3">
-				{{ form.telegram_enabled }}
-				<label class="form-check-label" for="{{ form.telegram_enabled.id_for_label }}">{{ form.telegram_enabled.label }}</label>
-				{% for error in form.telegram_enabled.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
-			</div>
-			<div class="form-group">
-				<label for="{{ form.telegram_chat_id.id_for_label }}">{{ form.telegram_chat_id.label }}</label>
-				{{ form.telegram_chat_id }}
-				<small class="form-text text-muted">{% translate "Ask the administrator how to get your chat ID. It is a number." %}</small>
-				{% for error in form.telegram_chat_id.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
-			</div>
-			<button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> {% translate "Save" %}</button>
-		</form>
+		{% crispy form %}
 	</div>
 </div>
 {% endif %}

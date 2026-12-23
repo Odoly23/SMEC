@@ -1,5 +1,9 @@
+from crispy_forms.helper import FormHelper
+from crispy_forms.layout import Column, Layout, Row
 from django import forms
 from django.utils.translation import gettext_lazy as _
+
+from main.forms import save_button
 
 from .models import Building, Location
 
@@ -11,12 +15,25 @@ class LocationForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        for name, field in self.fields.items():
-            if isinstance(field.widget, forms.CheckboxInput):
-                field.widget.attrs["class"] = "form-check-input"
-            else:
-                field.widget.attrs["class"] = "form-control"
         self.fields["name"].widget.attrs["autofocus"] = True
+        self.helper = FormHelper()
+        self.helper.form_method = "post"
+        self.helper.layout = Layout(
+            Row(
+                Column("name", css_class="form-group col-md-8 mb-0"),
+                Column("timezone", css_class="form-group col-md-4 mb-0"),
+                css_class="form-row",
+            ),
+            Row(
+                Column("address", css_class="form-group col-md-12 mb-0"),
+                css_class="form-row",
+            ),
+            Row(
+                Column("is_active", css_class="form-group col-md-12 mb-0"),
+                css_class="form-row",
+            ),
+            save_button(),
+        )
 
 
 class BuildingForm(forms.ModelForm):
@@ -29,12 +46,21 @@ class BuildingForm(forms.ModelForm):
         # (location, code) is checked here to show a form error, not a 500.
         self.location = location
         super().__init__(*args, **kwargs)
-        for name, field in self.fields.items():
-            if isinstance(field.widget, forms.CheckboxInput):
-                field.widget.attrs["class"] = "form-check-input"
-            else:
-                field.widget.attrs["class"] = "form-control"
         self.fields["name"].widget.attrs["autofocus"] = True
+        self.helper = FormHelper()
+        self.helper.form_method = "post"
+        self.helper.layout = Layout(
+            Row(
+                Column("name", css_class="form-group col-md-8 mb-0"),
+                Column("code", css_class="form-group col-md-4 mb-0"),
+                css_class="form-row",
+            ),
+            Row(
+                Column("is_active", css_class="form-group col-md-12 mb-0"),
+                css_class="form-row",
+            ),
+            save_button(),
+        )
 
     def clean_code(self):
         code = self.cleaned_data["code"].strip()

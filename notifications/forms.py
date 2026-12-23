@@ -1,8 +1,13 @@
 import re
 
+from crispy_forms.helper import FormHelper
+from crispy_forms.layout import Column, Layout, Row
 from django import forms
 from django.conf import settings
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
+
+from main.forms import save_button
 
 from .models import NotificationPreference
 
@@ -22,6 +27,22 @@ class NotificationPreferenceForm(forms.ModelForm):
     def __init__(self, *args, user, **kwargs):
         super().__init__(*args, **kwargs)
         self.user = user
+        self.fields["telegram_chat_id"].help_text = _("Ask the administrator how to get your chat ID. It is a number.")
+        self.helper = FormHelper()
+        self.helper.form_method = "post"
+        self.helper.form_action = reverse("notifications:settings")
+        self.helper.layout = Layout(
+            Row(
+                Column("email_enabled", css_class="form-group col-md-12 mb-0"),
+                css_class="form-row",
+            ),
+            Row(
+                Column("telegram_enabled", css_class="form-group col-md-6 mb-0"),
+                Column("telegram_chat_id", css_class="form-group col-md-6 mb-0"),
+                css_class="form-row",
+            ),
+            save_button(),
+        )
 
     def clean_telegram_chat_id(self):
         value = (self.cleaned_data.get("telegram_chat_id") or "").strip()

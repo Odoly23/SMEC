@@ -64,6 +64,9 @@ INSTALLED_APPS = [
     "maintenance",
     "control",
     "reports",
+    # Forms: layout with Row/Column and Bootstrap 4 markup (see main/forms.py).
+    "crispy_forms",
+    "crispy_bootstrap4",
     "rest_framework",
     "channels",
 ]
@@ -127,6 +130,10 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
+
+# Crispy forms render every form with Bootstrap 4 markup.
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap4"
+CRISPY_TEMPLATE_PACK = "bootstrap4"
 
 # --- Internationalization ----------------------------------------------------
 

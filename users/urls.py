@@ -1,7 +1,7 @@
 from django.contrib.auth import views as auth_views
 from django.urls import path, reverse_lazy
 
-from .forms import LoginForm
+from .forms import LoginForm, SMECPasswordChangeForm
 from .views import ThrottledLoginView
 
 app_name = "users"
@@ -20,6 +20,7 @@ urlpatterns = [
         "password/change/",
         auth_views.PasswordChangeView.as_view(
             template_name="auth/change_password.html",
+            form_class=SMECPasswordChangeForm,
             success_url=reverse_lazy("users:password_change_done"),
         ),
         name="password_change",

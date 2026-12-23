@@ -1,11 +1,15 @@
 import datetime
 
+from crispy_forms.helper import FormHelper
+from crispy_forms.layout import Column, Layout, Row
 from django import forms
 from django.conf import settings
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from locations.models import Location
+from main.forms import save_button
 
 from .models import FileFormat, ReportType
 from .services import allowed_for
@@ -32,8 +36,24 @@ class ReportRequestForm(forms.Form):
         today = timezone.localdate()
         self.fields["date_from"].initial = today - datetime.timedelta(days=30)
         self.fields["date_to"].initial = today
-        for field in self.fields.values():
-            field.widget.attrs["class"] = "form-control"
+        self.helper = FormHelper()
+        self.helper.form_method = "post"
+        self.helper.form_action = reverse("reports:create")
+        self.helper.layout = Layout(
+            Row(
+                Column("report_type", css_class="form-group col-md-4 mb-0"),
+                Column("location", css_class="form-group col-md-4 mb-0"),
+                Column("file_format", css_class="form-group col-md-2 mb-0"),
+                Column("language", css_class="form-group col-md-2 mb-0"),
+                css_class="form-row",
+            ),
+            Row(
+                Column("date_from", css_class="form-group col-md-3 mb-0"),
+                Column("date_to", css_class="form-group col-md-3 mb-0"),
+                css_class="form-row",
+            ),
+            save_button(_("Make report"), css_class="btn btn-primary"),
+        )
 
     def clean(self):
         cleaned = super().clean()

@@ -1,9 +1,13 @@
 from decimal import Decimal
 
+from crispy_forms.helper import FormHelper
+from crispy_forms.layout import Column, HTML, Layout, Row
 from django import forms
+from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from machines.models import Machine
+from main.forms import save_button
 
 from .models import Device, RegisterType, Sensor
 
@@ -30,14 +34,38 @@ class DeviceForm(forms.ModelForm):
 
     def __init__(self, *args, can_control=False, **kwargs):
         super().__init__(*args, **kwargs)
-        for field in self.fields.values():
-            field.widget.attrs["class"] = "form-control"
         self.fields["serial_number"].widget.attrs["autofocus"] = True
         # Optional in the form: an empty value falls back to the model default, as in clean_unit_id.
         self.fields["unit_id"].required = False
         # Only administrators may allow simulated control; everyone else cannot see or change the flag.
         if not can_control:
             del self.fields["control_allowed"]
+
+        last_row = [Column("machine", css_class="form-group col-md-6 mb-0"), Column("status", css_class="form-group col-md-3 mb-0")]
+        if can_control:
+            last_row.append(Column("control_allowed", css_class="form-group col-md-3 mb-0"))
+        rows = [
+            Row(
+                Column("serial_number", css_class="form-group col-md-6 mb-0"),
+                Column("device_type", css_class="form-group col-md-3 mb-0"),
+                Column("protocol", css_class="form-group col-md-3 mb-0"),
+                css_class="form-row",
+            ),
+            Row(
+                Column("host", css_class="form-group col-md-6 mb-0"),
+                Column("port", css_class="form-group col-md-3 mb-0"),
+                Column("unit_id", css_class="form-group col-md-3 mb-0"),
+                css_class="form-row",
+            ),
+            Row(*last_row, css_class="form-row"),
+        ]
+        if self.instance.pk is None:
+            # The key is shown once, after saving. Tell the user before they save.
+            rows.append(HTML(format_html('<p class="text-muted small">{}</p>',
+                                         _("A device key is created when you save. It is shown only once."))))
+        self.helper = FormHelper()
+        self.helper.form_method = "post"
+        self.helper.layout = Layout(*rows, save_button())
 
     def clean_unit_id(self):
         return self.cleaned_data.get("unit_id") or 1
@@ -58,11 +86,23 @@ class SensorForm(forms.ModelForm):
         # Optional in the form: an empty value falls back to the model default (see clean_data_type, clean_scale).
         self.fields["data_type"].required = False
         self.fields["scale"].required = False
-        for name, field in self.fields.items():
-            if isinstance(field.widget, forms.CheckboxInput):
-                field.widget.attrs["class"] = "form-check-input"
-            else:
-                field.widget.attrs["class"] = "form-control"
+        self.helper = FormHelper()
+        self.helper.form_method = "post"
+        self.helper.layout = Layout(
+            Row(
+                Column("sensor_type", css_class="form-group col-md-4 mb-0"),
+                Column("calibration_offset", css_class="form-group col-md-4 mb-0"),
+                Column("is_active", css_class="form-group col-md-4 mb-0"),
+                css_class="form-row",
+            ),
+            Row(
+                Column("register_address", css_class="form-group col-md-4 mb-0"),
+                Column("data_type", css_class="form-group col-md-4 mb-0"),
+                Column("scale", css_class="form-group col-md-4 mb-0"),
+                css_class="form-row",
+            ),
+            save_button(),
+        )
 
     def clean_data_type(self):
         return self.cleaned_data.get("data_type") or RegisterType.UINT16

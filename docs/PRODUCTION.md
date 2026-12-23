@@ -73,6 +73,37 @@ cd /srv/smec
 
 `collectstatic` menyalin semua file static ke folder `staticfiles/`. Nginx membaca folder itu.
 
+## Pemasangan di server
+
+Setelah `.env` terisi, sertifikat dibuat, dan `smec.example.org` diganti di `deploy/nginx/smec.conf`:
+
+```bash
+sudo /srv/smec/deploy/scripts/install.sh
+```
+
+Skrip ini bisa dijalankan ulang. Isinya:
+
+- membuat user sistem `smec` dan folder log `/var/log/smec/`;
+- menjalankan migrasi dan `collectstatic` sebagai user `smec`;
+- memasang service `smec-web`, `smec-mqtt`, `smec-modbus` dari `deploy/systemd/`;
+- memasang jadwal dari `deploy/cron/smec.crontab` untuk user `smec`;
+- memasang konfigurasi Nginx dari `deploy/nginx/smec.conf`;
+- memberi user `smec` izin me-restart ketiga service itu, tidak yang lain (`/etc/sudoers.d/smec-restart`).
+
+Prasyarat: Redis, Nginx, MariaDB/MySQL, dan mosquitto (jika memakai MQTT) sudah berjalan.
+
+Buat administrator pertama:
+
+```bash
+sudo runuser -u smec -- /srv/smec/.venv/bin/python /srv/smec/manage.py createsuperuser
+```
+
+Periksa:
+
+```bash
+systemctl status smec-web smec-mqtt smec-modbus
+```
+
 ## Menjalankan Daphne dan Redis
 
 Coba secara manual dulu:
@@ -91,97 +122,34 @@ sudo systemctl enable --now redis-server
 
 Di `.env`: `REDIS_URL=redis://127.0.0.1:6379/0`. Redis tidak boleh terbuka ke internet (biarkan `bind 127.0.0.1` di `/etc/redis/redis.conf`).
 
-Agar berjalan otomatis dan hidup lagi setelah server restart, buat service systemd
-`/etc/systemd/system/smec.service`:
-
-```ini
-[Unit]
-Description=SMEC (Daphne)
-After=network.target redis-server.service
-
-[Service]
-WorkingDirectory=/srv/smec
-EnvironmentFile=/srv/smec/.env
-ExecStart=/srv/smec/.venv/bin/daphne -b 127.0.0.1 -p 8000 smec.asgi:application
-Restart=always
-User=www-data
-
-[Install]
-WantedBy=multi-user.target
-```
-
-```bash
-sudo systemctl daemon-reload
-sudo systemctl enable --now smec
-```
+Agar berjalan otomatis dan hidup lagi setelah server restart, pakai service systemd dari `deploy/systemd/smec-web.service`.
+Skrip `deploy/scripts/install.sh` memasangnya (lihat bagian "Pemasangan di server"). Service ini berjalan sebagai user `smec`.
 
 ## Konfigurasi Nginx
 
-Simpan di `/etc/nginx/sites-available/smec` lalu aktifkan dengan symlink ke `sites-enabled`.
+Konfigurasi lengkap ada di `deploy/nginx/smec.conf`. Sebelum memasangnya, ganti `smec.example.org` dan path sertifikat.
+`install.sh` menyalinnya ke `/etc/nginx/sites-available/smec`, mengaktifkannya, dan menjalankan `nginx -t`.
 
-```nginx
-server {
-    listen 80;
-    server_name smec.example.org;
-    return 301 https://$host$request_uri;
-}
+File itu memuat:
 
-server {
-    listen 443 ssl;
-    server_name smec.example.org;
+- redirect HTTP ke HTTPS;
+- `/static/` dan `/media/` dibaca langsung dari folder proyek. Laporan tidak ada di sini; laporan di `private_reports/`;
+- batas laju untuk kiriman perangkat (`/monitoring/api/readings/`), 60 permintaan per menit per alamat;
+- `/ws/` untuk WebSocket (grafik langsung), dengan header `Upgrade`;
+- sisanya diteruskan ke Daphne di `127.0.0.1:8000`.
 
-    ssl_certificate     /etc/letsencrypt/live/smec.example.org/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/smec.example.org/privkey.pem;
-
-    client_max_body_size 2m;   # satu batch pembacaan perangkat (maks 500 item) jauh di bawah ini
-
-    location /static/ {
-        alias /srv/smec/staticfiles/;
-        expires 7d;
-    }
-
-    location /media/ {
-        alias /srv/smec/media/;
-    }
-
-    # Batasi laju kiriman perangkat agar satu perangkat yang salah tidak membebani server.
-    location /monitoring/api/readings/ {
-        limit_req zone=devices burst=20 nodelay;   # zone "devices" didefinisikan di nginx.conf (http {})
-        proxy_pass http://127.0.0.1:8000;
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-
-    # WebSocket for live charts. The Upgrade headers are required, and the timeout is longer than the default.
-    location /ws/ {
-        proxy_pass http://127.0.0.1:8000;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_read_timeout 1h;
-    }
-
-    location / {
-        proxy_pass http://127.0.0.1:8000;
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-}
-```
-
-Sertifikat HTTPS bisa dibuat dengan Let's Encrypt:
+Sertifikat HTTPS dibuat dengan Let's Encrypt. Buat sebelum `install.sh`, karena Nginx tidak bisa dimulai tanpa berkas sertifikat.
+Port 80 harus bebas saat perintah ini dijalankan:
 
 ```bash
-sudo apt install certbot python3-certbot-nginx
-sudo certbot --nginx -d smec.example.org
+sudo apt install certbot
+sudo certbot certonly --standalone -d smec.example.org
 ```
 
+Perpanjangan otomatis sudah diatur oleh paket certbot.
+
 Setelah HTTPS berjalan dan diuji, isi `DJANGO_HSTS_SECONDS` di `.env`, lalu
-`sudo systemctl restart smec`.
+`sudo systemctl restart smec-web`.
 
 ## Cara perangkat mengirim pembacaan
 
@@ -219,7 +187,7 @@ Perangkat yang tidak mengirim data selama 15 menit ditandai offline, dan adminis
 mendapat notifikasi. Jalankan perintah ini setiap 5 menit lewat cron:
 
 ```bash
-*/5 * * * * cd /srv/smec && .venv/bin/python manage.py check_device_status --minutes 15 >> /var/log/smec-status.log 2>&1
+*/5 * * * * cd /srv/smec && .venv/bin/python manage.py check_device_status --minutes 15 >> /var/log/smec/status.log 2>&1
 ```
 
 Pengaturan di `.env` dibaca otomatis, jadi cron tidak perlu variabel tambahan.
@@ -291,23 +259,7 @@ Di `.env` SMEC, isi `MQTT_HOST`, `MQTT_PORT=8883`, `MQTT_USERNAME=smec-ingest`,
 Listener dijalankan sebagai service. Pesan dari perangkat yang tidak dikenal, dikirim ke topik yang salah, atau berisi data
 yang tidak valid dicatat di log dan dilewati. Pesan lain tetap diproses.
 
-`/etc/systemd/system/smec-mqtt.service`:
-
-```ini
-[Unit]
-Description=SMEC MQTT listener
-After=network.target mosquitto.service
-
-[Service]
-WorkingDirectory=/srv/smec
-EnvironmentFile=/srv/smec/.env
-ExecStart=/srv/smec/.venv/bin/python manage.py mqtt_ingest
-Restart=always
-User=www-data
-
-[Install]
-WantedBy=multi-user.target
-```
+Service-nya ada di `deploy/systemd/smec-mqtt.service` dan dipasang oleh `install.sh`.
 
 ### Modbus TCP
 
@@ -320,30 +272,8 @@ Nilai yang disimpan adalah `register × skala + offset kalibrasi`.
 - Perangkat yang tidak bisa dijangkau ditandai offline dan administrator mendapat notifikasi sekali.
   Ketika perangkat kembali, statusnya kembali online otomatis.
 
-Jalankan poller sebagai service, `/etc/systemd/system/smec-modbus.service`:
+Poller berjalan sebagai service dari `deploy/systemd/smec-modbus.service` (interval 10 detik), dipasang oleh `install.sh`.
 
-```ini
-[Unit]
-Description=SMEC Modbus poller
-After=network.target
-
-[Service]
-WorkingDirectory=/srv/smec
-EnvironmentFile=/srv/smec/.env
-ExecStart=/srv/smec/.venv/bin/python manage.py modbus_poll --interval 10
-Restart=always
-User=www-data
-
-[Install]
-WantedBy=multi-user.target
-```
-
-Setelah membuat service:
-
-```bash
-sudo systemctl daemon-reload
-sudo systemctl enable --now smec-mqtt smec-modbus
-```
 
 Modbus TCP tidak punya autentikasi. Jangan biarkan port 502 terbuka ke internet. Letakkan perangkat
 di jaringan lokal atau lewat VPN, lalu batasi akses di firewall ke server SMEC.
@@ -372,9 +302,9 @@ Dua perintah dijalankan terjadwal. Tambahkan ke cron server:
 
 ```bash
 # tiap jam: hitung ulang 2 hari terakhir (aman dijalankan berulang)
-0 * * * * cd /srv/smec && .venv/bin/python manage.py calculate_energy >> /var/log/smec-energy.log 2>&1
+0 * * * * cd /srv/smec && .venv/bin/python manage.py calculate_energy >> /var/log/smec/energy.log 2>&1
 # tiap hari jam 02:30: hitung total lalu hapus pembacaan mentah yang lebih tua dari retensi
-30 2 * * * cd /srv/smec && .venv/bin/python manage.py purge_readings >> /var/log/smec-energy.log 2>&1
+30 2 * * * cd /srv/smec && .venv/bin/python manage.py purge_readings >> /var/log/smec/energy.log 2>&1
 ```
 
 Variabel di `.env`:
@@ -399,9 +329,9 @@ Dua perintah dijalankan terjadwal, setelah `calculate_energy`:
 
 ```bash
 # tiap jam, 5 menit setelah calculate_energy: cari anomali 24 jam terakhir dan kirim notifikasi
-5 * * * * cd /srv/smec && .venv/bin/python manage.py detect_anomalies >> /var/log/smec-ai.log 2>&1
+5 * * * * cd /srv/smec && .venv/bin/python manage.py detect_anomalies >> /var/log/smec/ai.log 2>&1
 # tiap jam: simpan prediksi 24 jam ke depan, dan cetak ketepatan 7 hari terakhir
-10 * * * * cd /srv/smec && .venv/bin/python manage.py forecast_consumption --hours 24 --backtest 7 >> /var/log/smec-ai.log 2>&1
+10 * * * * cd /srv/smec && .venv/bin/python manage.py forecast_consumption --hours 24 --backtest 7 >> /var/log/smec/ai.log 2>&1
 ```
 
 Halaman: `/ai/` (daftar anomali; admin, manajer, dan teknisi dapat mengubah status) dan `/ai/forecast/` (grafik terukur dan prediksi).
@@ -415,7 +345,7 @@ Pesan tidak langsung dikirim saat kejadian terjadi. Pesan masuk antrean dan diki
 `send_notifications`, yang harus berjalan tiap menit. Gunakan `flock` agar dua proses tidak mengirim pesan yang sama:
 
 ```bash
-* * * * * cd /srv/smec && flock -n /var/lock/smec-notify.lock .venv/bin/python manage.py send_notifications >> /var/log/smec-notify.log 2>&1
+* * * * * cd /srv/smec && flock -n /var/lock/smec-notify.lock .venv/bin/python manage.py send_notifications >> /var/log/smec/notify.log 2>&1
 ```
 
 Variabel di `.env`:
@@ -493,7 +423,7 @@ tidak biasa, dan perintah kerja pemeliharaan. Bahasa laporan bisa dipilih: Tetun
 Jalankan sekali sehari, misalnya jam 03:00:
 
 ```bash
-0 3 * * * cd /srv/smec && .venv/bin/python manage.py purge_report_files >> /var/log/smec-reports.log 2>&1
+0 3 * * * cd /srv/smec && .venv/bin/python manage.py purge_report_files >> /var/log/smec/reports.log 2>&1
 ```
 
 Font untuk PDF ada di `reports/fonts/` (DejaVu Sans, lisensi di `LICENSE-DejaVu.txt`). Tidak perlu dipasang di server.
@@ -503,9 +433,9 @@ Font untuk PDF ada di `reports/fonts/` (DejaVu Sans, lisensi di `LICENSE-DejaVu.
 - **Cadangan database.** Gunakan `mysqldump` terjadwal dan simpan di tempat lain. Tabel pembacaan akan
   tumbuh cepat. Pembacaan mentah dihapus setelah `READING_RETENTION_DAYS` hari (lihat bagian
   "Konsumsi energi dan retensi").
-- **Log.** Gunakan `journalctl -u smec` untuk log Daphne, dan `/var/log/nginx/` untuk log Nginx.
-- **Pembaruan kode.** `git pull`, lalu `pip install -r requirements.txt`, `migrate`,
-  `collectstatic`, dan `systemctl restart smec`.
+- **Log.** Gunakan `journalctl -u smec-web` untuk log Daphne, dan `/var/log/nginx/` untuk log Nginx.
+- **Pembaruan kode.** Jalankan `sudo -u smec /srv/smec/deploy/scripts/update.sh`. Skrip ini menarik commit terbaru (hanya maju, tanpa merge),
+  memasang dependensi, migrasi, mengumpulkan file static, menjalankan `check --deploy`, lalu me-restart ketiga service.
 - **Lisensi Highcharts.** Grafik memakai Highcharts 13.1.1, yang gratis untuk penggunaan non-komersial.
   Untuk penggunaan komersial, periksa lisensinya di https://www.highcharts.com/license.
 - **Kunci perangkat** tidak disimpan dalam bentuk asli. Jika lupa, buat kunci baru; kunci lama langsung tidak berlaku.

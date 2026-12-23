@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 15:29+0900\n"
+"POT-Creation-Date: 2026-12-23 15:46+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: tet\n"
@@ -133,8 +133,8 @@ msgid "Forecast"
 msgstr "Previzaun"
 
 #: ai/templates/ai/analysis.html:19 ai/templates/ai/analysis.html:41
-#: control/templates/control/control.html:52
-#: iot/templates/iot/device_detail.html:60
+#: control/templates/control/control.html:39
+#: iot/templates/iot/device_detail.html:62
 #: iot/templates/iot/device_list.html:16 iot/templates/iot/device_list.html:38
 #: locations/templates/locations/location_detail.html:41
 #: locations/templates/locations/location_list.html:26
@@ -144,7 +144,7 @@ msgstr "Previzaun"
 #: maintenance/templates/maintenance/work_orders.html:36
 #: notifications/templates/notifications/notifications.html:28
 #: reports/catalog.py:109 reports/catalog.py:138
-#: reports/templates/reports/reports.html:44
+#: reports/templates/reports/reports.html:30
 msgid "Status"
 msgstr "Estadu"
 
@@ -176,11 +176,11 @@ msgid "Hour"
 msgstr "Oras"
 
 #: ai/templates/ai/analysis.html:36 ai/templates/ai/analysis.html:88
-#: control/templates/control/control.html:48 iot/forms.py:20
+#: control/templates/control/control.html:35 iot/forms.py:24
 #: iot/templates/iot/device_detail.html:25
 #: iot/templates/iot/device_list.html:37
 #: maintenance/templates/maintenance/work_orders.html:34
-#: maintenance/templates/maintenance/work_orders.html:98
+#: maintenance/templates/maintenance/work_orders.html:86
 #: monitoring/templates/monitoring/energy.html:53
 #: monitoring/templates/monitoring/monitoring.html:66 monitoring/views.py:115
 #: reports/catalog.py:82 reports/catalog.py:109 reports/catalog.py:138
@@ -199,12 +199,12 @@ msgstr "Espera (kWh)"
 msgid "Score"
 msgstr "Skor"
 
-#: ai/templates/ai/analysis.html:40 control/forms.py:19
-#: control/templates/control/control.html:50 reports/catalog.py:109
+#: ai/templates/ai/analysis.html:40 control/forms.py:23
+#: control/templates/control/control.html:37 reports/catalog.py:109
 msgid "Reason"
 msgstr "Razaun"
 
-#: ai/templates/ai/analysis.html:42 control/templates/control/control.html:54
+#: ai/templates/ai/analysis.html:42 control/templates/control/control.html:41
 msgid "Decision"
 msgstr "Desizaun"
 
@@ -295,21 +295,25 @@ msgstr "Grafiku la loke. Tenta fali."
 msgid "Simulated control"
 msgstr "Kontrolu simulasaun"
 
-#: control/forms.py:15 control/templates/control/control.html:47
+#: control/forms.py:19 control/templates/control/control.html:34
 #: monitoring/templates/monitoring/monitoring.html:22
 #: monitoring/templates/monitoring/monitoring.html:65 monitoring/views.py:115
 msgid "Device"
 msgstr "Perangkat"
 
-#: control/forms.py:18 control/templates/control/control.html:49
+#: control/forms.py:22 control/templates/control/control.html:36
 msgid "Command"
 msgstr "Komandu"
 
-#: control/forms.py:19
+#: control/forms.py:23
 msgid "Why this command is needed."
 msgstr "Tanba sa komandu ne'e presiza."
 
-#: control/forms.py:34
+#: control/forms.py:41
+msgid "Send for approval"
+msgstr "Haruka ba aprovasaun"
+
+#: control/forms.py:52
 #, python-format
 msgid "This command cannot be requested now: %(reason)s."
 msgstr "Komandu ne'e la bele pede agora: %(reason)s."
@@ -450,11 +454,7 @@ msgstr ""
 msgid "Request a command"
 msgstr "Pede komandu"
 
-#: control/templates/control/control.html:32
-msgid "Send for approval"
-msgstr "Haruka ba aprovasaun"
-
-#: control/templates/control/control.html:33
+#: control/templates/control/control.html:21
 msgid ""
 "Only devices an administrator has allowed are listed. You cannot approve "
 "your own request."
@@ -462,36 +462,36 @@ msgstr ""
 "Perangkat ne'ebé administradór permiti deit mak hatudu. Ita la bele aprova "
 "ita-nia pedidu rasik."
 
-#: control/templates/control/control.html:40
+#: control/templates/control/control.html:27
 msgid "Commands"
 msgstr "Komandu sira"
 
-#: control/templates/control/control.html:46
-#: reports/templates/reports/reports.html:39
+#: control/templates/control/control.html:33
+#: reports/templates/reports/reports.html:25
 msgid "Requested"
 msgstr "Pede ona"
 
-#: control/templates/control/control.html:51
+#: control/templates/control/control.html:38
 msgid "Requested by"
 msgstr "Pede husi"
 
-#: control/templates/control/control.html:53
+#: control/templates/control/control.html:40
 msgid "Result"
 msgstr "Resultadu"
 
-#: control/templates/control/control.html:72
+#: control/templates/control/control.html:59
 msgid "Approve"
 msgstr "Aprova"
 
-#: control/templates/control/control.html:73
+#: control/templates/control/control.html:60
 msgid "Reject"
 msgstr "Rejeita"
 
-#: control/templates/control/control.html:76
+#: control/templates/control/control.html:63
 msgid "Waiting for another approver"
 msgstr "Hein aprovadór seluk"
 
-#: control/templates/control/control.html:83
+#: control/templates/control/control.html:70
 msgid "No commands yet."
 msgstr "Seidauk iha komandu."
 
@@ -526,13 +526,17 @@ msgstr "Hili aprova ka rejeita."
 msgid "IoT devices"
 msgstr "Perangkat IoT"
 
-#: iot/forms.py:21 iot/templates/iot/device_detail.html:30
+#: iot/forms.py:25 iot/templates/iot/device_detail.html:30
 #: iot/templates/iot/device_list.html:48
 #: monitoring/templates/monitoring/monitoring.html:126
 msgid "Not installed yet"
 msgstr "Seidauk instala iha"
 
-#: iot/forms.py:80 iot/models.py:188
+#: iot/forms.py:65
+msgid "A device key is created when you save. It is shown only once."
+msgstr "Kódigu perangkat kria bainhira ita salva. Hatudu de'it dala ida."
+
+#: iot/forms.py:120 iot/models.py:188
 msgid "This device already has a sensor of this type."
 msgstr "Perangkat ne'e iha ona sensor ho tipu ida ne'e."
 
@@ -770,7 +774,7 @@ msgstr ""
 
 #: iot/templates/iot/device_confirm_delete.html:11
 #: iot/templates/iot/device_detail.html:16
-#: iot/templates/iot/device_detail.html:73
+#: iot/templates/iot/device_detail.html:75
 #: iot/templates/iot/sensor_confirm_delete.html:11
 #: locations/templates/locations/building_confirm_delete.html:11
 #: locations/templates/locations/location_confirm_delete.html:11
@@ -782,16 +786,16 @@ msgid "Delete"
 msgstr "Hasai"
 
 #: iot/templates/iot/device_confirm_delete.html:12
-#: iot/templates/iot/device_form.html:30
+#: iot/templates/iot/device_form.html:16
 #: iot/templates/iot/sensor_confirm_delete.html:12
-#: iot/templates/iot/sensor_form.html:35
+#: iot/templates/iot/sensor_form.html:17
 #: locations/templates/locations/building_confirm_delete.html:12
-#: locations/templates/locations/building_form.html:34
+#: locations/templates/locations/building_form.html:17
 #: locations/templates/locations/location_confirm_delete.html:12
-#: locations/templates/locations/location_form.html:27
+#: locations/templates/locations/location_form.html:9
 #: machines/templates/machines/machine_confirm_delete.html:12
-#: machines/templates/machines/machine_form.html:29
-#: maintenance/templates/maintenance/work_orders.html:83
+#: machines/templates/machines/machine_form.html:16
+#: maintenance/templates/maintenance/work_orders.html:72
 msgid "Cancel"
 msgstr "Kansela"
 
@@ -805,14 +809,14 @@ msgid "Breadcrumb"
 msgstr "Dalan navegasaun"
 
 #: iot/templates/iot/device_detail.html:15
-#: iot/templates/iot/device_detail.html:72
+#: iot/templates/iot/device_detail.html:74
 #: iot/templates/iot/device_list.html:53
 #: locations/templates/locations/location_detail.html:17
 #: locations/templates/locations/location_detail.html:52
 #: locations/templates/locations/location_list.html:46
 #: machines/templates/machines/machine_detail.html:15
 #: machines/templates/machines/machine_list.html:62
-#: maintenance/templates/maintenance/work_orders.html:93
+#: maintenance/templates/maintenance/work_orders.html:81
 msgid "Edit"
 msgstr "Edita"
 
@@ -842,37 +846,37 @@ msgstr "Kódigu iha ona"
 msgid "No key"
 msgstr "Seidauk iha kódigu"
 
-#: iot/templates/iot/device_detail.html:39
+#: iot/templates/iot/device_detail.html:40
 msgid "The current key will stop working immediately. Create a new key?"
 msgstr "Kódigu atual sei la servisu iha momentu ne'e. Kria kódigu foun?"
 
-#: iot/templates/iot/device_detail.html:41
+#: iot/templates/iot/device_detail.html:42
 msgid "Create new key"
 msgstr "Kria kódigu foun"
 
-#: iot/templates/iot/device_detail.html:48
+#: iot/templates/iot/device_detail.html:50
 msgid "Sensors"
 msgstr "Sensor sira"
 
-#: iot/templates/iot/device_detail.html:49 iot/views.py:172
+#: iot/templates/iot/device_detail.html:51 iot/views.py:172
 msgid "New sensor"
 msgstr "Sensor foun"
 
-#: iot/templates/iot/device_detail.html:57
+#: iot/templates/iot/device_detail.html:59
 #: monitoring/templates/monitoring/monitoring.html:31
 #: monitoring/templates/monitoring/monitoring.html:67 monitoring/views.py:116
 msgid "Sensor type"
 msgstr "Tipu sensor"
 
-#: iot/templates/iot/device_detail.html:58 monitoring/views.py:116
+#: iot/templates/iot/device_detail.html:60 monitoring/views.py:116
 msgid "Unit"
 msgstr "Unidade"
 
-#: iot/templates/iot/device_detail.html:59
+#: iot/templates/iot/device_detail.html:61
 msgid "Calibration offset"
 msgstr "Ofsete kalibrasaun"
 
-#: iot/templates/iot/device_detail.html:61
+#: iot/templates/iot/device_detail.html:63
 #: iot/templates/iot/device_list.html:40
 #: locations/templates/locations/location_detail.html:42
 #: locations/templates/locations/location_list.html:27
@@ -881,37 +885,23 @@ msgstr "Ofsete kalibrasaun"
 msgid "Actions"
 msgstr "Asaun sira"
 
-#: iot/templates/iot/device_detail.html:70
+#: iot/templates/iot/device_detail.html:72
 #: locations/templates/locations/location_detail.html:14
 #: locations/templates/locations/location_detail.html:50
 #: locations/templates/locations/location_list.html:39
 msgid "Active"
 msgstr "Aktivu"
 
-#: iot/templates/iot/device_detail.html:70
+#: iot/templates/iot/device_detail.html:72
 #: locations/templates/locations/location_detail.html:14
 #: locations/templates/locations/location_detail.html:50
 #: locations/templates/locations/location_list.html:41
 msgid "Inactive"
 msgstr "La aktivu"
 
-#: iot/templates/iot/device_detail.html:81
+#: iot/templates/iot/device_detail.html:83
 msgid "This device has no sensors yet."
 msgstr "Perangkat ne'e seidauk iha sensor."
-
-#: iot/templates/iot/device_form.html:28
-msgid "A device key is created when you save. It is shown only once."
-msgstr "Kódigu perangkat kria bainhira ita salva. Hatudu de'it dala ida."
-
-#: iot/templates/iot/device_form.html:29 iot/templates/iot/sensor_form.html:34
-#: locations/templates/locations/building_form.html:33
-#: locations/templates/locations/location_form.html:26
-#: machines/templates/machines/machine_form.html:28
-#: maintenance/templates/maintenance/work_orders.html:82
-#: notifications/templates/notifications/notifications.html:108
-#: users/templates/auth/change_password.html:16
-msgid "Save"
-msgstr "Salva"
 
 #: iot/templates/iot/device_list.html:7 iot/views.py:93
 msgid "New device"
@@ -1025,7 +1015,7 @@ msgstr "Hasai sensor"
 msgid "Locations"
 msgstr "Lokalizasaun"
 
-#: locations/forms.py:45
+#: locations/forms.py:71
 msgid "A building with this code already exists in this location."
 msgstr "Iha ona prédiu ho kódigu ne'e iha lokalizasaun ne'e."
 
@@ -1189,17 +1179,17 @@ msgstr "Prédiu “%(name)s” hasai ona."
 msgid "Machines"
 msgstr "Mesin"
 
-#: machines/forms.py:21 machines/templates/machines/machine_detail.html:23
+#: machines/forms.py:24 machines/templates/machines/machine_detail.html:23
 #: machines/templates/machines/machine_list.html:45
 #: monitoring/templates/monitoring/energy.html:54 reports/catalog.py:82
 msgid "Building"
 msgstr "Prédiu"
 
-#: machines/forms.py:26 machines/templates/machines/machine_detail.html:31
+#: machines/forms.py:29 machines/templates/machines/machine_detail.html:31
 msgid "Responsible technicians"
 msgstr "Teknisiu responsável"
 
-#: machines/forms.py:27
+#: machines/forms.py:30
 msgid "Only users with the technician role are listed."
 msgstr "Lista ne'e mostra de'it user ho papél teknisiu."
 
@@ -1295,7 +1285,7 @@ msgstr "Ita hakarak hasai mesin “%(name)s” ka? Ida ne'e la bele fila fali."
 #: machines/templates/machines/machine_list.html:16
 #: machines/templates/machines/machine_list.html:45
 #: monitoring/templates/monitoring/energy.html:55 monitoring/views.py:115
-#: reports/catalog.py:82 reports/forms.py:23
+#: reports/catalog.py:82 reports/forms.py:27
 msgid "Location"
 msgstr "Lokalizasaun"
 
@@ -1325,7 +1315,7 @@ msgid "Search by machine name"
 msgstr "Buka liu-husi naran mesin"
 
 #: machines/templates/machines/machine_list.html:18 reports/catalog.py:60
-#: reports/forms.py:24
+#: reports/forms.py:28
 msgid "All locations"
 msgstr "Lokalizasaun hotu"
 
@@ -1366,6 +1356,10 @@ msgstr "Mesin “%(name)s” hasai ona."
 msgid "Main"
 msgstr "Prinsipál"
 
+#: main/forms.py:9
+msgid "Save"
+msgstr "Salva"
+
 #: main/templates/home/403.html:5
 msgid "You do not have permission to view this page."
 msgstr "Ita la iha permisaun atu haree pájina ne'e."
@@ -1402,7 +1396,7 @@ msgid "SMEC logo"
 msgstr "Logu SMEC"
 
 #: main/templates/home/home.html:21 main/templates/main/navbar.html:70
-#: users/templates/auth/login.html:6 users/templates/auth/login.html:27
+#: users/forms.py:28 users/templates/auth/login.html:6
 msgid "Log in"
 msgstr "Tama sistema"
 
@@ -1502,9 +1496,9 @@ msgstr "Sai sistema"
 msgid "Unsupported language."
 msgstr "Lian ne'e la sustenta."
 
-#: maintenance/forms.py:18
+#: maintenance/forms.py:21
 #: maintenance/templates/maintenance/work_orders.html:37
-#: maintenance/templates/maintenance/work_orders.html:102
+#: maintenance/templates/maintenance/work_orders.html:90
 #: reports/catalog.py:138 users/models.py:9
 msgid "Technician"
 msgstr "Teknisiu"
@@ -1592,19 +1586,19 @@ msgid "Title"
 msgstr "Títulu"
 
 #: maintenance/templates/maintenance/work_orders.html:35
-#: maintenance/templates/maintenance/work_orders.html:100
+#: maintenance/templates/maintenance/work_orders.html:88
 #: reports/catalog.py:138
 msgid "Priority"
 msgstr "Prioridade"
 
 #: maintenance/templates/maintenance/work_orders.html:38
-#: maintenance/templates/maintenance/work_orders.html:104
+#: maintenance/templates/maintenance/work_orders.html:92
 #: reports/catalog.py:139
 msgid "Scheduled for"
 msgstr "Planeadu ba"
 
 #: maintenance/templates/maintenance/work_orders.html:47
-#: maintenance/templates/maintenance/work_orders.html:91
+#: maintenance/templates/maintenance/work_orders.html:79
 #: reports/catalog.py:141
 msgid "Overdue"
 msgstr "Atrasadu"
@@ -1613,24 +1607,24 @@ msgstr "Atrasadu"
 msgid "No work orders yet."
 msgstr "Seidauk iha ordem serbisu."
 
-#: maintenance/templates/maintenance/work_orders.html:106
+#: maintenance/templates/maintenance/work_orders.html:94
 #: reports/catalog.py:139
 msgid "Completed at"
 msgstr "Remata iha"
 
-#: maintenance/templates/maintenance/work_orders.html:108
+#: maintenance/templates/maintenance/work_orders.html:96
 msgid "Description"
 msgstr "Deskrisaun"
 
-#: maintenance/templates/maintenance/work_orders.html:115
+#: maintenance/templates/maintenance/work_orders.html:103
 msgid "Change status"
 msgstr "Troka estadu"
 
-#: maintenance/templates/maintenance/work_orders.html:119
+#: maintenance/templates/maintenance/work_orders.html:107
 msgid "Update"
 msgstr "Atualiza"
 
-#: maintenance/templates/maintenance/work_orders.html:124
+#: maintenance/templates/maintenance/work_orders.html:112
 msgid "Back to the list"
 msgstr "Fila ba lista"
 
@@ -1781,13 +1775,13 @@ msgstr "Leitura"
 
 #: monitoring/templates/monitoring/energy.html:19
 #: monitoring/templates/monitoring/monitoring.html:40
-#: monitoring/templates/monitoring/monitoring.html:156 reports/forms.py:18
+#: monitoring/templates/monitoring/monitoring.html:156 reports/forms.py:22
 msgid "From"
 msgstr "Husi"
 
 #: monitoring/templates/monitoring/energy.html:21
 #: monitoring/templates/monitoring/monitoring.html:44
-#: monitoring/templates/monitoring/monitoring.html:158 reports/forms.py:19
+#: monitoring/templates/monitoring/monitoring.html:158 reports/forms.py:23
 msgid "To"
 msgstr "Ba"
 
@@ -2012,31 +2006,36 @@ msgstr ""
 msgid "“%(command)s” on %(machine)s was not carried out: %(reason)s."
 msgstr "“%(command)s” iha %(machine)s la halo: %(reason)s."
 
-#: notifications/forms.py:17
+#: notifications/forms.py:22
 msgid "Send notifications by email"
 msgstr "Haruka notifikasaun liu-husi email"
 
-#: notifications/forms.py:18
+#: notifications/forms.py:23
 msgid "Send notifications by Telegram"
 msgstr "Haruka notifikasaun liu-husi Telegram"
 
-#: notifications/forms.py:19 notifications/models.py:70
+#: notifications/forms.py:24 notifications/models.py:70
 msgid "Telegram chat ID"
 msgstr "ID chat Telegram"
 
-#: notifications/forms.py:29
+#: notifications/forms.py:30
+msgid "Ask the administrator how to get your chat ID. It is a number."
+msgstr ""
+"Husu administradór kona-ba oinsá atu hetan ita-nia ID chat. Ida ne'e numeru."
+
+#: notifications/forms.py:50
 msgid "The chat ID is a number, for example 123456789."
 msgstr "ID chat ne'e numeru, ezemplu 123456789."
 
-#: notifications/forms.py:35
+#: notifications/forms.py:56
 msgid "Add an email address to your account first."
 msgstr "Aumenta endereçu email ba ita-nia konta uluk."
 
-#: notifications/forms.py:38
+#: notifications/forms.py:59
 msgid "Enter your chat ID to receive Telegram messages."
 msgstr "Hatama ita-nia ID chat atu simu mensajen Telegram."
 
-#: notifications/forms.py:40
+#: notifications/forms.py:61
 #: notifications/templates/notifications/notifications.html:85
 msgid "Telegram is not set up on this server yet."
 msgstr "Telegram seidauk prepara iha servidor ne'e."
@@ -2182,11 +2181,6 @@ msgstr ""
 msgid "Your account has no email address yet, so email is not available."
 msgstr "Konta ita-nia seidauk iha endereçu email, entaun email la disponivel."
 
-#: notifications/templates/notifications/notifications.html:105
-msgid "Ask the administrator how to get your chat ID. It is a number."
-msgstr ""
-"Husu administradór kona-ba oinsá atu hetan ita-nia ID chat. Ida ne'e numeru."
-
 #: notifications/views.py:65
 msgid "Your notification settings were saved."
 msgstr "Konfigurasaun notifikasaun ita-nian salva ona."
@@ -2211,31 +2205,35 @@ msgstr "Ordem serbisu"
 msgid "Created"
 msgstr "Kria iha"
 
-#: reports/forms.py:15 reports/templates/reports/reports.html:40
+#: reports/forms.py:19 reports/templates/reports/reports.html:26
 msgid "Report"
 msgstr "Relatóriu"
 
-#: reports/forms.py:16 reports/templates/reports/reports.html:42
+#: reports/forms.py:20 reports/templates/reports/reports.html:28
 msgid "Format"
 msgstr "Formatu"
 
-#: reports/forms.py:17 reports/templates/reports/reports.html:43
+#: reports/forms.py:21 reports/templates/reports/reports.html:29
 msgid "Language"
 msgstr "Lian"
 
-#: reports/forms.py:25
+#: reports/forms.py:29
 msgid "Used by the energy report."
 msgstr "Uza ba relatóriu enerjia."
 
-#: reports/forms.py:43
+#: reports/forms.py:55
+msgid "Make report"
+msgstr "Halo relatóriu"
+
+#: reports/forms.py:63
 msgid "Your role cannot request this report."
 msgstr "Ita-nia papél la bele pede relatóriu ne'e."
 
-#: reports/forms.py:46
+#: reports/forms.py:66
 msgid "The end date must be on or after the start date."
 msgstr "Data remata tenke iha ka depois de data hahu."
 
-#: reports/forms.py:48
+#: reports/forms.py:68
 msgid "The period can be at most one year."
 msgstr "Períodu maksimu tinan ida deit."
 
@@ -2300,11 +2298,7 @@ msgstr "RELATÓRIU"
 msgid "Make a report"
 msgstr "Halo relatóriu"
 
-#: reports/templates/reports/reports.html:26
-msgid "Make report"
-msgstr "Halo relatóriu"
-
-#: reports/templates/reports/reports.html:27
+#: reports/templates/reports/reports.html:14
 msgid ""
 "Dates are local time, both days included. Files are kept for a limited time,"
 " then removed."
@@ -2312,27 +2306,27 @@ msgstr ""
 "Data hanesan oras lokal, loron rua inklui. Ficheiru manten ba tempu "
 "limitadu, depois hamoos."
 
-#: reports/templates/reports/reports.html:33
+#: reports/templates/reports/reports.html:19
 msgid "Your reports"
 msgstr "Relatóriu ita-nian"
 
-#: reports/templates/reports/reports.html:41
+#: reports/templates/reports/reports.html:27
 msgid "Period"
 msgstr "Períodu"
 
-#: reports/templates/reports/reports.html:45
+#: reports/templates/reports/reports.html:31
 msgid "File"
 msgstr "Ficheiru"
 
-#: reports/templates/reports/reports.html:59
+#: reports/templates/reports/reports.html:45
 msgid "Download"
 msgstr "Hasai"
 
-#: reports/templates/reports/reports.html:61
+#: reports/templates/reports/reports.html:47
 msgid "Removed after the retention period."
 msgstr "Hamoos depois períodu retensaun."
 
-#: reports/templates/reports/reports.html:66
+#: reports/templates/reports/reports.html:52
 msgid "No reports yet."
 msgstr "Seidauk iha relatóriu."
 
@@ -2351,19 +2345,19 @@ msgstr ""
 msgid "Device simulator"
 msgstr "Simulador perangkat"
 
-#: smec/settings.py:149
+#: smec/settings.py:156
 msgid "Tetun"
 msgstr "Tetun"
 
-#: smec/settings.py:150
+#: smec/settings.py:157
 msgid "Bahasa Indonesia"
 msgstr "Bahasa Indonesia"
 
-#: smec/settings.py:151
+#: smec/settings.py:158
 msgid "English"
 msgstr "Ingles"
 
-#: smec/settings.py:152
+#: smec/settings.py:159
 msgid "Português"
 msgstr "Português"
 
@@ -2371,19 +2365,19 @@ msgstr "Português"
 msgid "Users"
 msgstr "Uza-na'in"
 
-#: users/forms.py:8
+#: users/forms.py:12
 msgid "Please enter a correct username and password."
 msgstr "Favor hatama uza-na'in no pasaword ne'ebé loos."
 
-#: users/forms.py:9
+#: users/forms.py:13
 msgid "This account is inactive."
 msgstr "Kontas ne'e la aktivu."
 
-#: users/forms.py:14
+#: users/forms.py:18
 msgid "Username"
 msgstr "Uza-na'in"
 
-#: users/forms.py:15
+#: users/forms.py:19
 msgid "Password"
 msgstr "Pasaword"
 
@@ -2419,7 +2413,6 @@ msgstr "uza-na'in sira"
 msgid "Your password was changed."
 msgstr "Pasaword ita-nia troka ona."
 
-#. REVIEW: draft Tetun, pending native review
 #: users/views.py:15
 msgid "Too many failed sign-in attempts. Try again in 15 minutes."
 msgstr "Tentativa login falla barak liu. Koko fali oras 15 nia laran."

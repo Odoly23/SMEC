@@ -13,3 +13,6 @@ redis>=5,<6
 # Reports (Phase 19): Excel and PDF
 openpyxl>=3.1,<4
 reportlab>=4.2,<6
+# Forms (crispy-forms with the Bootstrap 4 pack)
+django-crispy-forms>=2.3,<3
+crispy-bootstrap4>=2025.6,<2026
