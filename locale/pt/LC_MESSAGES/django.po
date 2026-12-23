@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:47+0900\n"
+"POT-Creation-Date: 2026-12-23 13:54+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: pt\n"
@@ -16,10 +16,12 @@ msgstr ""
 msgid "Locations"
 msgstr "Localizações"
 
+msgid "A building with this code already exists in this location."
+msgstr "Já existe um edifício com este código nesta localização."
+
 msgid "Enter a valid time zone, for example Asia/Dili."
 msgstr "Introduza um fuso horário válido, por exemplo Asia/Dili."
 
-#| msgid "Username"
 msgid "name"
 msgstr "nome"
 
@@ -136,7 +138,6 @@ msgstr "Limpar"
 msgid "View"
 msgstr "Ver"
 
-#| msgid "Main navigation"
 msgid "Pagination"
 msgstr "Paginação"
 
@@ -189,6 +190,156 @@ msgstr ""
 #, python-format
 msgid "Building “%(name)s” was deleted."
 msgstr "Edifício “%(name)s” eliminado."
+
+msgid "Machines"
+msgstr "Máquinas"
+
+msgid "Building"
+msgstr "Edifício"
+
+msgid "Responsible technicians"
+msgstr "Técnicos responsáveis"
+
+msgid "Only users with the technician role are listed."
+msgstr "São listados apenas utilizadores com o papel de técnico."
+
+msgid "Generator"
+msgstr "Gerador"
+
+msgid "Pump"
+msgstr "Bomba"
+
+msgid "Compressor"
+msgstr "Compressor"
+
+msgid "Air conditioning / HVAC"
+msgstr "Ar condicionado / AVAC"
+
+msgid "Motor"
+msgstr "Motor"
+
+msgid "Lighting"
+msgstr "Iluminação"
+
+msgid "Other"
+msgstr "Outro"
+
+msgid "Running"
+msgstr "Em funcionamento"
+
+msgid "Idle"
+msgstr "Em espera"
+
+msgid "Stopped"
+msgstr "Parado"
+
+msgid "Under maintenance"
+msgstr "Em manutenção"
+
+msgid "Fault"
+msgstr "Avaria"
+
+msgid "machine type"
+msgstr "tipo de máquina"
+
+msgid "rated power (kW)"
+msgstr "potência nominal (kW)"
+
+msgid "Installed power of the machine."
+msgstr "Potência instalada da máquina."
+
+msgid "status"
+msgstr "estado"
+
+msgid "Set manually for now. Live status comes from IoT devices later."
+msgstr ""
+"Definido manualmente por agora. O estado em tempo real virá dos dispositivos"
+" IoT."
+
+msgid "installed on"
+msgstr "instalado em"
+
+msgid "responsible technicians"
+msgstr "técnicos responsáveis"
+
+msgid "machine"
+msgstr "máquina"
+
+msgid "machines"
+msgstr "máquinas"
+
+msgid "A machine with this name already exists in this building."
+msgstr "Já existe uma máquina com este nome neste edifício."
+
+msgid "Delete machine"
+msgstr "Eliminar máquina"
+
+#, python-format
+msgid ""
+"Are you sure you want to delete the machine “%(name)s”? This cannot be "
+"undone."
+msgstr ""
+"Tem a certeza de que pretende eliminar a máquina “%(name)s”? Esta ação não "
+"pode ser revertida."
+
+msgid "Location"
+msgstr "Localização"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Rated power"
+msgstr "Potência nominal"
+
+msgid "Installed on"
+msgstr "Instalado em"
+
+msgid "None assigned."
+msgstr "Nenhum atribuído."
+
+msgid "New machine"
+msgstr "Nova máquina"
+
+msgid "Search by machine name"
+msgstr "Pesquisar por nome da máquina"
+
+msgid "All locations"
+msgstr "Todas as localizações"
+
+msgid "All statuses"
+msgstr "Todos os estados"
+
+msgid "Filter"
+msgstr "Filtrar"
+
+msgid "Clear filters"
+msgstr "Limpar filtros"
+
+msgid "Power (kW)"
+msgstr "Potência (kW)"
+
+msgid "No machines match your filters."
+msgstr "Nenhuma máquina corresponde aos filtros."
+
+msgid "No machines yet. Create the first one."
+msgstr "Ainda não há máquinas. Crie a primeira."
+
+msgid "Machine created successfully."
+msgstr "Máquina criada com sucesso."
+
+msgid "Machine updated successfully."
+msgstr "Máquina atualizada com sucesso."
+
+msgid "Edit machine"
+msgstr "Editar máquina"
+
+msgid "This machine cannot be deleted because other records still use it."
+msgstr ""
+"Esta máquina não pode ser eliminada porque outros registos ainda a utilizam."
+
+#, python-format
+msgid "Machine “%(name)s” was deleted."
+msgstr "Máquina “%(name)s” eliminada."
 
 msgid "Main"
 msgstr "Principal"
@@ -313,6 +464,3 @@ msgstr "utilizadores"
 
 msgid "Your password was changed."
 msgstr "A sua palavra-passe foi alterada."
-
-msgid "A building with this code already exists in this location."
-msgstr "Já existe um edifício com este código nesta localização."

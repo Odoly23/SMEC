@@ -8,6 +8,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("users/", include(("users.urls", "users"), namespace="users")),
     path("locations/", include(("locations.urls", "locations"), namespace="locations")),
+    path("machines/", include(("machines.urls", "machines"), namespace="machines")),
     path("jsi18n/", JavaScriptCatalog.as_view(packages=["main"]), name="javascript-catalog"),
     path("", include(("main.urls", "main"), namespace="main")),
 ]

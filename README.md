@@ -2,9 +2,9 @@
 
 Django project for monitoring and controlling electricity consumption.
 
-> **Status:** foundation and locations. Django configuration, MySQL, four-language setup
+> **Status:** foundation, locations, and machines. Django configuration, MySQL, four-language setup
 > (Tetun default), language switcher, Bootstrap 4 layout based on the owner's template,
-> login, and locations/buildings. Other energy modules are not built yet. See `docs/DEVELOPMENT_PROGRESS.md`.
+> login, locations/buildings, and machines. Other energy modules are not built yet. See `docs/DEVELOPMENT_PROGRESS.md`.
 
 ## Project structure
 
@@ -13,6 +13,7 @@ smec/          project settings and root URLs
 users/         custom user (role, preferred language), login, password change
 main/          layout, navbar, home, error pages, language switcher, middleware
 locations/     locations and buildings (CRUD, search, validation)
+machines/      machines per building: type, power, status, technicians
   templates/main/   layout.html, navbar.html, language_switcher.html
   templates/home/   home.html, 403.html, 404.html, 500.html
   static/main/      Bootstrap 4, jQuery, Font Awesome 4, logo, main.css, app.js

@@ -19,7 +19,7 @@ Legenda status: `selesai` · `berjalan` · `diblokir` · `belum dimulai`
 | 6 | REST API dengan autentikasi JWT | belum dimulai | |
 | 7 | Dashboard Bootstrap 4 multibahasa | berjalan | Layout dari template pemilik, navbar, beranda, halaman error; widget belum ada |
 | 8 | Lokasi, gedung, dan ruang | berjalan | Model `Location` dan `Building` dengan CRUD, pencarian, validasi zona waktu dan kode gedung unik per lokasi, 47 test |
-| 9 | Manajemen mesin | belum dimulai | |
+| 9 | Manajemen mesin | berjalan | Model `Machine` (tipe, daya, status, teknisi penanggung jawab) dengan CRUD, filter lokasi dan status, pencarian, dan perlindungan hapus gedung; status masih diatur manual |
 | 10 | Manajemen perangkat IoT dan sensor | belum dimulai | |
 | 11 | API monitoring konsumsi listrik | belum dimulai | |
 | 12 | Simulator perangkat keras | belum dimulai | |
@@ -112,7 +112,14 @@ pengujian browser dilihat langsung (screenshot desktop dan mobile).
   `views.py` tiap aplikasi, `users/urls.py`, `report/api/*.py`, `requirements.txt`, dan tiga
   template yang hilang (atau konfirmasi tidak dipakai).
 
-## Pengerjaan terbaru: modul lokasi (Phase 8)
+## Pengerjaan terbaru: modul mesin (Phase 9)
+
+- Aplikasi `machines`: `Machine` terikat ke gedung (`PROTECT`), nama unik per gedung, daya > 0, status (running, idle, stopped, maintenance, fault), tanggal pasang, dan teknisi penanggung jawab (hanya peran teknisi).
+- Gedung yang masih punya mesin tidak bisa dihapus, dengan pesan error.
+- Status diatur manual; data langsung dari IoT akan masuk di Phase 10 dan 14.
+- Verifikasi: 65 test lulus; uji browser daftar dan form mesin dengan data contoh.
+
+## Pengerjaan sebelumnya: modul lokasi (Phase 8)
 
 - Aplikasi `locations`: `Location` (nama, alamat, zona waktu IANA, status) dan `Building` (kode unik per lokasi, nama, status).
 - Halaman daftar dengan pencarian dan pagination, detail lokasi dengan daftar gedung, form tambah dan ubah, konfirmasi hapus.

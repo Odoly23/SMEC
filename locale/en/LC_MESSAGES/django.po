@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:47+0900\n"
+"POT-Creation-Date: 2026-12-23 13:54+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: en\n"
@@ -16,10 +16,12 @@ msgstr ""
 msgid "Locations"
 msgstr "Locations"
 
+msgid "A building with this code already exists in this location."
+msgstr "A building with this code already exists in this location."
+
 msgid "Enter a valid time zone, for example Asia/Dili."
 msgstr "Enter a valid time zone, for example Asia/Dili."
 
-#| msgid "Username"
 msgid "name"
 msgstr "name"
 
@@ -134,7 +136,6 @@ msgstr "Clear"
 msgid "View"
 msgstr "View"
 
-#| msgid "Main navigation"
 msgid "Pagination"
 msgstr "Pagination"
 
@@ -185,6 +186,188 @@ msgstr "This building cannot be deleted because other records still use it."
 #, python-format
 msgid "Building “%(name)s” was deleted."
 msgstr "Building “%(name)s” was deleted."
+
+msgid "Machines"
+msgstr "Machines"
+
+#, fuzzy
+#| msgid "Buildings"
+msgid "Building"
+msgstr "Buildings"
+
+msgid "Responsible technicians"
+msgstr "Responsible technicians"
+
+msgid "Only users with the technician role are listed."
+msgstr "Only users with the technician role are listed."
+
+#, fuzzy
+#| msgid "Operator"
+msgid "Generator"
+msgstr "Operator"
+
+msgid "Pump"
+msgstr "Pump"
+
+msgid "Compressor"
+msgstr "Compressor"
+
+msgid "Air conditioning / HVAC"
+msgstr "Air conditioning / HVAC"
+
+msgid "Motor"
+msgstr "Motor"
+
+msgid "Lighting"
+msgstr "Lighting"
+
+msgid "Other"
+msgstr "Other"
+
+msgid "Running"
+msgstr "Running"
+
+msgid "Idle"
+msgstr "Idle"
+
+msgid "Stopped"
+msgstr "Stopped"
+
+msgid "Under maintenance"
+msgstr "Under maintenance"
+
+msgid "Fault"
+msgstr "Fault"
+
+msgid "machine type"
+msgstr "machine type"
+
+msgid "rated power (kW)"
+msgstr "rated power (kW)"
+
+msgid "Installed power of the machine."
+msgstr "Installed power of the machine."
+
+#, fuzzy
+#| msgid "Status"
+msgid "status"
+msgstr "Status"
+
+msgid "Set manually for now. Live status comes from IoT devices later."
+msgstr "Set manually for now. Live status comes from IoT devices later."
+
+msgid "installed on"
+msgstr "installed on"
+
+msgid "responsible technicians"
+msgstr "responsible technicians"
+
+msgid "machine"
+msgstr "machine"
+
+msgid "machines"
+msgstr "machines"
+
+#, fuzzy
+#| msgid "A building with this code already exists in this location."
+msgid "A machine with this name already exists in this building."
+msgstr "A building with this code already exists in this location."
+
+#, fuzzy
+#| msgid "Delete location"
+msgid "Delete machine"
+msgstr "Delete location"
+
+#, fuzzy, python-format
+#| msgid ""
+#| "Are you sure you want to delete the building “%(name)s”? This cannot be "
+#| "undone."
+msgid ""
+"Are you sure you want to delete the machine “%(name)s”? This cannot be "
+"undone."
+msgstr ""
+"Are you sure you want to delete the building “%(name)s”? This cannot be "
+"undone."
+
+#, fuzzy
+#| msgid "Locations"
+msgid "Location"
+msgstr "Locations"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Rated power"
+msgstr "Rated power"
+
+msgid "Installed on"
+msgstr "Installed on"
+
+msgid "None assigned."
+msgstr "None assigned."
+
+#, fuzzy
+#| msgid "New location"
+msgid "New machine"
+msgstr "New location"
+
+#, fuzzy
+#| msgid "Search by name or address"
+msgid "Search by machine name"
+msgstr "Search by name or address"
+
+#, fuzzy
+#| msgid "locations"
+msgid "All locations"
+msgstr "locations"
+
+msgid "All statuses"
+msgstr "All statuses"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Clear filters"
+msgstr "Clear filters"
+
+msgid "Power (kW)"
+msgstr "Power (kW)"
+
+#, fuzzy
+#| msgid "No locations match your search."
+msgid "No machines match your filters."
+msgstr "No locations match your search."
+
+#, fuzzy
+#| msgid "No locations yet. Create the first one."
+msgid "No machines yet. Create the first one."
+msgstr "No locations yet. Create the first one."
+
+#, fuzzy
+#| msgid "Location created successfully."
+msgid "Machine created successfully."
+msgstr "Location created successfully."
+
+#, fuzzy
+#| msgid "Location updated successfully."
+msgid "Machine updated successfully."
+msgstr "Location updated successfully."
+
+#, fuzzy
+#| msgid "Edit location"
+msgid "Edit machine"
+msgstr "Edit location"
+
+#, fuzzy
+#| msgid ""
+#| "This building cannot be deleted because other records still use it."
+msgid "This machine cannot be deleted because other records still use it."
+msgstr "This building cannot be deleted because other records still use it."
+
+#, fuzzy, python-format
+#| msgid "Location “%(name)s” was deleted."
+msgid "Machine “%(name)s” was deleted."
+msgstr "Location “%(name)s” was deleted."
 
 msgid "Main"
 msgstr "Main"
@@ -309,6 +492,3 @@ msgstr "users"
 
 msgid "Your password was changed."
 msgstr "Your password was changed."
-
-msgid "A building with this code already exists in this location."
-msgstr "A building with this code already exists in this location."

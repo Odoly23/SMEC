@@ -1,0 +1,36 @@
+{% extends "main/layout.html" %}
+{% load i18n %}
+
+{% block content %}
+<nav aria-label="{% translate 'Breadcrumb' %}">
+	<ol class="breadcrumb bg-transparent px-0">
+		<li class="breadcrumb-item"><a href="{% url 'machines:list' %}">{% translate "Machines" %}</a></li>
+		<li class="breadcrumb-item active" aria-current="page">{{ object.name }}</li>
+	</ol>
+</nav>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+	<h3 class="mb-2">{{ object.name }} <span class="align-middle">{% include "machines/_status_badge.html" with status=object.status label=object.get_status_display %}</span></h3>
+	<div class="mb-2">
+		<a class="btn btn-outline-primary" href="{% url 'machines:update' object.pk %}"><i class="fa fa-pencil"></i> {% translate "Edit" %}</a>
+		<a class="btn btn-outline-danger" href="{% url 'machines:delete' object.pk %}"><i class="fa fa-trash"></i> {% translate "Delete" %}</a>
+	</div>
+</div>
+
+<dl class="row">
+	<dt class="col-sm-3">{% translate "Location" %}</dt>
+	<dd class="col-sm-9"><a href="{{ object.location.get_absolute_url }}">{{ object.location.name }}</a></dd>
+	<dt class="col-sm-3">{% translate "Building" %}</dt>
+	<dd class="col-sm-9">{{ object.building.code }} · {{ object.building.name }}</dd>
+	<dt class="col-sm-3">{% translate "Type" %}</dt>
+	<dd class="col-sm-9">{{ object.get_machine_type_display }}</dd>
+	<dt class="col-sm-3">{% translate "Rated power" %}</dt>
+	<dd class="col-sm-9">{{ object.rated_power_kw }} kW</dd>
+	<dt class="col-sm-3">{% translate "Installed on" %}</dt>
+	<dd class="col-sm-9">{{ object.installed_at|date:"d M Y"|default:"—" }}</dd>
+	<dt class="col-sm-3">{% translate "Responsible technicians" %}</dt>
+	<dd class="col-sm-9">
+		{% for tech in object.technicians.all %}{{ tech.get_full_name|default:tech.username }}{% if not forloop.last %}, {% endif %}{% empty %}{% translate "None assigned." %}{% endfor %}
+	</dd>
+</dl>
+{% endblock %}

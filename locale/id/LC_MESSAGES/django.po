@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:47+0900\n"
+"POT-Creation-Date: 2026-12-23 13:54+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: id\n"
@@ -16,10 +16,12 @@ msgstr ""
 msgid "Locations"
 msgstr "Lokasi"
 
+msgid "A building with this code already exists in this location."
+msgstr "Sudah ada gedung dengan kode ini di lokasi ini."
+
 msgid "Enter a valid time zone, for example Asia/Dili."
 msgstr "Masukkan zona waktu yang valid, misalnya Asia/Dili."
 
-#| msgid "Username"
 msgid "name"
 msgstr "nama"
 
@@ -135,7 +137,6 @@ msgstr "Bersihkan"
 msgid "View"
 msgstr "Lihat"
 
-#| msgid "Main navigation"
 msgid "Pagination"
 msgstr "Navigasi halaman"
 
@@ -186,6 +187,154 @@ msgstr "Gedung ini tidak dapat dihapus karena masih digunakan oleh data lain."
 #, python-format
 msgid "Building “%(name)s” was deleted."
 msgstr "Gedung “%(name)s” telah dihapus."
+
+msgid "Machines"
+msgstr "Mesin"
+
+msgid "Building"
+msgstr "Gedung"
+
+msgid "Responsible technicians"
+msgstr "Teknisi penanggung jawab"
+
+msgid "Only users with the technician role are listed."
+msgstr "Hanya pengguna dengan peran teknisi yang ditampilkan."
+
+msgid "Generator"
+msgstr "Generator"
+
+msgid "Pump"
+msgstr "Pompa"
+
+msgid "Compressor"
+msgstr "Kompresor"
+
+msgid "Air conditioning / HVAC"
+msgstr "AC / HVAC"
+
+msgid "Motor"
+msgstr "Motor"
+
+msgid "Lighting"
+msgstr "Penerangan"
+
+msgid "Other"
+msgstr "Lainnya"
+
+msgid "Running"
+msgstr "Beroperasi"
+
+msgid "Idle"
+msgstr "Menganggur"
+
+msgid "Stopped"
+msgstr "Berhenti"
+
+msgid "Under maintenance"
+msgstr "Dalam perawatan"
+
+msgid "Fault"
+msgstr "Gangguan"
+
+msgid "machine type"
+msgstr "jenis mesin"
+
+msgid "rated power (kW)"
+msgstr "daya terpasang (kW)"
+
+msgid "Installed power of the machine."
+msgstr "Daya terpasang mesin."
+
+msgid "status"
+msgstr "status"
+
+msgid "Set manually for now. Live status comes from IoT devices later."
+msgstr ""
+"Diatur manual untuk saat ini. Status langsung akan berasal dari perangkat "
+"IoT nanti."
+
+msgid "installed on"
+msgstr "dipasang pada"
+
+msgid "responsible technicians"
+msgstr "teknisi penanggung jawab"
+
+msgid "machine"
+msgstr "mesin"
+
+msgid "machines"
+msgstr "mesin"
+
+msgid "A machine with this name already exists in this building."
+msgstr "Sudah ada mesin dengan nama ini di gedung ini."
+
+msgid "Delete machine"
+msgstr "Hapus mesin"
+
+#, python-format
+msgid ""
+"Are you sure you want to delete the machine “%(name)s”? This cannot be "
+"undone."
+msgstr ""
+"Yakin ingin menghapus mesin “%(name)s”? Tindakan ini tidak dapat dibatalkan."
+
+msgid "Location"
+msgstr "Lokasi"
+
+msgid "Type"
+msgstr "Jenis"
+
+msgid "Rated power"
+msgstr "Daya terpasang"
+
+msgid "Installed on"
+msgstr "Dipasang pada"
+
+msgid "None assigned."
+msgstr "Belum ada yang ditugaskan."
+
+msgid "New machine"
+msgstr "Mesin baru"
+
+msgid "Search by machine name"
+msgstr "Cari berdasarkan nama mesin"
+
+msgid "All locations"
+msgstr "Semua lokasi"
+
+msgid "All statuses"
+msgstr "Semua status"
+
+msgid "Filter"
+msgstr "Saring"
+
+msgid "Clear filters"
+msgstr "Hapus filter"
+
+msgid "Power (kW)"
+msgstr "Daya (kW)"
+
+msgid "No machines match your filters."
+msgstr "Tidak ada mesin yang cocok dengan filter."
+
+msgid "No machines yet. Create the first one."
+msgstr "Belum ada mesin. Buat yang pertama."
+
+msgid "Machine created successfully."
+msgstr "Mesin berhasil dibuat."
+
+msgid "Machine updated successfully."
+msgstr "Mesin berhasil diperbarui."
+
+msgid "Edit machine"
+msgstr "Ubah mesin"
+
+msgid "This machine cannot be deleted because other records still use it."
+msgstr "Mesin ini tidak dapat dihapus karena masih digunakan oleh data lain."
+
+#, python-format
+msgid "Machine “%(name)s” was deleted."
+msgstr "Mesin “%(name)s” telah dihapus."
 
 msgid "Main"
 msgstr "Utama"
@@ -310,6 +459,3 @@ msgstr "pengguna"
 
 msgid "Your password was changed."
 msgstr "Kata sandi Anda sudah diubah."
-
-msgid "A building with this code already exists in this location."
-msgstr "Sudah ada gedung dengan kode ini di lokasi ini."

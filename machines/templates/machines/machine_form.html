@@ -1,0 +1,33 @@
+{% extends "main/layout.html" %}
+{% load i18n %}
+
+{% block content %}
+<nav aria-label="{% translate 'Breadcrumb' %}">
+	<ol class="breadcrumb bg-transparent px-0">
+		<li class="breadcrumb-item"><a href="{% url 'machines:list' %}">{% translate "Machines" %}</a></li>
+		<li class="breadcrumb-item active" aria-current="page">{{ title }}</li>
+	</ol>
+</nav>
+
+<div class="row justify-content-center">
+	<div class="col-md-8 col-lg-6">
+		<h3 class="mb-3">{{ title }}</h3>
+		<form method="post" novalidate>
+			{% csrf_token %}
+			{% if form.non_field_errors %}
+				<div class="alert alert-danger" role="alert">{% for error in form.non_field_errors %}{{ error }}{% endfor %}</div>
+			{% endif %}
+			{% for field in form %}
+				<div class="form-group{% if field.field.widget.input_type == 'checkbox' %} form-check{% endif %}">
+					<label{% if field.field.widget.input_type == 'checkbox' %} class="form-check-label"{% endif %} for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="text-danger" aria-hidden="true">*</span>{% endif %}</label>
+					{{ field }}
+					{% if field.help_text %}<small class="form-text text-muted">{{ field.help_text }}</small>{% endif %}
+					{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+				</div>
+			{% endfor %}
+			<button type="submit" class="btn btn-primary">{% translate "Save" %}</button>
+			<a class="btn btn-link" href="{% if object %}{{ object.get_absolute_url }}{% else %}{% url 'machines:list' %}{% endif %}">{% translate "Cancel" %}</a>
+		</form>
+	</div>
+</div>
+{% endblock %}
