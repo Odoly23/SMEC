@@ -218,6 +218,115 @@ Daftarkan perangkat di SMEC, tambahkan sensornya, lalu salin kunci dari halaman 
 
 Jangan jalankan simulator dengan perangkat asli yang sama di produksi, karena data keduanya akan bercampur.
 
+## Perangkat MQTT dan Modbus TCP
+
+Setiap perangkat memakai salah satu dari tiga protokol. Pilihannya ada di halaman perangkat.
+
+| Protokol | Siapa yang memulai | Cara autentikasi | Yang perlu dijalankan |
+|----------|--------------------|------------------|----------------------|
+| HTTP | perangkat mengirim | kunci perangkat (`X-Device-Key`) | tidak ada |
+| MQTT | perangkat mengirim ke broker | akun broker per perangkat (ACL) | `manage.py mqtt_ingest` |
+| Modbus TCP | SMEC membaca perangkat | tidak ada (jaringan terkunci) | `manage.py modbus_poll` |
+
+Kunci perangkat hanya dipakai untuk HTTP. Untuk MQTT dan Modbus, kunci tidak dipakai.
+
+### MQTT
+
+Perangkat mempublikasikan ke topik `smec/<serial>/readings` dengan isi yang sama seperti
+endpoint HTTP: `{"readings": [...]}`. SMEC mendengarkan semua topik itu.
+
+Keamanan ada di broker, bukan di SMEC. Buat satu akun untuk SMEC yang hanya boleh membaca, dan satu akun
+per perangkat yang hanya boleh menulis ke topiknya sendiri. Contoh untuk Mosquitto 2.x:
+
+```bash
+sudo mosquitto_passwd -c /etc/mosquitto/passwd smec-ingest
+sudo mosquitto_passwd /etc/mosquitto/passwd EM-MQ1
+```
+
+`/etc/mosquitto/acl`:
+
+```
+user smec-ingest
+topic read smec/+/readings
+
+user EM-MQ1
+topic write smec/EM-MQ1/readings
+```
+
+`/etc/mosquitto/conf.d/smec.conf`:
+
+```
+listener 8883
+allow_anonymous false
+password_file /etc/mosquitto/passwd
+acl_file /etc/mosquitto/acl
+certfile /etc/letsencrypt/live/mqtt.smec.example.org/fullchain.pem
+keyfile /etc/letsencrypt/live/mqtt.smec.example.org/privkey.pem
+```
+
+Di `.env` SMEC, isi `MQTT_HOST`, `MQTT_PORT=8883`, `MQTT_USERNAME=smec-ingest`,
+`MQTT_PASSWORD`, dan `MQTT_CA_CERTS` (file CA dari Let's Encrypt, atau sertifikat yang dipakai broker).
+
+Listener dijalankan sebagai service. Pesan dari perangkat yang tidak dikenal, dikirim ke topik yang salah, atau berisi data
+yang tidak valid dicatat di log dan dilewati. Pesan lain tetap diproses.
+
+`/etc/systemd/system/smec-mqtt.service`:
+
+```ini
+[Unit]
+Description=SMEC MQTT listener
+After=network.target mosquitto.service
+
+[Service]
+WorkingDirectory=/srv/smec
+EnvironmentFile=/srv/smec/.env
+ExecStart=/srv/smec/.venv/bin/python manage.py mqtt_ingest
+Restart=always
+User=www-data
+
+[Install]
+WantedBy=multi-user.target
+```
+
+### Modbus TCP
+
+SMEC membaca perangkat sendiri setiap beberapa detik. Di halaman perangkat, isi alamat IP (atau nama host),
+port (kosong berarti 502), dan ID unit. Di tiap sensor, isi nomor register holding, tipe data, dan skala.
+Nilai yang disimpan adalah `register × skala + offset kalibrasi`.
+
+- `uint16` dan `int16` memakai 1 register. `float32` memakai 2 register, urutan big-endian.
+- Hanya holding register yang didukung. Lihat buku panduan perangkat untuk alamatnya.
+- Perangkat yang tidak bisa dijangkau ditandai offline dan administrator mendapat notifikasi sekali.
+  Ketika perangkat kembali, statusnya kembali online otomatis.
+
+Jalankan poller sebagai service, `/etc/systemd/system/smec-modbus.service`:
+
+```ini
+[Unit]
+Description=SMEC Modbus poller
+After=network.target
+
+[Service]
+WorkingDirectory=/srv/smec
+EnvironmentFile=/srv/smec/.env
+ExecStart=/srv/smec/.venv/bin/python manage.py modbus_poll --interval 10
+Restart=always
+User=www-data
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Setelah membuat service:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now smec-mqtt smec-modbus
+```
+
+Modbus TCP tidak punya autentikasi. Jangan biarkan port 502 terbuka ke internet. Letakkan perangkat
+di jaringan lokal atau lewat VPN, lalu batasi akses di firewall ke server SMEC.
+
 ## Hal yang perlu diperhatikan
 
 - **Cadangan database.** Gunakan `mysqldump` terjadwal dan simpan di tempat lain. Tabel pembacaan akan

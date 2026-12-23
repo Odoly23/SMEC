@@ -23,7 +23,7 @@ Legenda status: `selesai` · `berjalan` · `diblokir` · `belum dimulai`
 | 10 | Manajemen perangkat IoT dan sensor | berjalan | Model `Device` dan `Sensor`, kunci perangkat hanya disimpan sebagai hash dan ditampilkan sekali, protokol HTTP dipilih; 93 test |
 | 11 | API monitoring konsumsi listrik | berjalan | Endpoint pembacaan perangkat dengan kunci, halaman monitoring dengan if/else (daftar dan sensor), grafik Highcharts, ekspor CSV; 118 test |
 | 12 | Simulator perangkat keras | belum dimulai | |
-| 13 | Integrasi perangkat fisik | belum dimulai | |
+| 13 | Integrasi perangkat fisik | berjalan | Protokol MQTT (listener dengan ACL broker) dan Modbus TCP (poller); satu jalur ingest untuk semua protokol; diuji dengan Mosquitto dan server Modbus simulasi; 171 test |
 | 14 | Monitoring real-time dengan WebSocket (Django Channels) | belum dimulai | |
 | 15 | Perhitungan konsumsi energi | belum dimulai | |
 | 16 | Deteksi anomali dan prediksi AI | belum dimulai | |
@@ -112,7 +112,17 @@ pengujian browser dilihat langsung (screenshot desktop dan mobile).
   `views.py` tiap aplikasi, `users/urls.py`, `report/api/*.py`, `requirements.txt`, dan tiga
   template yang hilang (atau konfirmasi tidak dipakai).
 
-## Pengerjaan terbaru: simulator dan notifikasi (Phase 12)
+## Pengerjaan terbaru: integrasi perangkat fisik (Phase 13)
+
+- Pipeline ingest dipindah ke `monitoring/ingest.py`. HTTP, MQTT, dan Modbus memakai fungsi yang sama, sehingga aturan validasi, kalibrasi, dan duplikat hanya ada di satu tempat.
+- MQTT: `monitoring/mqtt.py` dan `manage.py mqtt_ingest`. Perangkat menerbitkan ke `smec/<serial>/readings`. Keamanan dari ACL broker (akun per perangkat, hanya boleh menulis ke topiknya).
+- Modbus TCP: `monitoring/modbus.py` dan `manage.py modbus_poll`. SMEC membaca holding register per sensor (uint16, int16, float32, dengan skala). Perangkat yang tidak terjangkau ditandai offline dan notifikasi dikirim sekali.
+- Field baru: `Device.host`, `port`, `unit_id`; `Sensor.register_address`, `data_type`, `scale`. Validasi memastikan perangkat Modbus punya host dan sensornya punya alamat register.
+- Verifikasi di sini: broker Mosquitto dengan autentikasi dan ACL. Publish dari akun perangkat tersimpan, publish ke topik perangkat lain ditolak broker. Server Modbus TCP (pymodbus) sebagai meter palsu: nilai 2205 × 0,1 = 220,5 dan float32 12,5 terbaca benar. Port yang ditutup membuat perangkat offline, dan kembali online setelah port diperbaiki.
+- Belum diuji: perangkat fisik sungguhan, broker dengan TLS (port 8883), dan register yang berbeda-beda per merek meter.
+- Catatan: log dari listener dan poller masih dalam bahasa Inggris (bukan teks UI).
+
+## Pengerjaan sebelumnya: simulator dan notifikasi (Phase 12)
 
 - Aplikasi `simulator`: generator data deterministik (`--seed`) dengan profil `normal`, `peak`, dan `fault` (tegangan turun dan kualitas buruk pukul 10:00 waktu lokal). Pengiriman memakai HTTP ke API perangkat, sama seperti perangkat sungguhan.
 - Perintah `python manage.py simulate_device <serial> --key <kunci>`: mode backfill (`--hours`) atau `--live` (terus mengirim tiap `--interval-seconds`).

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 14:19+0900\n"
+"POT-Creation-Date: 2026-12-23 14:29+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: tet\n"
@@ -20,151 +20,243 @@ msgstr ""
 msgid "IoT devices"
 msgstr "Perangkat IoT"
 
-#: iot/forms.py:18 iot/templates/iot/device_detail.html:25
+#: iot/forms.py:20 iot/templates/iot/device_detail.html:25
 #: iot/templates/iot/device_list.html:37
 #: monitoring/templates/monitoring/monitoring.html:64 monitoring/views.py:112
 msgid "Machine"
 msgstr "Mesin"
 
-#: iot/forms.py:19 iot/templates/iot/device_detail.html:30
+#: iot/forms.py:21 iot/templates/iot/device_detail.html:30
 #: iot/templates/iot/device_list.html:48
 #: monitoring/templates/monitoring/monitoring.html:124
 msgid "Not installed yet"
 msgstr "Seidauk instala iha"
 
-#: iot/forms.py:55 iot/models.py:146
+#: iot/forms.py:74 iot/models.py:182
 msgid "This device already has a sensor of this type."
 msgstr "Perangkat ne'e iha ona sensor ho tipu ida ne'e."
 
-#: iot/models.py:19
+#: iot/models.py:20
 msgid "Energy meter"
 msgstr "Kontador enerjia"
 
-#: iot/models.py:20
+#: iot/models.py:21
 msgid "Gateway"
 msgstr "Gateway"
 
-#: iot/models.py:21
+#: iot/models.py:22
 msgid "Simulator"
 msgstr "Simulador"
 
-#: iot/models.py:22 machines/models.py:18
+#: iot/models.py:23 machines/models.py:18
 msgid "Other"
 msgstr "Seluk"
 
-#: iot/models.py:28
+#: iot/models.py:27
 msgid "HTTP with device key"
 msgstr "HTTP ho kódigu perangkat"
 
-#: iot/models.py:32
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:28
+msgid "MQTT (topic smec/<serial>/readings)"
+msgstr "MQTT (topiku smec/<serial>/readings)"
+
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:29
+msgid "Modbus TCP (polled by SMEC)"
+msgstr "Modbus TCP (SMEC mak foti dadus)"
+
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:33
+msgid "Unsigned 16-bit (1 register)"
+msgstr "16-bit la-sinal (registu 1)"
+
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:34
+msgid "Signed 16-bit (1 register)"
+msgstr "16-bit ho sinal (registu 1)"
+
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:35
+msgid "32-bit float (2 registers, big-endian)"
+msgstr "float 32-bit (registu 2, big-endian)"
+
+#: iot/models.py:39
 msgid "Online"
 msgstr "Online"
 
-#: iot/models.py:33
+#: iot/models.py:40
 msgid "Offline"
 msgstr "Offline"
 
-#: iot/models.py:34
+#: iot/models.py:41
 msgid "Disabled"
 msgstr "Desativadu"
 
-#: iot/models.py:38
+#: iot/models.py:45
 msgid "Voltage"
 msgstr "Tensaun"
 
-#: iot/models.py:39
+#: iot/models.py:46
 msgid "Current"
 msgstr "Korente"
 
-#: iot/models.py:40
+#: iot/models.py:47
 msgid "Active power"
 msgstr "Potênsia ativa"
 
-#: iot/models.py:41
+#: iot/models.py:48
 msgid "Energy"
 msgstr "Enerjia"
 
-#: iot/models.py:42
+#: iot/models.py:49
 msgid "Temperature"
 msgstr "Temperatura"
 
-#: iot/models.py:43
+#: iot/models.py:50
 msgid "Frequency"
 msgstr "Frekuênsia"
 
-#: iot/models.py:44
+#: iot/models.py:51
 msgid "Power factor"
 msgstr "Fator potênsia"
 
-#: iot/models.py:59
+#: iot/models.py:66
 msgid "serial number"
 msgstr "númeru seriál"
 
-#: iot/models.py:61
+#: iot/models.py:68
 msgid "device type"
 msgstr "tipu perangkat"
 
-#: iot/models.py:64
+#: iot/models.py:71
 msgid "protocol"
 msgstr "protokolu"
 
-#: iot/models.py:74 machines/models.py:71
+#: iot/models.py:81 machines/models.py:71
 msgid "machine"
 msgstr "mesin"
 
-#: iot/models.py:77 machines/models.py:52 notifications/models.py:33
+#: iot/models.py:84 machines/models.py:52 notifications/models.py:33
 msgid "status"
 msgstr "estadu"
 
-#: iot/models.py:79
+#: iot/models.py:86
 msgid "last seen"
 msgstr "haree ikus iha"
 
-#: iot/models.py:82 locations/models.py:26 locations/models.py:51
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:89
+msgid "host"
+msgstr "host"
+
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:89
+msgid "IP address or host name (Modbus TCP only)."
+msgstr "Endereçu IP ka naran host (Modbus TCP deit)."
+
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:92
+msgid "port"
+msgstr "portu"
+
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:92
+msgid "Leave empty for the Modbus default, 502."
+msgstr "Lakon ho vazia atu uza portu Modbus padrão, 502."
+
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:95
+msgid "unit ID"
+msgstr "ID unidade"
+
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:95
+msgid "Modbus slave address of the device."
+msgstr "Endereçu slave Modbus husi perangkat."
+
+#: iot/models.py:99 locations/models.py:26 locations/models.py:51
 #: machines/models.py:66 notifications/models.py:37
 msgid "created at"
 msgstr "kria iha"
 
-#: iot/models.py:83 locations/models.py:27 locations/models.py:52
+#: iot/models.py:100 locations/models.py:27 locations/models.py:52
 #: machines/models.py:67
 msgid "updated at"
 msgstr "atualiza iha"
 
-#: iot/models.py:87 iot/models.py:125
+#: iot/models.py:104 iot/models.py:147
 msgid "device"
 msgstr "perangkat"
 
-#: iot/models.py:88
+#: iot/models.py:105
 msgid "devices"
 msgstr "perangkat sira"
 
-#: iot/models.py:127
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:120
+msgid "A Modbus TCP device needs an IP address or host name."
+msgstr "Perangkat Modbus TCP presiza endereçu IP ka naran host."
+
+#: iot/models.py:149
 msgid "sensor type"
 msgstr "tipu sensor"
 
-#: iot/models.py:128
+#: iot/models.py:150
 msgid "unit"
 msgstr "unidade"
 
-#: iot/models.py:130
+#: iot/models.py:152
 msgid "calibration offset"
 msgstr "ofsete kalibrasaun"
 
-#: iot/models.py:134
+#: iot/models.py:156
 msgid "Added to every reading from this sensor."
 msgstr "Aumenta ba leitura hotu husi sensor ne'e."
 
-#: iot/models.py:136 locations/models.py:25 locations/models.py:50
+#: iot/models.py:158 locations/models.py:25 locations/models.py:50
 msgid "active"
 msgstr "aktivu"
 
-#: iot/models.py:140 monitoring/models.py:19
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:161
+msgid "register address"
+msgstr "endereçu registu"
+
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:161
+msgid "Holding register number (Modbus TCP only)."
+msgstr "Númeru registu holding (Modbus TCP deit)."
+
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:164
+msgid "data type"
+msgstr "tipu dadus"
+
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:167
+msgid "scale"
+msgstr "eskala"
+
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:171
+msgid ""
+"The raw register value is multiplied by this before the offset is added."
+msgstr ""
+"Valor registu nian hasil husi multiplika ho eskala ne'e antes soma offset."
+
+#: iot/models.py:176 monitoring/models.py:19
 msgid "sensor"
 msgstr "sensor"
 
-#: iot/models.py:141
+#: iot/models.py:177
 msgid "sensors"
 msgstr "sensor sira"
+
+#. REVIEW: draft Tetun, pending native review
+#: iot/models.py:192
+msgid "Give the register address for this Modbus device."
+msgstr "Fo endereçu registu ba perangkat Modbus ne'e."
 
 #: iot/templates/iot/device_api_key.html:7
 #: iot/templates/iot/device_detail.html:34
@@ -905,19 +997,16 @@ msgstr "Loke/taka navegasaun"
 msgid "Home"
 msgstr "Varanda"
 
-#. REVIEW: draft Tetun, pending native review
 #: main/templates/main/navbar.html:32
 #: notifications/templates/notifications/notifications.html:52
 msgid "No notifications yet."
 msgstr "Seidauk iha notifikasaun."
 
-#. REVIEW: draft Tetun, pending native review
 #: main/templates/main/navbar.html:32 notifications/apps.py:8
 #: notifications/views.py:27 notifications/views.py:28
 msgid "Notifications"
 msgstr "Notifikasaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: main/templates/main/navbar.html:38
 msgid "See all notifications"
 msgstr "Haree notifikasaun hotu"
@@ -948,7 +1037,7 @@ msgstr "Perangkat ne'e nonaktivu."
 msgid "Send a list named readings with 1 to %(max)s items."
 msgstr "Haruka lista naran readings ho item 1 to %(max)s."
 
-#: monitoring/api.py:88
+#: monitoring/ingest.py:35
 msgid "No active sensor of this type on this device."
 msgstr "Iha perangkat ne'e la iha sensor aktivu ho tipu ida ne'e."
 
@@ -1114,161 +1203,130 @@ msgstr "Monitorizasaun"
 msgid "Measured at (local)"
 msgstr "Oras medisaun (lokál)"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:6
 msgid "Machine fault"
 msgstr "Falla mesin"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:7
 msgid "Machine under maintenance"
 msgstr "Mesin iha manutensaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:8
 msgid "Device offline"
 msgstr "Perangkat offline"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:12
 #, python-format
 msgid "%(machine)s at %(location)s is in fault state."
 msgstr "%(machine)s iha %(location)s iha estadu falla."
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:13
 #, python-format
 msgid "%(machine)s at %(location)s is under maintenance."
 msgstr "%(machine)s iha %(location)s iha manutensaun."
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:14
 #, python-format
 msgid "Device %(serial)s has not sent data since %(last_seen)s."
 msgstr "Perangkat %(serial)s la haruka dadus desde %(last_seen)s."
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/models.py:8
 msgid "In the app"
 msgstr "Iha aplikasaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/models.py:9
 msgid "Email"
 msgstr "Email"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/models.py:10
 msgid "Telegram"
 msgstr "Telegram"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/models.py:14
 msgid "Pending"
 msgstr "Sei hein"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/models.py:15
 msgid "Sent"
 msgstr "Haruka ona"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/models.py:16
 msgid "Failed"
 msgstr "Falha"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/models.py:24
 msgid "recipient"
 msgstr "destinatáriu"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/models.py:26
 msgid "channel"
 msgstr "kanál"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/models.py:28
 msgid "title key"
 msgstr "xave títulu"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/models.py:29
 msgid "message parameters"
 msgstr "parámetru mensajen"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/models.py:30
 msgid "link"
 msgstr "ligasaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/models.py:31
 msgid "language"
 msgstr "lian"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/models.py:35
 msgid "sent at"
 msgstr "haruka iha"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/models.py:36
 msgid "read at"
 msgstr "lee iha"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/models.py:41
 msgid "notification"
 msgstr "notifikasaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/models.py:42
 msgid "notifications"
 msgstr "notifikasaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/templates/notifications/notifications.html:7
 msgid "NOTIFICATIONS"
 msgstr "NOTIFIKASAUN"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/templates/notifications/notifications.html:13
 #, python-format
 msgid "Unread: %(unread)s"
 msgstr "Seidauk lee: %(unread)s"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/templates/notifications/notifications.html:17
 msgid "Mark all as read"
 msgstr "Marka hotu lee ona"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/templates/notifications/notifications.html:26
 msgid "Notification"
 msgstr "Notifikasaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/templates/notifications/notifications.html:27
 msgid "Time"
 msgstr "Oras"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/templates/notifications/notifications.html:36
 msgid "Read"
 msgstr "Lee ona"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/templates/notifications/notifications.html:38
 msgid "New"
 msgstr "Foun"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/templates/notifications/notifications.html:47
 msgid "Open"
 msgstr "Loke"
 
-#. REVIEW: draft Tetun, pending native review
 #: simulator/apps.py:8
 msgid "Device simulator"
 msgstr "Simulador perangkat"

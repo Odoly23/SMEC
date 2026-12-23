@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 14:19+0900\n"
+"POT-Creation-Date: 2026-12-23 14:29+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: id\n"
@@ -20,151 +20,225 @@ msgstr ""
 msgid "IoT devices"
 msgstr "Perangkat IoT"
 
-#: iot/forms.py:18 iot/templates/iot/device_detail.html:25
+#: iot/forms.py:20 iot/templates/iot/device_detail.html:25
 #: iot/templates/iot/device_list.html:37
 #: monitoring/templates/monitoring/monitoring.html:64 monitoring/views.py:112
 msgid "Machine"
 msgstr "Mesin"
 
-#: iot/forms.py:19 iot/templates/iot/device_detail.html:30
+#: iot/forms.py:21 iot/templates/iot/device_detail.html:30
 #: iot/templates/iot/device_list.html:48
 #: monitoring/templates/monitoring/monitoring.html:124
 msgid "Not installed yet"
 msgstr "Belum dipasang"
 
-#: iot/forms.py:55 iot/models.py:146
+#: iot/forms.py:74 iot/models.py:182
 msgid "This device already has a sensor of this type."
 msgstr "Perangkat ini sudah memiliki sensor dengan jenis ini."
 
-#: iot/models.py:19
+#: iot/models.py:20
 msgid "Energy meter"
 msgstr "Meter energi"
 
-#: iot/models.py:20
+#: iot/models.py:21
 msgid "Gateway"
 msgstr "Gateway"
 
-#: iot/models.py:21
+#: iot/models.py:22
 msgid "Simulator"
 msgstr "Simulator"
 
-#: iot/models.py:22 machines/models.py:18
+#: iot/models.py:23 machines/models.py:18
 msgid "Other"
 msgstr "Lainnya"
 
-#: iot/models.py:28
+#: iot/models.py:27
 msgid "HTTP with device key"
 msgstr "HTTP dengan kunci perangkat"
 
-#: iot/models.py:32
+#: iot/models.py:28
+msgid "MQTT (topic smec/<serial>/readings)"
+msgstr "MQTT (topik smec/<serial>/readings)"
+
+#: iot/models.py:29
+msgid "Modbus TCP (polled by SMEC)"
+msgstr "Modbus TCP (diambil oleh SMEC)"
+
+#: iot/models.py:33
+msgid "Unsigned 16-bit (1 register)"
+msgstr "16-bit tanpa tanda (1 register)"
+
+#: iot/models.py:34
+msgid "Signed 16-bit (1 register)"
+msgstr "16-bit bertanda (1 register)"
+
+#: iot/models.py:35
+msgid "32-bit float (2 registers, big-endian)"
+msgstr "float 32-bit (2 register, big-endian)"
+
+#: iot/models.py:39
 msgid "Online"
 msgstr "Online"
 
-#: iot/models.py:33
+#: iot/models.py:40
 msgid "Offline"
 msgstr "Offline"
 
-#: iot/models.py:34
+#: iot/models.py:41
 msgid "Disabled"
 msgstr "Nonaktif"
 
-#: iot/models.py:38
+#: iot/models.py:45
 msgid "Voltage"
 msgstr "Tegangan"
 
-#: iot/models.py:39
+#: iot/models.py:46
 msgid "Current"
 msgstr "Arus"
 
-#: iot/models.py:40
+#: iot/models.py:47
 msgid "Active power"
 msgstr "Daya aktif"
 
-#: iot/models.py:41
+#: iot/models.py:48
 msgid "Energy"
 msgstr "Energi"
 
-#: iot/models.py:42
+#: iot/models.py:49
 msgid "Temperature"
 msgstr "Suhu"
 
-#: iot/models.py:43
+#: iot/models.py:50
 msgid "Frequency"
 msgstr "Frekuensi"
 
-#: iot/models.py:44
+#: iot/models.py:51
 msgid "Power factor"
 msgstr "Faktor daya"
 
-#: iot/models.py:59
+#: iot/models.py:66
 msgid "serial number"
 msgstr "nomor seri"
 
-#: iot/models.py:61
+#: iot/models.py:68
 msgid "device type"
 msgstr "jenis perangkat"
 
-#: iot/models.py:64
+#: iot/models.py:71
 msgid "protocol"
 msgstr "protokol"
 
-#: iot/models.py:74 machines/models.py:71
+#: iot/models.py:81 machines/models.py:71
 msgid "machine"
 msgstr "mesin"
 
-#: iot/models.py:77 machines/models.py:52 notifications/models.py:33
+#: iot/models.py:84 machines/models.py:52 notifications/models.py:33
 msgid "status"
 msgstr "status"
 
-#: iot/models.py:79
+#: iot/models.py:86
 msgid "last seen"
 msgstr "terakhir terlihat"
 
-#: iot/models.py:82 locations/models.py:26 locations/models.py:51
+#: iot/models.py:89
+msgid "host"
+msgstr "host"
+
+#: iot/models.py:89
+msgid "IP address or host name (Modbus TCP only)."
+msgstr "Alamat IP atau nama host (hanya Modbus TCP)."
+
+#: iot/models.py:92
+msgid "port"
+msgstr "port"
+
+#: iot/models.py:92
+msgid "Leave empty for the Modbus default, 502."
+msgstr "Kosongkan untuk port Modbus standar, 502."
+
+#: iot/models.py:95
+msgid "unit ID"
+msgstr "ID unit"
+
+#: iot/models.py:95
+msgid "Modbus slave address of the device."
+msgstr "Alamat slave Modbus perangkat."
+
+#: iot/models.py:99 locations/models.py:26 locations/models.py:51
 #: machines/models.py:66 notifications/models.py:37
 msgid "created at"
 msgstr "dibuat pada"
 
-#: iot/models.py:83 locations/models.py:27 locations/models.py:52
+#: iot/models.py:100 locations/models.py:27 locations/models.py:52
 #: machines/models.py:67
 msgid "updated at"
 msgstr "diperbarui pada"
 
-#: iot/models.py:87 iot/models.py:125
+#: iot/models.py:104 iot/models.py:147
 msgid "device"
 msgstr "perangkat"
 
-#: iot/models.py:88
+#: iot/models.py:105
 msgid "devices"
 msgstr "perangkat"
 
-#: iot/models.py:127
+#: iot/models.py:120
+msgid "A Modbus TCP device needs an IP address or host name."
+msgstr "Perangkat Modbus TCP membutuhkan alamat IP atau nama host."
+
+#: iot/models.py:149
 msgid "sensor type"
 msgstr "jenis sensor"
 
-#: iot/models.py:128
+#: iot/models.py:150
 msgid "unit"
 msgstr "satuan"
 
-#: iot/models.py:130
+#: iot/models.py:152
 msgid "calibration offset"
 msgstr "offset kalibrasi"
 
-#: iot/models.py:134
+#: iot/models.py:156
 msgid "Added to every reading from this sensor."
 msgstr "Ditambahkan pada setiap pembacaan dari sensor ini."
 
-#: iot/models.py:136 locations/models.py:25 locations/models.py:50
+#: iot/models.py:158 locations/models.py:25 locations/models.py:50
 msgid "active"
 msgstr "aktif"
 
-#: iot/models.py:140 monitoring/models.py:19
+#: iot/models.py:161
+msgid "register address"
+msgstr "alamat register"
+
+#: iot/models.py:161
+msgid "Holding register number (Modbus TCP only)."
+msgstr "Nomor holding register (hanya Modbus TCP)."
+
+#: iot/models.py:164
+msgid "data type"
+msgstr "tipe data"
+
+#: iot/models.py:167
+msgid "scale"
+msgstr "skala"
+
+#: iot/models.py:171
+msgid ""
+"The raw register value is multiplied by this before the offset is added."
+msgstr ""
+"Nilai mentah register dikali dengan skala ini sebelum offset ditambahkan."
+
+#: iot/models.py:176 monitoring/models.py:19
 msgid "sensor"
 msgstr "sensor"
 
-#: iot/models.py:141
+#: iot/models.py:177
 msgid "sensors"
 msgstr "sensor"
+
+#: iot/models.py:192
+msgid "Give the register address for this Modbus device."
+msgstr "Isi alamat register untuk perangkat Modbus ini."
 
 #: iot/templates/iot/device_api_key.html:7
 #: iot/templates/iot/device_detail.html:34
@@ -955,7 +1029,7 @@ msgstr "Perangkat ini nonaktif."
 msgid "Send a list named readings with 1 to %(max)s items."
 msgstr "Kirim daftar bernama readings dengan 1 sampai %(max)s item."
 
-#: monitoring/api.py:88
+#: monitoring/ingest.py:35
 msgid "No active sensor of this type on this device."
 msgstr "Tidak ada sensor aktif dengan jenis ini pada perangkat ini."
 

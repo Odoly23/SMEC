@@ -1,4 +1,3 @@
-from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -11,9 +10,10 @@ from rest_framework.views import APIView
 from iot.models import Device, DeviceStatus, Sensor
 from users.permissions import HasRole
 
+from .ingest import ingest_readings
 from .models import Reading
-from .serializers import MAX_BATCH, ReadingItemSerializer
-from .services import date_range_from_request, mark_device_seen
+from .serializers import MAX_BATCH
+from .services import date_range_from_request
 from .views import MONITOR_ROLES
 
 MAX_CHART_POINTS = 5000
@@ -74,39 +74,8 @@ class DeviceReadingsAPI(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        sensors = {s.sensor_type: s for s in device.sensors.filter(is_active=True)}
-        to_store, rejected = [], []
-        for index, raw in enumerate(items):
-            item = ReadingItemSerializer(data=raw)
-            if not item.is_valid():
-                rejected.append({"index": index, "errors": item.errors})
-                continue
-            data = item.validated_data
-            sensor = sensors.get(data["sensor_type"])
-            if sensor is None:
-                rejected.append({"index": index, "errors": {
-                    "sensor_type": [_("No active sensor of this type on this device.")]
-                }})
-                continue
-            to_store.append(Reading(
-                sensor=sensor,
-                measured_at=data["measured_at"],
-                # Apply the sensor's calibration offset once, at ingestion time.
-                value=data["value"] + sensor.calibration_offset,
-                quality=data["quality"],
-            ))
-
-        with transaction.atomic():
-            if to_store:
-                # ignore_conflicts: a repeated (sensor, time) from a device retry is skipped.
-                Reading.objects.bulk_create(to_store, batch_size=500, ignore_conflicts=True)
-            mark_device_seen(device)
-
-        return Response({
-            "received": len(items),
-            "accepted": len(to_store),  # duplicates of stored readings are skipped silently
-            "rejected": rejected,
-        }, status=status.HTTP_200_OK)
+        result = ingest_readings(device, items)
+        return Response(result, status=status.HTTP_200_OK)
 
 
 class SensorSeriesAPI(APIView):

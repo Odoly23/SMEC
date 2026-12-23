@@ -2,6 +2,7 @@ import hashlib
 import hmac
 import secrets
 
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
@@ -23,9 +24,15 @@ class DeviceType(models.TextChoices):
 
 
 class Protocol(models.TextChoices):
-    # Only HTTP is supported for now. MQTT and Modbus can be added later
-    # without changing the table.
     HTTP = "http", _("HTTP with device key")
+    MQTT = "mqtt", _("MQTT (topic smec/<serial>/readings)")
+    MODBUS_TCP = "modbus_tcp", _("Modbus TCP (polled by SMEC)")
+
+
+class RegisterType(models.TextChoices):
+    UINT16 = "uint16", _("Unsigned 16-bit (1 register)")
+    INT16 = "int16", _("Signed 16-bit (1 register)")
+    FLOAT32 = "float32", _("32-bit float (2 registers, big-endian)")
 
 
 class DeviceStatus(models.TextChoices):
@@ -77,6 +84,16 @@ class Device(models.Model):
         _("status"), max_length=20, choices=DeviceStatus.choices, default=DeviceStatus.OFFLINE
     )
     last_seen_at = models.DateTimeField(_("last seen"), null=True, blank=True)
+    # Network address, used by Modbus TCP devices that SMEC polls.
+    host = models.CharField(
+        _("host"), max_length=255, blank=True, help_text=_("IP address or host name (Modbus TCP only).")
+    )
+    port = models.PositiveIntegerField(
+        _("port"), null=True, blank=True, help_text=_("Leave empty for the Modbus default, 502.")
+    )
+    unit_id = models.PositiveSmallIntegerField(
+        _("unit ID"), default=1, help_text=_("Modbus slave address of the device.")
+    )
     # Only the hash of the device key is stored. The key itself is shown once.
     api_key_hash = models.CharField(max_length=128, blank=True, default="", editable=False)
     created_at = models.DateTimeField(_("created at"), auto_now_add=True)
@@ -96,6 +113,11 @@ class Device(models.Model):
     @property
     def has_api_key(self):
         return bool(self.api_key_hash)
+
+    def clean(self):
+        super().clean()
+        if self.protocol == Protocol.MODBUS_TCP and not self.host:
+            raise ValidationError({"host": _("A Modbus TCP device needs an IP address or host name.")})
 
     def issue_api_key(self):
         """Create a new key, store its hash and return the plain key once.
@@ -134,6 +156,20 @@ class Sensor(models.Model):
         help_text=_("Added to every reading from this sensor."),
     )
     is_active = models.BooleanField(_("active"), default=True)
+    # Modbus TCP only: where the value is in the device's holding registers.
+    register_address = models.PositiveIntegerField(
+        _("register address"), null=True, blank=True, help_text=_("Holding register number (Modbus TCP only).")
+    )
+    data_type = models.CharField(
+        _("data type"), max_length=10, choices=RegisterType.choices, default=RegisterType.UINT16
+    )
+    scale = models.DecimalField(
+        _("scale"),
+        max_digits=12,
+        decimal_places=6,
+        default=1,
+        help_text=_("The raw register value is multiplied by this before the offset is added."),
+    )
 
     class Meta:
         ordering = ["sensor_type"]
@@ -149,6 +185,11 @@ class Sensor(models.Model):
 
     def __str__(self):
         return f"{self.get_sensor_type_display()} ({self.device})"
+
+    def clean(self):
+        super().clean()
+        if self.device_id and self.device.protocol == Protocol.MODBUS_TCP and self.register_address is None:
+            raise ValidationError({"register_address": _("Give the register address for this Modbus device.")})
 
     def save(self, *args, **kwargs):
         # The unit always follows the sensor type, so it cannot drift.

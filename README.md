@@ -2,9 +2,9 @@
 
 Django project for monitoring and controlling electricity consumption.
 
-> **Status:** foundation, locations, machines, IoT devices, monitoring, simulator, and notifications. Django configuration, MySQL, four-language setup
+> **Status:** foundation, locations, machines, IoT devices, monitoring, simulator, notifications, and physical device integration (HTTP, MQTT, Modbus TCP). Django configuration, MySQL, four-language setup
 > (Tetun default), language switcher, Bootstrap 4 layout based on the owner's template,
-> login, locations/buildings, machines, IoT devices, monitoring, simulator, and notifications. Real-time updates, AI, and reports are not built yet. See `docs/DEVELOPMENT_PROGRESS.md`.
+> login, locations/buildings, machines, IoT devices, monitoring, simulator, notifications, and physical device integration. Real-time updates, AI, and reports are not built yet. See `docs/DEVELOPMENT_PROGRESS.md`.
 
 ## Production
 

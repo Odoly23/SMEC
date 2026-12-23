@@ -1,9 +1,11 @@
+from decimal import Decimal
+
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
 from machines.models import Machine
 
-from .models import Device, Sensor
+from .models import Device, RegisterType, Sensor
 
 
 class MachineChoiceField(forms.ModelChoiceField):
@@ -21,30 +23,47 @@ class DeviceForm(forms.ModelForm):
 
     class Meta:
         model = Device
-        fields = ["serial_number", "device_type", "protocol", "machine", "status"]
+        fields = ["serial_number", "device_type", "protocol", "host", "port", "unit_id", "machine", "status"]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for field in self.fields.values():
             field.widget.attrs["class"] = "form-control"
         self.fields["serial_number"].widget.attrs["autofocus"] = True
+        # Optional in the form: an empty value falls back to the model default, as in clean_unit_id.
+        self.fields["unit_id"].required = False
+
+    def clean_unit_id(self):
+        return self.cleaned_data.get("unit_id") or 1
 
 
 class SensorForm(forms.ModelForm):
     class Meta:
         model = Sensor
-        fields = ["sensor_type", "calibration_offset", "is_active"]
+        fields = ["sensor_type", "calibration_offset", "is_active", "register_address", "data_type", "scale"]
 
     def __init__(self, *args, device, **kwargs):
         # The device is not a form field, so the (device, sensor_type) rule is
         # checked here to show a form error instead of a server error.
+        # The model's clean() also needs the device to check Modbus register fields.
         self.device = device
         super().__init__(*args, **kwargs)
+        self.instance.device = device
+        # Optional in the form: an empty value falls back to the model default (see clean_data_type, clean_scale).
+        self.fields["data_type"].required = False
+        self.fields["scale"].required = False
         for name, field in self.fields.items():
             if isinstance(field.widget, forms.CheckboxInput):
                 field.widget.attrs["class"] = "form-check-input"
             else:
                 field.widget.attrs["class"] = "form-control"
+
+    def clean_data_type(self):
+        return self.cleaned_data.get("data_type") or RegisterType.UINT16
+
+    def clean_scale(self):
+        scale = self.cleaned_data.get("scale")
+        return scale if scale is not None else Decimal("1")
 
     def clean_sensor_type(self):
         sensor_type = self.cleaned_data["sensor_type"]

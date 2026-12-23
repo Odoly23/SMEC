@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 14:19+0900\n"
+"POT-Creation-Date: 2026-12-23 14:29+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: pt\n"
@@ -20,151 +20,226 @@ msgstr ""
 msgid "IoT devices"
 msgstr "Dispositivos IoT"
 
-#: iot/forms.py:18 iot/templates/iot/device_detail.html:25
+#: iot/forms.py:20 iot/templates/iot/device_detail.html:25
 #: iot/templates/iot/device_list.html:37
 #: monitoring/templates/monitoring/monitoring.html:64 monitoring/views.py:112
 msgid "Machine"
 msgstr "Máquina"
 
-#: iot/forms.py:19 iot/templates/iot/device_detail.html:30
+#: iot/forms.py:21 iot/templates/iot/device_detail.html:30
 #: iot/templates/iot/device_list.html:48
 #: monitoring/templates/monitoring/monitoring.html:124
 msgid "Not installed yet"
 msgstr "Ainda não instalado"
 
-#: iot/forms.py:55 iot/models.py:146
+#: iot/forms.py:74 iot/models.py:182
 msgid "This device already has a sensor of this type."
 msgstr "Este dispositivo já tem um sensor deste tipo."
 
-#: iot/models.py:19
+#: iot/models.py:20
 msgid "Energy meter"
 msgstr "Contador de energia"
 
-#: iot/models.py:20
+#: iot/models.py:21
 msgid "Gateway"
 msgstr "Gateway"
 
-#: iot/models.py:21
+#: iot/models.py:22
 msgid "Simulator"
 msgstr "Simulador"
 
-#: iot/models.py:22 machines/models.py:18
+#: iot/models.py:23 machines/models.py:18
 msgid "Other"
 msgstr "Outro"
 
-#: iot/models.py:28
+#: iot/models.py:27
 msgid "HTTP with device key"
 msgstr "HTTP com chave do dispositivo"
 
-#: iot/models.py:32
+#: iot/models.py:28
+msgid "MQTT (topic smec/<serial>/readings)"
+msgstr "MQTT (tópico smec/<serial>/readings)"
+
+#: iot/models.py:29
+msgid "Modbus TCP (polled by SMEC)"
+msgstr "Modbus TCP (consultado pelo SMEC)"
+
+#: iot/models.py:33
+msgid "Unsigned 16-bit (1 register)"
+msgstr "16 bits sem sinal (1 registo)"
+
+#: iot/models.py:34
+msgid "Signed 16-bit (1 register)"
+msgstr "16 bits com sinal (1 registo)"
+
+#: iot/models.py:35
+msgid "32-bit float (2 registers, big-endian)"
+msgstr "float de 32 bits (2 registos, big-endian)"
+
+#: iot/models.py:39
 msgid "Online"
 msgstr "Online"
 
-#: iot/models.py:33
+#: iot/models.py:40
 msgid "Offline"
 msgstr "Offline"
 
-#: iot/models.py:34
+#: iot/models.py:41
 msgid "Disabled"
 msgstr "Desativado"
 
-#: iot/models.py:38
+#: iot/models.py:45
 msgid "Voltage"
 msgstr "Tensão"
 
-#: iot/models.py:39
+#: iot/models.py:46
 msgid "Current"
 msgstr "Corrente"
 
-#: iot/models.py:40
+#: iot/models.py:47
 msgid "Active power"
 msgstr "Potência ativa"
 
-#: iot/models.py:41
+#: iot/models.py:48
 msgid "Energy"
 msgstr "Energia"
 
-#: iot/models.py:42
+#: iot/models.py:49
 msgid "Temperature"
 msgstr "Temperatura"
 
-#: iot/models.py:43
+#: iot/models.py:50
 msgid "Frequency"
 msgstr "Frequência"
 
-#: iot/models.py:44
+#: iot/models.py:51
 msgid "Power factor"
 msgstr "Fator de potência"
 
-#: iot/models.py:59
+#: iot/models.py:66
 msgid "serial number"
 msgstr "número de série"
 
-#: iot/models.py:61
+#: iot/models.py:68
 msgid "device type"
 msgstr "tipo de dispositivo"
 
-#: iot/models.py:64
+#: iot/models.py:71
 msgid "protocol"
 msgstr "protocolo"
 
-#: iot/models.py:74 machines/models.py:71
+#: iot/models.py:81 machines/models.py:71
 msgid "machine"
 msgstr "máquina"
 
-#: iot/models.py:77 machines/models.py:52 notifications/models.py:33
+#: iot/models.py:84 machines/models.py:52 notifications/models.py:33
 msgid "status"
 msgstr "estado"
 
-#: iot/models.py:79
+#: iot/models.py:86
 msgid "last seen"
 msgstr "visto pela última vez"
 
-#: iot/models.py:82 locations/models.py:26 locations/models.py:51
+#: iot/models.py:89
+msgid "host"
+msgstr "host"
+
+#: iot/models.py:89
+msgid "IP address or host name (Modbus TCP only)."
+msgstr "Endereço IP ou nome do host (apenas Modbus TCP)."
+
+#: iot/models.py:92
+msgid "port"
+msgstr "porta"
+
+#: iot/models.py:92
+msgid "Leave empty for the Modbus default, 502."
+msgstr "Deixe vazio para a porta padrão do Modbus, 502."
+
+#: iot/models.py:95
+msgid "unit ID"
+msgstr "ID da unidade"
+
+#: iot/models.py:95
+msgid "Modbus slave address of the device."
+msgstr "Endereço escravo Modbus do dispositivo."
+
+#: iot/models.py:99 locations/models.py:26 locations/models.py:51
 #: machines/models.py:66 notifications/models.py:37
 msgid "created at"
 msgstr "criado em"
 
-#: iot/models.py:83 locations/models.py:27 locations/models.py:52
+#: iot/models.py:100 locations/models.py:27 locations/models.py:52
 #: machines/models.py:67
 msgid "updated at"
 msgstr "atualizado em"
 
-#: iot/models.py:87 iot/models.py:125
+#: iot/models.py:104 iot/models.py:147
 msgid "device"
 msgstr "dispositivo"
 
-#: iot/models.py:88
+#: iot/models.py:105
 msgid "devices"
 msgstr "dispositivos"
 
-#: iot/models.py:127
+#: iot/models.py:120
+msgid "A Modbus TCP device needs an IP address or host name."
+msgstr "Um dispositivo Modbus TCP precisa de um endereço IP ou nome do host."
+
+#: iot/models.py:149
 msgid "sensor type"
 msgstr "tipo de sensor"
 
-#: iot/models.py:128
+#: iot/models.py:150
 msgid "unit"
 msgstr "unidade"
 
-#: iot/models.py:130
+#: iot/models.py:152
 msgid "calibration offset"
 msgstr "desvio de calibração"
 
-#: iot/models.py:134
+#: iot/models.py:156
 msgid "Added to every reading from this sensor."
 msgstr "Somado a cada leitura deste sensor."
 
-#: iot/models.py:136 locations/models.py:25 locations/models.py:50
+#: iot/models.py:158 locations/models.py:25 locations/models.py:50
 msgid "active"
 msgstr "ativo"
 
-#: iot/models.py:140 monitoring/models.py:19
+#: iot/models.py:161
+msgid "register address"
+msgstr "endereço do registo"
+
+#: iot/models.py:161
+msgid "Holding register number (Modbus TCP only)."
+msgstr "Número do registo holding (apenas Modbus TCP)."
+
+#: iot/models.py:164
+msgid "data type"
+msgstr "tipo de dados"
+
+#: iot/models.py:167
+msgid "scale"
+msgstr "escala"
+
+#: iot/models.py:171
+msgid ""
+"The raw register value is multiplied by this before the offset is added."
+msgstr ""
+"O valor bruto do registo é multiplicado por esta escala antes de somar o "
+"offset."
+
+#: iot/models.py:176 monitoring/models.py:19
 msgid "sensor"
 msgstr "sensor"
 
-#: iot/models.py:141
+#: iot/models.py:177
 msgid "sensors"
 msgstr "sensores"
+
+#: iot/models.py:192
+msgid "Give the register address for this Modbus device."
+msgstr "Indique o endereço do registo deste dispositivo Modbus."
 
 #: iot/templates/iot/device_api_key.html:7
 #: iot/templates/iot/device_detail.html:34
@@ -961,7 +1036,7 @@ msgstr "Este dispositivo está desativado."
 msgid "Send a list named readings with 1 to %(max)s items."
 msgstr "Envie uma lista chamada readings com 1 a %(max)s itens."
 
-#: monitoring/api.py:88
+#: monitoring/ingest.py:35
 msgid "No active sensor of this type on this device."
 msgstr "Não há sensor ativo deste tipo neste dispositivo."
 

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 14:19+0900\n"
+"POT-Creation-Date: 2026-12-23 14:29+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: en\n"
@@ -20,151 +20,225 @@ msgstr ""
 msgid "IoT devices"
 msgstr "IoT devices"
 
-#: iot/forms.py:18 iot/templates/iot/device_detail.html:25
+#: iot/forms.py:20 iot/templates/iot/device_detail.html:25
 #: iot/templates/iot/device_list.html:37
 #: monitoring/templates/monitoring/monitoring.html:64 monitoring/views.py:112
 msgid "Machine"
 msgstr "Machine"
 
-#: iot/forms.py:19 iot/templates/iot/device_detail.html:30
+#: iot/forms.py:21 iot/templates/iot/device_detail.html:30
 #: iot/templates/iot/device_list.html:48
 #: monitoring/templates/monitoring/monitoring.html:124
 msgid "Not installed yet"
 msgstr "Not installed yet"
 
-#: iot/forms.py:55 iot/models.py:146
+#: iot/forms.py:74 iot/models.py:182
 msgid "This device already has a sensor of this type."
 msgstr "This device already has a sensor of this type."
 
-#: iot/models.py:19
+#: iot/models.py:20
 msgid "Energy meter"
 msgstr "Energy meter"
 
-#: iot/models.py:20
+#: iot/models.py:21
 msgid "Gateway"
 msgstr "Gateway"
 
-#: iot/models.py:21
+#: iot/models.py:22
 msgid "Simulator"
 msgstr "Simulator"
 
-#: iot/models.py:22 machines/models.py:18
+#: iot/models.py:23 machines/models.py:18
 msgid "Other"
 msgstr "Other"
 
-#: iot/models.py:28
+#: iot/models.py:27
 msgid "HTTP with device key"
 msgstr "HTTP with device key"
 
-#: iot/models.py:32
+#: iot/models.py:28
+msgid "MQTT (topic smec/<serial>/readings)"
+msgstr "MQTT (topic smec/<serial>/readings)"
+
+#: iot/models.py:29
+msgid "Modbus TCP (polled by SMEC)"
+msgstr "Modbus TCP (polled by SMEC)"
+
+#: iot/models.py:33
+msgid "Unsigned 16-bit (1 register)"
+msgstr "Unsigned 16-bit (1 register)"
+
+#: iot/models.py:34
+msgid "Signed 16-bit (1 register)"
+msgstr "Signed 16-bit (1 register)"
+
+#: iot/models.py:35
+msgid "32-bit float (2 registers, big-endian)"
+msgstr "32-bit float (2 registers, big-endian)"
+
+#: iot/models.py:39
 msgid "Online"
 msgstr "Online"
 
-#: iot/models.py:33
+#: iot/models.py:40
 msgid "Offline"
 msgstr "Offline"
 
-#: iot/models.py:34
+#: iot/models.py:41
 msgid "Disabled"
 msgstr "Disabled"
 
-#: iot/models.py:38
+#: iot/models.py:45
 msgid "Voltage"
 msgstr "Voltage"
 
-#: iot/models.py:39
+#: iot/models.py:46
 msgid "Current"
 msgstr "Current"
 
-#: iot/models.py:40
+#: iot/models.py:47
 msgid "Active power"
 msgstr "Active power"
 
-#: iot/models.py:41
+#: iot/models.py:48
 msgid "Energy"
 msgstr "Energy"
 
-#: iot/models.py:42
+#: iot/models.py:49
 msgid "Temperature"
 msgstr "Temperature"
 
-#: iot/models.py:43
+#: iot/models.py:50
 msgid "Frequency"
 msgstr "Frequency"
 
-#: iot/models.py:44
+#: iot/models.py:51
 msgid "Power factor"
 msgstr "Power factor"
 
-#: iot/models.py:59
+#: iot/models.py:66
 msgid "serial number"
 msgstr "serial number"
 
-#: iot/models.py:61
+#: iot/models.py:68
 msgid "device type"
 msgstr "device type"
 
-#: iot/models.py:64
+#: iot/models.py:71
 msgid "protocol"
 msgstr "protocol"
 
-#: iot/models.py:74 machines/models.py:71
+#: iot/models.py:81 machines/models.py:71
 msgid "machine"
 msgstr "machine"
 
-#: iot/models.py:77 machines/models.py:52 notifications/models.py:33
+#: iot/models.py:84 machines/models.py:52 notifications/models.py:33
 msgid "status"
 msgstr "status"
 
-#: iot/models.py:79
+#: iot/models.py:86
 msgid "last seen"
 msgstr "last seen"
 
-#: iot/models.py:82 locations/models.py:26 locations/models.py:51
+#: iot/models.py:89
+msgid "host"
+msgstr "host"
+
+#: iot/models.py:89
+msgid "IP address or host name (Modbus TCP only)."
+msgstr "IP address or host name (Modbus TCP only)."
+
+#: iot/models.py:92
+msgid "port"
+msgstr "port"
+
+#: iot/models.py:92
+msgid "Leave empty for the Modbus default, 502."
+msgstr "Leave empty for the Modbus default, 502."
+
+#: iot/models.py:95
+msgid "unit ID"
+msgstr "unit ID"
+
+#: iot/models.py:95
+msgid "Modbus slave address of the device."
+msgstr "Modbus slave address of the device."
+
+#: iot/models.py:99 locations/models.py:26 locations/models.py:51
 #: machines/models.py:66 notifications/models.py:37
 msgid "created at"
 msgstr "created at"
 
-#: iot/models.py:83 locations/models.py:27 locations/models.py:52
+#: iot/models.py:100 locations/models.py:27 locations/models.py:52
 #: machines/models.py:67
 msgid "updated at"
 msgstr "updated at"
 
-#: iot/models.py:87 iot/models.py:125
+#: iot/models.py:104 iot/models.py:147
 msgid "device"
 msgstr "device"
 
-#: iot/models.py:88
+#: iot/models.py:105
 msgid "devices"
 msgstr "devices"
 
-#: iot/models.py:127
+#: iot/models.py:120
+msgid "A Modbus TCP device needs an IP address or host name."
+msgstr "A Modbus TCP device needs an IP address or host name."
+
+#: iot/models.py:149
 msgid "sensor type"
 msgstr "sensor type"
 
-#: iot/models.py:128
+#: iot/models.py:150
 msgid "unit"
 msgstr "unit"
 
-#: iot/models.py:130
+#: iot/models.py:152
 msgid "calibration offset"
 msgstr "calibration offset"
 
-#: iot/models.py:134
+#: iot/models.py:156
 msgid "Added to every reading from this sensor."
 msgstr "Added to every reading from this sensor."
 
-#: iot/models.py:136 locations/models.py:25 locations/models.py:50
+#: iot/models.py:158 locations/models.py:25 locations/models.py:50
 msgid "active"
 msgstr "active"
 
-#: iot/models.py:140 monitoring/models.py:19
+#: iot/models.py:161
+msgid "register address"
+msgstr "register address"
+
+#: iot/models.py:161
+msgid "Holding register number (Modbus TCP only)."
+msgstr "Holding register number (Modbus TCP only)."
+
+#: iot/models.py:164
+msgid "data type"
+msgstr "data type"
+
+#: iot/models.py:167
+msgid "scale"
+msgstr "scale"
+
+#: iot/models.py:171
+msgid ""
+"The raw register value is multiplied by this before the offset is added."
+msgstr ""
+"The raw register value is multiplied by this before the offset is added."
+
+#: iot/models.py:176 monitoring/models.py:19
 msgid "sensor"
 msgstr "sensor"
 
-#: iot/models.py:141
+#: iot/models.py:177
 msgid "sensors"
 msgstr "sensors"
+
+#: iot/models.py:192
+msgid "Give the register address for this Modbus device."
+msgstr "Give the register address for this Modbus device."
 
 #: iot/templates/iot/device_api_key.html:7
 #: iot/templates/iot/device_detail.html:34
@@ -951,7 +1025,7 @@ msgstr "This device is disabled."
 msgid "Send a list named readings with 1 to %(max)s items."
 msgstr "Send a list named readings with 1 to %(max)s items."
 
-#: monitoring/api.py:88
+#: monitoring/ingest.py:35
 msgid "No active sensor of this type on this device."
 msgstr "No active sensor of this type on this device."
 
