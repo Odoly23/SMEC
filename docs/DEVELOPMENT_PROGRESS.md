@@ -24,7 +24,7 @@ Legenda status: `selesai` · `berjalan` · `diblokir` · `belum dimulai`
 | 11 | API monitoring konsumsi listrik | berjalan | Endpoint pembacaan perangkat dengan kunci, halaman monitoring dengan if/else (daftar dan sensor), grafik Highcharts, ekspor CSV; 118 test |
 | 12 | Simulator perangkat keras | belum dimulai | |
 | 13 | Integrasi perangkat fisik | berjalan | Protokol MQTT (listener dengan ACL broker) dan Modbus TCP (poller); satu jalur ingest untuk semua protokol; diuji dengan Mosquitto dan server Modbus simulasi; 171 test |
-| 14 | Monitoring real-time dengan WebSocket (Django Channels) | belum dimulai | |
+| 14 | Monitoring real-time dengan WebSocket (Django Channels) | berjalan | Grafik sensor menerima titik baru lewat WebSocket (`/ws/monitoring/sensor/<id>/`), dengan Redis sebagai channel layer; diuji lintas proses (poller Modbus ke browser); 177 test |
 | 15 | Perhitungan konsumsi energi | belum dimulai | |
 | 16 | Deteksi anomali dan prediksi AI | belum dimulai | |
 | 17 | Notifikasi (email, Telegram, dalam aplikasi) | belum dimulai | |
@@ -112,7 +112,19 @@ pengujian browser dilihat langsung (screenshot desktop dan mobile).
   `views.py` tiap aplikasi, `users/urls.py`, `report/api/*.py`, `requirements.txt`, dan tiga
   template yang hilang (atau konfirmasi tidak dipakai).
 
-## Pengerjaan terbaru: integrasi perangkat fisik (Phase 13)
+## Pengerjaan terbaru: monitoring real-time (Phase 14)
+
+- Channels dengan `smec/asgi.py`. Daphne melayani HTTP dan WebSocket. `runserver` juga memakai Daphne karena `daphne` ada di `INSTALLED_APPS`.
+- Setelah commit, ingest mengirim titik baru ke grup `sensor-<id>` (`monitoring/live.py`). Karena dikirim setelah commit, browser tidak pernah menerima data yang di-rollback.
+- Consumer `SensorLiveConsumer`: hanya pengguna login dengan role pemantauan yang bisa terhubung. Sensor yang tidak ada ditolak. Browser hanya menerima.
+- Halaman sensor menambahkan titik ke grafik yang sudah ada, dengan indikator status dan percobaan ulang otomatis (1 s sampai 30 s).
+- Redis dipakai bila `REDIS_URL` diisi (produksi). Tanpa itu, in-memory layer hanya berlaku dalam satu proses.
+- Verifikasi: 177 test lulus. Browser sungguhan terhubung ke server, lalu poller Modbus (proses terpisah) menerbitkan dua pembacaan lewat Redis. Grafik bertambah dari 6 ke 8 titik tanpa reload.
+- Temuan: redis-py 8.2 menyebabkan read timeout pada channels-redis 4.3. redis-py 5.3 berfungsi, jadi versinya dipin di `requirements.txt`.
+- Belum diuji: beberapa proses web di belakang Nginx dengan Redis sungguhan di server produksi; konfigurasi Nginx untuk `/ws/` belum dijalankan.
+- Kartu statistik tidak ikut diperbarui. Halaman perlu dimuat ulang untuk itu.
+
+## Pengerjaan sebelumnya: integrasi perangkat fisik (Phase 13)
 
 - Pipeline ingest dipindah ke `monitoring/ingest.py`. HTTP, MQTT, dan Modbus memakai fungsi yang sama, sehingga aturan validasi, kalibrasi, dan duplikat hanya ada di satu tempat.
 - MQTT: `monitoring/mqtt.py` dan `manage.py mqtt_ingest`. Perangkat menerbitkan ke `smec/<serial>/readings`. Keamanan dari ACL broker (akun per perangkat, hanya boleh menulis ke topiknya).

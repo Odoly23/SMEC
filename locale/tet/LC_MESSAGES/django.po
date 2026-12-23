@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 14:29+0900\n"
+"POT-Creation-Date: 2026-12-23 14:35+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: tet\n"
@@ -22,7 +22,7 @@ msgstr "Perangkat IoT"
 
 #: iot/forms.py:20 iot/templates/iot/device_detail.html:25
 #: iot/templates/iot/device_list.html:37
-#: monitoring/templates/monitoring/monitoring.html:64 monitoring/views.py:112
+#: monitoring/templates/monitoring/monitoring.html:64 monitoring/views.py:114
 msgid "Machine"
 msgstr "Mesin"
 
@@ -56,27 +56,22 @@ msgstr "Seluk"
 msgid "HTTP with device key"
 msgstr "HTTP ho kódigu perangkat"
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:28
 msgid "MQTT (topic smec/<serial>/readings)"
 msgstr "MQTT (topiku smec/<serial>/readings)"
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:29
 msgid "Modbus TCP (polled by SMEC)"
 msgstr "Modbus TCP (SMEC mak foti dadus)"
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:33
 msgid "Unsigned 16-bit (1 register)"
 msgstr "16-bit la-sinal (registu 1)"
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:34
 msgid "Signed 16-bit (1 register)"
 msgstr "16-bit ho sinal (registu 1)"
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:35
 msgid "32-bit float (2 registers, big-endian)"
 msgstr "float 32-bit (registu 2, big-endian)"
@@ -145,32 +140,26 @@ msgstr "estadu"
 msgid "last seen"
 msgstr "haree ikus iha"
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:89
 msgid "host"
 msgstr "host"
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:89
 msgid "IP address or host name (Modbus TCP only)."
 msgstr "Endereçu IP ka naran host (Modbus TCP deit)."
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:92
 msgid "port"
 msgstr "portu"
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:92
 msgid "Leave empty for the Modbus default, 502."
 msgstr "Lakon ho vazia atu uza portu Modbus padrão, 502."
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:95
 msgid "unit ID"
 msgstr "ID unidade"
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:95
 msgid "Modbus slave address of the device."
 msgstr "Endereçu slave Modbus husi perangkat."
@@ -193,7 +182,6 @@ msgstr "perangkat"
 msgid "devices"
 msgstr "perangkat sira"
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:120
 msgid "A Modbus TCP device needs an IP address or host name."
 msgstr "Perangkat Modbus TCP presiza endereçu IP ka naran host."
@@ -218,27 +206,22 @@ msgstr "Aumenta ba leitura hotu husi sensor ne'e."
 msgid "active"
 msgstr "aktivu"
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:161
 msgid "register address"
 msgstr "endereçu registu"
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:161
 msgid "Holding register number (Modbus TCP only)."
 msgstr "Númeru registu holding (Modbus TCP deit)."
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:164
 msgid "data type"
 msgstr "tipu dadus"
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:167
 msgid "scale"
 msgstr "eskala"
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:171
 msgid ""
 "The raw register value is multiplied by this before the offset is added."
@@ -253,13 +236,12 @@ msgstr "sensor"
 msgid "sensors"
 msgstr "sensor sira"
 
-#. REVIEW: draft Tetun, pending native review
 #: iot/models.py:192
 msgid "Give the register address for this Modbus device."
 msgstr "Fo endereçu registu ba perangkat Modbus ne'e."
 
 #: iot/templates/iot/device_api_key.html:7
-#: iot/templates/iot/device_detail.html:34
+#: iot/templates/iot/device_detail.html:35
 msgid "Device key"
 msgstr "Kódigu perangkat"
 
@@ -297,7 +279,7 @@ msgstr ""
 
 #: iot/templates/iot/device_confirm_delete.html:11
 #: iot/templates/iot/device_detail.html:16
-#: iot/templates/iot/device_detail.html:71
+#: iot/templates/iot/device_detail.html:73
 #: iot/templates/iot/sensor_confirm_delete.html:11
 #: locations/templates/locations/building_confirm_delete.html:11
 #: locations/templates/locations/location_confirm_delete.html:11
@@ -331,7 +313,7 @@ msgid "Breadcrumb"
 msgstr "Dalan navegasaun"
 
 #: iot/templates/iot/device_detail.html:15
-#: iot/templates/iot/device_detail.html:70
+#: iot/templates/iot/device_detail.html:72
 #: iot/templates/iot/device_list.html:53
 #: locations/templates/locations/location_detail.html:17
 #: locations/templates/locations/location_detail.html:52
@@ -359,45 +341,45 @@ msgstr "Haree ikus iha"
 msgid "Never"
 msgstr "Seidauk nunka"
 
-#: iot/templates/iot/device_detail.html:36
+#: iot/templates/iot/device_detail.html:37
 msgid "Key issued"
 msgstr "Kódigu iha ona"
 
-#: iot/templates/iot/device_detail.html:36
+#: iot/templates/iot/device_detail.html:37
 msgid "No key"
 msgstr "Seidauk iha kódigu"
 
-#: iot/templates/iot/device_detail.html:38
+#: iot/templates/iot/device_detail.html:39
 msgid "The current key will stop working immediately. Create a new key?"
 msgstr "Kódigu atual sei la servisu iha momentu ne'e. Kria kódigu foun?"
 
-#: iot/templates/iot/device_detail.html:40
+#: iot/templates/iot/device_detail.html:41
 msgid "Create new key"
 msgstr "Kria kódigu foun"
 
-#: iot/templates/iot/device_detail.html:46
+#: iot/templates/iot/device_detail.html:48
 msgid "Sensors"
 msgstr "Sensor sira"
 
-#: iot/templates/iot/device_detail.html:47 iot/views.py:154
+#: iot/templates/iot/device_detail.html:49 iot/views.py:154
 msgid "New sensor"
 msgstr "Sensor foun"
 
-#: iot/templates/iot/device_detail.html:55
+#: iot/templates/iot/device_detail.html:57
 #: monitoring/templates/monitoring/monitoring.html:31
-#: monitoring/templates/monitoring/monitoring.html:65 monitoring/views.py:113
+#: monitoring/templates/monitoring/monitoring.html:65 monitoring/views.py:115
 msgid "Sensor type"
 msgstr "Tipu sensor"
 
-#: iot/templates/iot/device_detail.html:56 monitoring/views.py:113
+#: iot/templates/iot/device_detail.html:58 monitoring/views.py:115
 msgid "Unit"
 msgstr "Unidade"
 
-#: iot/templates/iot/device_detail.html:57
+#: iot/templates/iot/device_detail.html:59
 msgid "Calibration offset"
 msgstr "Ofsete kalibrasaun"
 
-#: iot/templates/iot/device_detail.html:58
+#: iot/templates/iot/device_detail.html:60
 #: iot/templates/iot/device_list.html:16 iot/templates/iot/device_list.html:38
 #: locations/templates/locations/location_detail.html:41
 #: locations/templates/locations/location_list.html:26
@@ -407,7 +389,7 @@ msgstr "Ofsete kalibrasaun"
 msgid "Status"
 msgstr "Estadu"
 
-#: iot/templates/iot/device_detail.html:59
+#: iot/templates/iot/device_detail.html:61
 #: iot/templates/iot/device_list.html:40
 #: locations/templates/locations/location_detail.html:42
 #: locations/templates/locations/location_list.html:27
@@ -416,21 +398,21 @@ msgstr "Estadu"
 msgid "Actions"
 msgstr "Asaun sira"
 
-#: iot/templates/iot/device_detail.html:68
+#: iot/templates/iot/device_detail.html:70
 #: locations/templates/locations/location_detail.html:14
 #: locations/templates/locations/location_detail.html:50
 #: locations/templates/locations/location_list.html:39
 msgid "Active"
 msgstr "Aktivu"
 
-#: iot/templates/iot/device_detail.html:68
+#: iot/templates/iot/device_detail.html:70
 #: locations/templates/locations/location_detail.html:14
 #: locations/templates/locations/location_detail.html:50
 #: locations/templates/locations/location_list.html:41
 msgid "Inactive"
 msgstr "La aktivu"
 
-#: iot/templates/iot/device_detail.html:79
+#: iot/templates/iot/device_detail.html:81
 msgid "This device has no sensors yet."
 msgstr "Perangkat ne'e seidauk iha sensor."
 
@@ -850,7 +832,7 @@ msgstr "Ita hakarak hasai mesin “%(name)s” ka? Ida ne'e la bele fila fali."
 
 #: machines/templates/machines/machine_detail.html:21
 #: machines/templates/machines/machine_list.html:16
-#: machines/templates/machines/machine_list.html:45 monitoring/views.py:112
+#: machines/templates/machines/machine_list.html:45 monitoring/views.py:114
 msgid "Location"
 msgstr "Lokalizasaun"
 
@@ -1037,7 +1019,7 @@ msgstr "Perangkat ne'e nonaktivu."
 msgid "Send a list named readings with 1 to %(max)s items."
 msgstr "Haruka lista naran readings ho item 1 to %(max)s."
 
-#: monitoring/ingest.py:35
+#: monitoring/ingest.py:38
 msgid "No active sensor of this type on this device."
 msgstr "Iha perangkat ne'e la iha sensor aktivu ho tipu ida ne'e."
 
@@ -1096,7 +1078,7 @@ msgid "MONITORING"
 msgstr "MONITORIZASAUN"
 
 #: monitoring/templates/monitoring/monitoring.html:22
-#: monitoring/templates/monitoring/monitoring.html:63 monitoring/views.py:112
+#: monitoring/templates/monitoring/monitoring.html:63 monitoring/views.py:114
 msgid "Device"
 msgstr "Perangkat"
 
@@ -1138,12 +1120,12 @@ msgid "Measured at"
 msgstr "Oras medisaun"
 
 #: monitoring/templates/monitoring/monitoring.html:66
-#: monitoring/templates/monitoring/monitoring.html:175 monitoring/views.py:113
+#: monitoring/templates/monitoring/monitoring.html:175 monitoring/views.py:115
 msgid "Value"
 msgstr "Valór"
 
 #: monitoring/templates/monitoring/monitoring.html:67
-#: monitoring/templates/monitoring/monitoring.html:176 monitoring/views.py:113
+#: monitoring/templates/monitoring/monitoring.html:176 monitoring/views.py:115
 msgid "Quality"
 msgstr "Kualidade"
 
@@ -1195,11 +1177,31 @@ msgstr "Pontu 5000 dahuluk de'it mak hatudu. Hatuir data atu hare hotu."
 msgid "The chart could not be loaded. Try again."
 msgstr "Grafiku la loke. Tenta fali."
 
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/templates/monitoring/monitoring.html:223
+msgid "Live"
+msgstr "Dadus ao vivo"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/templates/monitoring/monitoring.html:224
+msgid "Reconnecting…"
+msgstr "Koneta fali…"
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/templates/monitoring/monitoring.html:225
+msgid "Live updates are only for periods that end today."
+msgstr "Dadus diretu deit ba períodu ne'ebé remata ohin."
+
+#. REVIEW: draft Tetun, pending native review
+#: monitoring/templates/monitoring/monitoring.html:226
+msgid "Live updates stopped."
+msgstr "Dadus diretu para ona."
+
 #: monitoring/views.py:71 monitoring/views.py:72 monitoring/views.py:100
 msgid "Monitoring"
 msgstr "Monitorizasaun"
 
-#: monitoring/views.py:112
+#: monitoring/views.py:114
 msgid "Measured at (local)"
 msgstr "Oras medisaun (lokál)"
 
@@ -1331,19 +1333,19 @@ msgstr "Loke"
 msgid "Device simulator"
 msgstr "Simulador perangkat"
 
-#: smec/settings.py:140
+#: smec/settings.py:144
 msgid "Tetun"
 msgstr "Tetun"
 
-#: smec/settings.py:141
+#: smec/settings.py:145
 msgid "Bahasa Indonesia"
 msgstr "Bahasa Indonesia"
 
-#: smec/settings.py:142
+#: smec/settings.py:146
 msgid "English"
 msgstr "Ingles"
 
-#: smec/settings.py:143
+#: smec/settings.py:147
 msgid "Português"
 msgstr "Português"
 

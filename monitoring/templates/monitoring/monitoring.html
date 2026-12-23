@@ -146,7 +146,7 @@
 		<div class="col-md-12">
 			<div class="card">
 				<div class="card-header d-flex justify-content-between align-items-center">
-					<span>{% translate "Chart" %} · {{ filters.from }} – {{ filters.to }}</span>
+					<span>{% translate "Chart" %} · {{ filters.from }} – {{ filters.to }} <span id="live_status" class="badge badge-secondary ml-2"></span></span>
 					<a class="btn btn-sm btn-outline-secondary" href="{% url 'monitoring:export' %}?{{ query }}&amp;sensor_type={{ sensor.sensor_type }}&amp;device={{ sensor.device_id }}"><i class="fa fa-download"></i> {% translate "Export CSV" %}</a>
 				</div>
 				<div class="card-body">
@@ -220,10 +220,73 @@
 {% if page == "detail" %}
 {% translate "Only the first 5000 points are shown. Narrow the dates to see all." as msg_truncated %}
 {% translate "The chart could not be loaded. Try again." as msg_chart_error %}
+{% translate "Live" as msg_live %}
+{% translate "Reconnecting…" as msg_reconnecting %}
+{% translate "Live updates are only for periods that end today." as msg_past %}
+{% translate "Live updates stopped." as msg_stopped %}
 <script src="{% static 'main/js/highcharts.js' %}"></script>
 <script type="text/javascript">
 	$(document).ready(function () {
+		var SENSOR_ID = {{ sensor.pk }};
+		var MAX_POINTS = 5000;
+		var MSG_LIVE = "{{ msg_live|escapejs }}";
+		var MSG_RECONNECTING = "{{ msg_reconnecting|escapejs }}";
+		var MSG_PAST = "{{ msg_past|escapejs }}";
+		var MSG_STOPPED = "{{ msg_stopped|escapejs }}";
 		var endpoint = "{% url 'monitoring:api_series' sensor.pk %}?{{ query|escapejs }}";
+		var liveAllowed = {% if live_allowed %}true{% else %}false{% endif %};
+		var $status = $("#live_status");
+
+		function setStatus(text, cls) {
+			$status.text(text)
+				.removeClass("badge-secondary badge-success badge-warning badge-danger")
+				.addClass(cls);
+		}
+
+		// Adds new readings to the chart as they arrive. Reconnects with a growing delay (1 s up to 30 s).
+		function startLive(chart) {
+			var series = chart.series[0];
+			var lastX = series.points.length ? series.points[series.points.length - 1].x : 0;
+			var retryDelay = 1000;
+
+			function connect() {
+				var scheme = window.location.protocol === "https:" ? "wss://" : "ws://";
+				var socket = new WebSocket(scheme + window.location.host + "/ws/monitoring/sensor/" + SENSOR_ID + "/");
+
+				socket.onopen = function () {
+					retryDelay = 1000;
+					setStatus(MSG_LIVE, "badge-success");
+				};
+
+				socket.onmessage = function (event) {
+					var data = JSON.parse(event.data);
+					if (data.type !== "points" || data.sensor !== SENSOR_ID) {
+						return;
+					}
+					data.points.forEach(function (point) {
+						// The server may send a reading again (device retry). Skip anything not newer than the last point.
+						if (point[0] <= lastX) {
+							return;
+						}
+						lastX = point[0];
+						series.addPoint(point, false, series.points.length >= MAX_POINTS);
+					});
+					chart.redraw();
+				};
+
+				socket.onclose = function (event) {
+					// 4403: not allowed, 4404: sensor gone. Retrying would not help.
+					if (event.code === 4403 || event.code === 4404) {
+						setStatus(MSG_STOPPED, "badge-danger");
+						return;
+					}
+					setStatus(MSG_RECONNECTING, "badge-warning");
+					setTimeout(connect, retryDelay);
+					retryDelay = Math.min(retryDelay * 2, 30000);
+				};
+			}
+			connect();
+		}
 
 		$.ajax({
 			method: "GET",
@@ -232,7 +295,7 @@
 				if (data.truncated) {
 					$("#chart_note").text("{{ msg_truncated|escapejs }}");
 				}
-				Highcharts.chart('chart_sensor', {
+				var chart = Highcharts.chart('chart_sensor', {
 					chart: { type: 'line', zoomType: 'x', height: 320 },
 					title: { text: '' },
 					xAxis: { type: 'datetime' },
@@ -241,6 +304,11 @@
 					legend: { enabled: false },
 					series: data.series
 				});
+				if (liveAllowed && typeof WebSocket !== "undefined") {
+					startLive(chart);
+				} else {
+					setStatus(MSG_PAST, "badge-secondary");
+				}
 			},
 			error: function (error_data) {
 				console.log("Error fetching chart data", error_data);

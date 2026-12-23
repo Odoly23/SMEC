@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 14:29+0900\n"
+"POT-Creation-Date: 2026-12-23 14:35+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: pt\n"
@@ -22,7 +22,7 @@ msgstr "Dispositivos IoT"
 
 #: iot/forms.py:20 iot/templates/iot/device_detail.html:25
 #: iot/templates/iot/device_list.html:37
-#: monitoring/templates/monitoring/monitoring.html:64 monitoring/views.py:112
+#: monitoring/templates/monitoring/monitoring.html:64 monitoring/views.py:114
 msgid "Machine"
 msgstr "Máquina"
 
@@ -242,7 +242,7 @@ msgid "Give the register address for this Modbus device."
 msgstr "Indique o endereço do registo deste dispositivo Modbus."
 
 #: iot/templates/iot/device_api_key.html:7
-#: iot/templates/iot/device_detail.html:34
+#: iot/templates/iot/device_detail.html:35
 msgid "Device key"
 msgstr "Chave do dispositivo"
 
@@ -281,7 +281,7 @@ msgstr ""
 
 #: iot/templates/iot/device_confirm_delete.html:11
 #: iot/templates/iot/device_detail.html:16
-#: iot/templates/iot/device_detail.html:71
+#: iot/templates/iot/device_detail.html:73
 #: iot/templates/iot/sensor_confirm_delete.html:11
 #: locations/templates/locations/building_confirm_delete.html:11
 #: locations/templates/locations/location_confirm_delete.html:11
@@ -315,7 +315,7 @@ msgid "Breadcrumb"
 msgstr "Caminho de navegação"
 
 #: iot/templates/iot/device_detail.html:15
-#: iot/templates/iot/device_detail.html:70
+#: iot/templates/iot/device_detail.html:72
 #: iot/templates/iot/device_list.html:53
 #: locations/templates/locations/location_detail.html:17
 #: locations/templates/locations/location_detail.html:52
@@ -343,46 +343,46 @@ msgstr "Visto pela última vez"
 msgid "Never"
 msgstr "Nunca"
 
-#: iot/templates/iot/device_detail.html:36
+#: iot/templates/iot/device_detail.html:37
 msgid "Key issued"
 msgstr "Chave emitida"
 
-#: iot/templates/iot/device_detail.html:36
+#: iot/templates/iot/device_detail.html:37
 msgid "No key"
 msgstr "Sem chave"
 
-#: iot/templates/iot/device_detail.html:38
+#: iot/templates/iot/device_detail.html:39
 msgid "The current key will stop working immediately. Create a new key?"
 msgstr ""
 "A chave atual deixará de funcionar imediatamente. Criar uma nova chave?"
 
-#: iot/templates/iot/device_detail.html:40
+#: iot/templates/iot/device_detail.html:41
 msgid "Create new key"
 msgstr "Criar nova chave"
 
-#: iot/templates/iot/device_detail.html:46
+#: iot/templates/iot/device_detail.html:48
 msgid "Sensors"
 msgstr "Sensores"
 
-#: iot/templates/iot/device_detail.html:47 iot/views.py:154
+#: iot/templates/iot/device_detail.html:49 iot/views.py:154
 msgid "New sensor"
 msgstr "Novo sensor"
 
-#: iot/templates/iot/device_detail.html:55
+#: iot/templates/iot/device_detail.html:57
 #: monitoring/templates/monitoring/monitoring.html:31
-#: monitoring/templates/monitoring/monitoring.html:65 monitoring/views.py:113
+#: monitoring/templates/monitoring/monitoring.html:65 monitoring/views.py:115
 msgid "Sensor type"
 msgstr "Tipo de sensor"
 
-#: iot/templates/iot/device_detail.html:56 monitoring/views.py:113
+#: iot/templates/iot/device_detail.html:58 monitoring/views.py:115
 msgid "Unit"
 msgstr "Unidade"
 
-#: iot/templates/iot/device_detail.html:57
+#: iot/templates/iot/device_detail.html:59
 msgid "Calibration offset"
 msgstr "Desvio de calibração"
 
-#: iot/templates/iot/device_detail.html:58
+#: iot/templates/iot/device_detail.html:60
 #: iot/templates/iot/device_list.html:16 iot/templates/iot/device_list.html:38
 #: locations/templates/locations/location_detail.html:41
 #: locations/templates/locations/location_list.html:26
@@ -392,7 +392,7 @@ msgstr "Desvio de calibração"
 msgid "Status"
 msgstr "Estado"
 
-#: iot/templates/iot/device_detail.html:59
+#: iot/templates/iot/device_detail.html:61
 #: iot/templates/iot/device_list.html:40
 #: locations/templates/locations/location_detail.html:42
 #: locations/templates/locations/location_list.html:27
@@ -401,21 +401,21 @@ msgstr "Estado"
 msgid "Actions"
 msgstr "Ações"
 
-#: iot/templates/iot/device_detail.html:68
+#: iot/templates/iot/device_detail.html:70
 #: locations/templates/locations/location_detail.html:14
 #: locations/templates/locations/location_detail.html:50
 #: locations/templates/locations/location_list.html:39
 msgid "Active"
 msgstr "Ativo"
 
-#: iot/templates/iot/device_detail.html:68
+#: iot/templates/iot/device_detail.html:70
 #: locations/templates/locations/location_detail.html:14
 #: locations/templates/locations/location_detail.html:50
 #: locations/templates/locations/location_list.html:41
 msgid "Inactive"
 msgstr "Inativo"
 
-#: iot/templates/iot/device_detail.html:79
+#: iot/templates/iot/device_detail.html:81
 msgid "This device has no sensors yet."
 msgstr "Este dispositivo ainda não tem sensores."
 
@@ -848,7 +848,7 @@ msgstr ""
 
 #: machines/templates/machines/machine_detail.html:21
 #: machines/templates/machines/machine_list.html:16
-#: machines/templates/machines/machine_list.html:45 monitoring/views.py:112
+#: machines/templates/machines/machine_list.html:45 monitoring/views.py:114
 msgid "Location"
 msgstr "Localização"
 
@@ -1036,7 +1036,7 @@ msgstr "Este dispositivo está desativado."
 msgid "Send a list named readings with 1 to %(max)s items."
 msgstr "Envie uma lista chamada readings com 1 a %(max)s itens."
 
-#: monitoring/ingest.py:35
+#: monitoring/ingest.py:38
 msgid "No active sensor of this type on this device."
 msgstr "Não há sensor ativo deste tipo neste dispositivo."
 
@@ -1095,7 +1095,7 @@ msgid "MONITORING"
 msgstr "MONITORIZAÇÃO"
 
 #: monitoring/templates/monitoring/monitoring.html:22
-#: monitoring/templates/monitoring/monitoring.html:63 monitoring/views.py:112
+#: monitoring/templates/monitoring/monitoring.html:63 monitoring/views.py:114
 msgid "Device"
 msgstr "Dispositivo"
 
@@ -1137,12 +1137,12 @@ msgid "Measured at"
 msgstr "Data da medição"
 
 #: monitoring/templates/monitoring/monitoring.html:66
-#: monitoring/templates/monitoring/monitoring.html:175 monitoring/views.py:113
+#: monitoring/templates/monitoring/monitoring.html:175 monitoring/views.py:115
 msgid "Value"
 msgstr "Valor"
 
 #: monitoring/templates/monitoring/monitoring.html:67
-#: monitoring/templates/monitoring/monitoring.html:176 monitoring/views.py:113
+#: monitoring/templates/monitoring/monitoring.html:176 monitoring/views.py:115
 msgid "Quality"
 msgstr "Qualidade"
 
@@ -1195,11 +1195,27 @@ msgstr ""
 msgid "The chart could not be loaded. Try again."
 msgstr "Não foi possível carregar o gráfico. Tente novamente."
 
+#: monitoring/templates/monitoring/monitoring.html:223
+msgid "Live"
+msgstr "Ao vivo"
+
+#: monitoring/templates/monitoring/monitoring.html:224
+msgid "Reconnecting…"
+msgstr "A reconectar…"
+
+#: monitoring/templates/monitoring/monitoring.html:225
+msgid "Live updates are only for periods that end today."
+msgstr "As atualizações ao vivo são apenas para períodos que terminam hoje."
+
+#: monitoring/templates/monitoring/monitoring.html:226
+msgid "Live updates stopped."
+msgstr "As atualizações ao vivo pararam."
+
 #: monitoring/views.py:71 monitoring/views.py:72 monitoring/views.py:100
 msgid "Monitoring"
 msgstr "Monitorização"
 
-#: monitoring/views.py:112
+#: monitoring/views.py:114
 msgid "Measured at (local)"
 msgstr "Data da medição (local)"
 
@@ -1331,19 +1347,19 @@ msgstr "Abrir"
 msgid "Device simulator"
 msgstr "Simulador de dispositivo"
 
-#: smec/settings.py:140
+#: smec/settings.py:144
 msgid "Tetun"
 msgstr "Tétum"
 
-#: smec/settings.py:141
+#: smec/settings.py:145
 msgid "Bahasa Indonesia"
 msgstr "Bahasa Indonésia"
 
-#: smec/settings.py:142
+#: smec/settings.py:146
 msgid "English"
 msgstr "Inglês"
 
-#: smec/settings.py:143
+#: smec/settings.py:147
 msgid "Português"
 msgstr "Português"
 

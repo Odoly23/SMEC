@@ -98,6 +98,8 @@ def monitoring_sensor(request, pk):
         "query": urllib.parse.urlencode({"from": date_from.isoformat(), "to": date_to.isoformat()}),
         "title": f"{sensor.get_sensor_type_display()} · {sensor.device.serial_number}",
         "legend": _("Monitoring"),
+        # Live points are added only when the chart ends today; a past period must not change.
+        "live_allowed": date_to >= timezone.localdate(),
     }
     return render(request, "monitoring/monitoring.html", context)
 

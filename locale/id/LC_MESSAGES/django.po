@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 14:29+0900\n"
+"POT-Creation-Date: 2026-12-23 14:35+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: id\n"
@@ -22,7 +22,7 @@ msgstr "Perangkat IoT"
 
 #: iot/forms.py:20 iot/templates/iot/device_detail.html:25
 #: iot/templates/iot/device_list.html:37
-#: monitoring/templates/monitoring/monitoring.html:64 monitoring/views.py:112
+#: monitoring/templates/monitoring/monitoring.html:64 monitoring/views.py:114
 msgid "Machine"
 msgstr "Mesin"
 
@@ -241,7 +241,7 @@ msgid "Give the register address for this Modbus device."
 msgstr "Isi alamat register untuk perangkat Modbus ini."
 
 #: iot/templates/iot/device_api_key.html:7
-#: iot/templates/iot/device_detail.html:34
+#: iot/templates/iot/device_detail.html:35
 msgid "Device key"
 msgstr "Kunci perangkat"
 
@@ -281,7 +281,7 @@ msgstr ""
 
 #: iot/templates/iot/device_confirm_delete.html:11
 #: iot/templates/iot/device_detail.html:16
-#: iot/templates/iot/device_detail.html:71
+#: iot/templates/iot/device_detail.html:73
 #: iot/templates/iot/sensor_confirm_delete.html:11
 #: locations/templates/locations/building_confirm_delete.html:11
 #: locations/templates/locations/location_confirm_delete.html:11
@@ -315,7 +315,7 @@ msgid "Breadcrumb"
 msgstr "Jejak navigasi"
 
 #: iot/templates/iot/device_detail.html:15
-#: iot/templates/iot/device_detail.html:70
+#: iot/templates/iot/device_detail.html:72
 #: iot/templates/iot/device_list.html:53
 #: locations/templates/locations/location_detail.html:17
 #: locations/templates/locations/location_detail.html:52
@@ -343,45 +343,45 @@ msgstr "Terakhir terlihat"
 msgid "Never"
 msgstr "Belum pernah"
 
-#: iot/templates/iot/device_detail.html:36
+#: iot/templates/iot/device_detail.html:37
 msgid "Key issued"
 msgstr "Kunci sudah dibuat"
 
-#: iot/templates/iot/device_detail.html:36
+#: iot/templates/iot/device_detail.html:37
 msgid "No key"
 msgstr "Belum ada kunci"
 
-#: iot/templates/iot/device_detail.html:38
+#: iot/templates/iot/device_detail.html:39
 msgid "The current key will stop working immediately. Create a new key?"
 msgstr "Kunci saat ini akan langsung tidak berlaku. Buat kunci baru?"
 
-#: iot/templates/iot/device_detail.html:40
+#: iot/templates/iot/device_detail.html:41
 msgid "Create new key"
 msgstr "Buat kunci baru"
 
-#: iot/templates/iot/device_detail.html:46
+#: iot/templates/iot/device_detail.html:48
 msgid "Sensors"
 msgstr "Sensor"
 
-#: iot/templates/iot/device_detail.html:47 iot/views.py:154
+#: iot/templates/iot/device_detail.html:49 iot/views.py:154
 msgid "New sensor"
 msgstr "Sensor baru"
 
-#: iot/templates/iot/device_detail.html:55
+#: iot/templates/iot/device_detail.html:57
 #: monitoring/templates/monitoring/monitoring.html:31
-#: monitoring/templates/monitoring/monitoring.html:65 monitoring/views.py:113
+#: monitoring/templates/monitoring/monitoring.html:65 monitoring/views.py:115
 msgid "Sensor type"
 msgstr "Jenis sensor"
 
-#: iot/templates/iot/device_detail.html:56 monitoring/views.py:113
+#: iot/templates/iot/device_detail.html:58 monitoring/views.py:115
 msgid "Unit"
 msgstr "Satuan"
 
-#: iot/templates/iot/device_detail.html:57
+#: iot/templates/iot/device_detail.html:59
 msgid "Calibration offset"
 msgstr "Offset kalibrasi"
 
-#: iot/templates/iot/device_detail.html:58
+#: iot/templates/iot/device_detail.html:60
 #: iot/templates/iot/device_list.html:16 iot/templates/iot/device_list.html:38
 #: locations/templates/locations/location_detail.html:41
 #: locations/templates/locations/location_list.html:26
@@ -391,7 +391,7 @@ msgstr "Offset kalibrasi"
 msgid "Status"
 msgstr "Status"
 
-#: iot/templates/iot/device_detail.html:59
+#: iot/templates/iot/device_detail.html:61
 #: iot/templates/iot/device_list.html:40
 #: locations/templates/locations/location_detail.html:42
 #: locations/templates/locations/location_list.html:27
@@ -400,21 +400,21 @@ msgstr "Status"
 msgid "Actions"
 msgstr "Tindakan"
 
-#: iot/templates/iot/device_detail.html:68
+#: iot/templates/iot/device_detail.html:70
 #: locations/templates/locations/location_detail.html:14
 #: locations/templates/locations/location_detail.html:50
 #: locations/templates/locations/location_list.html:39
 msgid "Active"
 msgstr "Aktif"
 
-#: iot/templates/iot/device_detail.html:68
+#: iot/templates/iot/device_detail.html:70
 #: locations/templates/locations/location_detail.html:14
 #: locations/templates/locations/location_detail.html:50
 #: locations/templates/locations/location_list.html:41
 msgid "Inactive"
 msgstr "Tidak aktif"
 
-#: iot/templates/iot/device_detail.html:79
+#: iot/templates/iot/device_detail.html:81
 msgid "This device has no sensors yet."
 msgstr "Perangkat ini belum memiliki sensor."
 
@@ -842,7 +842,7 @@ msgstr ""
 
 #: machines/templates/machines/machine_detail.html:21
 #: machines/templates/machines/machine_list.html:16
-#: machines/templates/machines/machine_list.html:45 monitoring/views.py:112
+#: machines/templates/machines/machine_list.html:45 monitoring/views.py:114
 msgid "Location"
 msgstr "Lokasi"
 
@@ -1029,7 +1029,7 @@ msgstr "Perangkat ini nonaktif."
 msgid "Send a list named readings with 1 to %(max)s items."
 msgstr "Kirim daftar bernama readings dengan 1 sampai %(max)s item."
 
-#: monitoring/ingest.py:35
+#: monitoring/ingest.py:38
 msgid "No active sensor of this type on this device."
 msgstr "Tidak ada sensor aktif dengan jenis ini pada perangkat ini."
 
@@ -1088,7 +1088,7 @@ msgid "MONITORING"
 msgstr "MONITORING"
 
 #: monitoring/templates/monitoring/monitoring.html:22
-#: monitoring/templates/monitoring/monitoring.html:63 monitoring/views.py:112
+#: monitoring/templates/monitoring/monitoring.html:63 monitoring/views.py:114
 msgid "Device"
 msgstr "Perangkat"
 
@@ -1130,12 +1130,12 @@ msgid "Measured at"
 msgstr "Waktu pengukuran"
 
 #: monitoring/templates/monitoring/monitoring.html:66
-#: monitoring/templates/monitoring/monitoring.html:175 monitoring/views.py:113
+#: monitoring/templates/monitoring/monitoring.html:175 monitoring/views.py:115
 msgid "Value"
 msgstr "Nilai"
 
 #: monitoring/templates/monitoring/monitoring.html:67
-#: monitoring/templates/monitoring/monitoring.html:176 monitoring/views.py:113
+#: monitoring/templates/monitoring/monitoring.html:176 monitoring/views.py:115
 msgid "Quality"
 msgstr "Kualitas"
 
@@ -1189,11 +1189,27 @@ msgstr ""
 msgid "The chart could not be loaded. Try again."
 msgstr "Grafik tidak dapat dimuat. Coba lagi."
 
+#: monitoring/templates/monitoring/monitoring.html:223
+msgid "Live"
+msgstr "Langsung"
+
+#: monitoring/templates/monitoring/monitoring.html:224
+msgid "Reconnecting…"
+msgstr "Menyambung ulang…"
+
+#: monitoring/templates/monitoring/monitoring.html:225
+msgid "Live updates are only for periods that end today."
+msgstr "Data langsung hanya untuk periode yang berakhir hari ini."
+
+#: monitoring/templates/monitoring/monitoring.html:226
+msgid "Live updates stopped."
+msgstr "Pembaruan langsung berhenti."
+
 #: monitoring/views.py:71 monitoring/views.py:72 monitoring/views.py:100
 msgid "Monitoring"
 msgstr "Monitoring"
 
-#: monitoring/views.py:112
+#: monitoring/views.py:114
 msgid "Measured at (local)"
 msgstr "Waktu pengukuran (lokal)"
 
@@ -1325,19 +1341,19 @@ msgstr "Buka"
 msgid "Device simulator"
 msgstr "Simulator perangkat"
 
-#: smec/settings.py:140
+#: smec/settings.py:144
 msgid "Tetun"
 msgstr "Tetun"
 
-#: smec/settings.py:141
+#: smec/settings.py:145
 msgid "Bahasa Indonesia"
 msgstr "Bahasa Indonesia"
 
-#: smec/settings.py:142
+#: smec/settings.py:146
 msgid "English"
 msgstr "Inggris"
 
-#: smec/settings.py:143
+#: smec/settings.py:147
 msgid "Português"
 msgstr "Português"
 

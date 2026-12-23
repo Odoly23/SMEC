@@ -12,8 +12,9 @@ Browser / perangkat IoT
    Nginx  ── melayani file static (STATIC_ROOT) dan media (MEDIA_ROOT)
         │  proxy ke 127.0.0.1:8000
         ▼
-   Gunicorn ── menjalankan Django (smec.wsgi)
+   Daphne ── menjalankan Django (HTTP) dan Channels (WebSocket) lewat smec.asgi
         │
+        ├──▶ Redis (channel layer; dipakai juga oleh mqtt_ingest dan modbus_poll)
         ▼
    MySQL 8 (database smec)
 ```
@@ -21,10 +22,10 @@ Browser / perangkat IoT
 - **Browser** memakai halaman HTML dengan login user.
 - **Perangkat IoT** memakai endpoint `/monitoring/api/readings/` dengan header
   `X-Device-Serial` dan `X-Device-Key`. Tidak memakai sesi atau CSRF.
-- **Gunicorn** adalah server aplikasi. Django tidak boleh dijalankan dengan `runserver` di produksi.
+- **Daphne** adalah server aplikasi. Ia melayani HTTP dan WebSocket. `runserver` tidak dipakai di produksi.
 - **Nginx** menerima HTTPS dan meneruskan permintaan. Nginx juga melayani file static, karena
   Django tidak melayani static saat `DEBUG` mati.
-- **Channels/WebSocket** (Phase 14) akan memakai server ASGI sendiri; belum dibahas di sini.
+- **Redis** dipakai untuk grafik langsung (WebSocket). Tanpa Redis, pembacaan dari `mqtt_ingest` dan `modbus_poll` tidak sampai ke browser.
 
 ## Variabel lingkungan
 
@@ -58,7 +59,7 @@ git clone https://github.com/Odoly23/SMEC.git /srv/smec
 cd /srv/smec
 git checkout claude/elegant-lamport-k04v1m
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt gunicorn
+.venv/bin/pip install -r requirements.txt
 cp .env.example .env   # lalu isi nilai produksi
 ```
 
@@ -72,27 +73,36 @@ cd /srv/smec
 
 `collectstatic` menyalin semua file static ke folder `staticfiles/`. Nginx membaca folder itu.
 
-## Menjalankan Gunicorn
+## Menjalankan Daphne dan Redis
 
 Coba secara manual dulu:
 
 ```bash
 cd /srv/smec
-.venv/bin/gunicorn smec.wsgi:application --bind 127.0.0.1:8000 --workers 3 --timeout 60
+.venv/bin/daphne -b 127.0.0.1 -p 8000 smec.asgi:application
 ```
+
+Daphne melayani HTTP dan WebSocket dalam satu proses. Untuk grafik langsung, Redis harus berjalan dan `REDIS_URL` harus diisi:
+
+```bash
+sudo apt install redis-server
+sudo systemctl enable --now redis-server
+```
+
+Di `.env`: `REDIS_URL=redis://127.0.0.1:6379/0`. Redis tidak boleh terbuka ke internet (biarkan `bind 127.0.0.1` di `/etc/redis/redis.conf`).
 
 Agar berjalan otomatis dan hidup lagi setelah server restart, buat service systemd
 `/etc/systemd/system/smec.service`:
 
 ```ini
 [Unit]
-Description=SMEC (Gunicorn)
-After=network.target
+Description=SMEC (Daphne)
+After=network.target redis-server.service
 
 [Service]
 WorkingDirectory=/srv/smec
 EnvironmentFile=/srv/smec/.env
-ExecStart=/srv/smec/.venv/bin/gunicorn smec.wsgi:application --bind 127.0.0.1:8000 --workers 3 --timeout 60
+ExecStart=/srv/smec/.venv/bin/daphne -b 127.0.0.1 -p 8000 smec.asgi:application
 Restart=always
 User=www-data
 
@@ -141,6 +151,17 @@ server {
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # WebSocket for live charts. The Upgrade headers are required, and the timeout is longer than the default.
+    location /ws/ {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 1h;
     }
 
     location / {
@@ -327,12 +348,23 @@ sudo systemctl enable --now smec-mqtt smec-modbus
 Modbus TCP tidak punya autentikasi. Jangan biarkan port 502 terbuka ke internet. Letakkan perangkat
 di jaringan lokal atau lewat VPN, lalu batasi akses di firewall ke server SMEC.
 
+## Grafik langsung
+
+Halaman sensor menerima pembacaan baru lewat WebSocket di `/ws/monitoring/sensor/<id>/`.
+Indikator **Dadus ao vivo** (Live) di kartu grafik menunjukkan koneksi aktif. Jika koneksi putus,
+halaman mencoba lagi sendiri (1 detik, lalu naik sampai 30 detik).
+
+- Hanya pengguna yang sudah login dengan role pemantauan (semua role saat ini) yang bisa terhubung.
+- Titik baru hanya ditambahkan jika periode grafik berakhir hari ini. Periode lampau tidak berubah.
+- Kartu statistik (jumlah, minimum, maksimum, rata-rata) dihitung saat halaman dibuka. Muat ulang halaman untuk memperbaruinya.
+- Pembacaan yang dikirim ulang oleh perangkat dilewati di grafik. Pembacaan yang datang terlambat (tidak lebih baru dari titik terakhir) juga dilewati, dan baru terlihat setelah halaman dimuat ulang.
+
 ## Hal yang perlu diperhatikan
 
 - **Cadangan database.** Gunakan `mysqldump` terjadwal dan simpan di tempat lain. Tabel pembacaan akan
   tumbuh cepat. Kebijakan penyimpanan (misalnya menghapus data mentah lama dan menyimpan agregasi)
   akan dibuat di Phase 15.
-- **Log.** Gunakan `journalctl -u smec` untuk log Gunicorn, dan `/var/log/nginx/` untuk log Nginx.
+- **Log.** Gunakan `journalctl -u smec` untuk log Daphne, dan `/var/log/nginx/` untuk log Nginx.
 - **Pembaruan kode.** `git pull`, lalu `pip install -r requirements.txt`, `migrate`,
   `collectstatic`, dan `systemctl restart smec`.
 - **Lisensi Highcharts.** Grafik memakai Highcharts 13.1.1, yang gratis untuk penggunaan non-komersial.

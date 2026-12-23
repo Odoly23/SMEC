@@ -44,6 +44,8 @@ CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
 # --- Applications ------------------------------------------------------------
 
 INSTALLED_APPS = [
+    # daphne first, so `runserver` serves WebSocket as well as HTTP.
+    "daphne",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -59,6 +61,7 @@ INSTALLED_APPS = [
     "simulator",
     "notifications",
     "rest_framework",
+    "channels",
 ]
 
 MIDDLEWARE = [
@@ -93,6 +96,7 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = "smec.wsgi.application"
+ASGI_APPLICATION = "smec.asgi.application"
 
 # --- Database (MySQL) --------------------------------------------------------
 
@@ -192,3 +196,12 @@ MQTT_PORT = int(os.environ.get("MQTT_PORT", "1883"))
 MQTT_USERNAME = os.environ.get("MQTT_USERNAME", "")
 MQTT_PASSWORD = os.environ.get("MQTT_PASSWORD", "")
 MQTT_CA_CERTS = os.environ.get("MQTT_CA_CERTS", "")
+
+# Live updates (Channels). Processes that store readings (mqtt_ingest, modbus_poll) are separate
+# from the web server, so production needs Redis: REDIS_URL=redis://127.0.0.1:6379/0.
+# Without it, the in-memory layer works only inside one process (fine for local development).
+REDIS_URL = os.environ.get("REDIS_URL", "")
+if REDIS_URL:
+    CHANNEL_LAYERS = {"default": {"BACKEND": "channels_redis.core.RedisChannelLayer", "CONFIG": {"hosts": [REDIS_URL]}}}
+else:
+    CHANNEL_LAYERS = {"default": {"BACKEND": "channels.layers.InMemoryChannelLayer"}}
