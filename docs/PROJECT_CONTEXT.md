@@ -28,6 +28,20 @@ Konsekuensi: dokumen ini tidak menyatakan adanya fitur yang sudah berjalan.
 Setiap item di roadmap berstatus "belum dimulai" sampai kode dan verifikasinya
 di-commit.
 
+## 2a. Identitas visual (logo)
+
+Logo diunggah pemilik (Funan Santalum, "Since 2019"; cap merah dengan bunga merah dan daun hijau).
+Warna antarmuka mengikuti logo:
+
+| Peran | Warna | Dipakai untuk |
+|-------|-------|---------------|
+| Merah (`--smec-red`) | `#A4041C` | Tombol utama, tautan, navigasi aktif, garis navbar |
+| Merah tua (`--smec-red-dark`) | `#7E0315` | Hover dan keadaan aktif |
+| Hijau (`--smec-green`) | `#0C6C24` | Aksen sekunder (kartu, garis footer) |
+
+Berkas: `static/img/logo.png` (512 px), `static/img/favicon.png` (64 px), `static/css/app.css`.
+Nama merek di navbar masih "SMEC"; konfirmasi dari pemilik apakah nama di logo yang dipakai.
+
 ## 3. Pengguna dan peran
 
 | Peran | Lingkup tanggung jawab (rancangan awal) |

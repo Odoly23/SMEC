@@ -6,6 +6,7 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import translation
+from django.utils.translation import gettext
 
 LOCALE_DIR = Path(settings.BASE_DIR) / "locale"
 QUOTED_RE = re.compile(r'^"(.*)"$')
@@ -218,13 +219,10 @@ class TranslationCatalogTests(TestCase):
             self.assertEqual(missing, [], f"Missing {lang} JS translations: {missing}")
 
     def test_untranslated_string_falls_back_to_source(self):
+        # Held in a variable so makemessages does not extract it into the catalogs.
+        untranslated = "A string that has no translation yet"
         with translation.override("tet"):
-            from django.utils.translation import gettext
-
-            self.assertEqual(
-                gettext("A string that has no translation yet"),
-                "A string that has no translation yet",
-            )
+            self.assertEqual(gettext(untranslated), untranslated)
 
     def test_compiled_catalogs_exist_for_all_languages(self):
         for lang in ["tet", "id", "en", "pt"]:

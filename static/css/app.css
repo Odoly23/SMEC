@@ -1,21 +1,120 @@
-/* SMEC application styles. Bootstrap 5 is loaded first from static/vendor. */
+/* SMEC application styles.
+   Brand colors are taken from the Funan Santalum logo:
+   crimson red for primary actions and accents, deep green for secondary accents.
+   Bootstrap 5 is loaded first from static/vendor, so these rules override it. */
 
 :root {
-  --smec-accent: #0d6efd;
+  --smec-red: #a4041c;
+  --smec-red-dark: #7e0315;
+  --smec-green: #0c6c24;
+  --smec-green-dark: #084f1a;
+
+  --bs-primary: #a4041c;
+  --bs-primary-rgb: 164, 4, 28;
+  --bs-link-color: #a4041c;
+  --bs-link-color-rgb: 164, 4, 28;
+  --bs-link-hover-color: #7e0315;
+  --bs-link-hover-color-rgb: 126, 3, 21;
+  --bs-focus-ring-color: rgba(164, 4, 28, 0.25);
 }
 
-.navbar .dropdown-menu {
-  min-width: 11rem;
+/* Buttons: primary is crimson, secondary accents are green. */
+.btn-primary,
+.btn-danger {
+  --bs-btn-bg: var(--smec-red);
+  --bs-btn-border-color: var(--smec-red);
+  --bs-btn-hover-bg: var(--smec-red-dark);
+  --bs-btn-hover-border-color: var(--smec-red-dark);
+  --bs-btn-active-bg: var(--smec-red-dark);
+  --bs-btn-active-border-color: var(--smec-red-dark);
+  --bs-btn-disabled-bg: var(--smec-red);
+  --bs-btn-disabled-border-color: var(--smec-red);
 }
 
+.btn-outline-danger {
+  --bs-btn-color: var(--smec-red);
+  --bs-btn-border-color: var(--smec-red);
+  --bs-btn-hover-bg: var(--smec-red);
+  --bs-btn-hover-border-color: var(--smec-red);
+  --bs-btn-active-bg: var(--smec-red-dark);
+  --bs-btn-active-border-color: var(--smec-red-dark);
+}
+
+.btn-success {
+  --bs-btn-bg: var(--smec-green);
+  --bs-btn-border-color: var(--smec-green);
+  --bs-btn-hover-bg: var(--smec-green-dark);
+  --bs-btn-hover-border-color: var(--smec-green-dark);
+  --bs-btn-active-bg: var(--smec-green-dark);
+  --bs-btn-active-border-color: var(--smec-green-dark);
+}
+
+.btn-outline-success {
+  --bs-btn-color: var(--smec-green);
+  --bs-btn-border-color: var(--smec-green);
+  --bs-btn-hover-bg: var(--smec-green);
+  --bs-btn-hover-border-color: var(--smec-green);
+}
+
+/* Navbar: white bar with a red rule, logo on the left. */
+.smec-navbar {
+  border-bottom: 4px solid var(--smec-red);
+}
+
+.smec-navbar .navbar-brand {
+  color: var(--smec-red);
+}
+
+.smec-navbar .navbar-brand:hover {
+  color: var(--smec-red-dark);
+}
+
+.smec-navbar .nav-link {
+  color: #3d3d3d;
+  font-weight: 500;
+}
+
+.smec-navbar .nav-link:hover,
+.smec-navbar .nav-link:focus {
+  color: var(--smec-green);
+}
+
+.smec-navbar .nav-link.active {
+  color: var(--smec-red);
+  font-weight: 600;
+}
+
+.smec-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+/* Language menu: active item and hover use the brand colors. */
+.dropdown-item.active,
+.dropdown-item:active {
+  --bs-dropdown-link-active-bg: var(--smec-red);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  --bs-dropdown-link-hover-bg: rgba(164, 4, 28, 0.08);
+}
+
+.form-control:focus {
+  border-color: var(--smec-red);
+  box-shadow: 0 0 0 0.2rem rgba(164, 4, 28, 0.2);
+}
+
+/* Cards: thin green top rule as a secondary accent. */
 .card {
   border-radius: 0.75rem;
 }
 
-/* Keep the language switcher readable while its menu is open (Bootstrap's default
-   outline-light "active" state is too faint on the primary navbar). */
-.navbar .btn-outline-light[aria-expanded="true"] {
-  color: #fff;
-  background-color: rgba(255, 255, 255, 0.2);
-  border-color: #fff;
+.card-accent-green {
+  border-top: 4px solid var(--smec-green);
+}
+
+.footer-accent {
+  border-top: 3px solid var(--smec-green);
 }

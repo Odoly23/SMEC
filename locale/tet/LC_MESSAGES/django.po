@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:27+0900\n"
+"POT-Creation-Date: 2026-12-23 13:34+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: tet\n"
@@ -137,6 +137,10 @@ msgstr "Hili lian"
 #. Tetun proposal: pending native-speaker / INL review.
 msgid "Main navigation"
 msgstr "Navegasaun prinsipál"
+
+#. Tetun proposal: pending native-speaker / INL review.
+msgid "SMEC logo"
+msgstr "Logu SMEC"
 
 #. Tetun proposal: pending native-speaker / INL review.
 msgid "SMEC"

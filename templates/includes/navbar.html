@@ -1,7 +1,10 @@
-{% load i18n %}
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary" aria-label="{% translate 'Main navigation' %}">
+{% load i18n static %}
+<nav class="navbar navbar-expand-lg navbar-light bg-white smec-navbar sticky-top" aria-label="{% translate 'Main navigation' %}">
   <div class="container">
-    <a class="navbar-brand fw-semibold" href="{% url 'core:home' %}">{% translate "SMEC" %}</a>
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="{% url 'core:home' %}">
+      <img src="{% static 'img/logo.png' %}" alt="{% translate 'SMEC logo' %}" class="smec-logo">
+      <span>{% translate "SMEC" %}</span>
+    </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="{% translate 'Toggle navigation' %}">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -16,10 +19,10 @@
         {% if user.is_authenticated %}
           <form method="post" action="{% url 'accounts:logout' %}" class="m-0">
             {% csrf_token %}
-            <button type="submit" class="btn btn-outline-light btn-sm">{% translate "Log out" %}</button>
+            <button type="submit" class="btn btn-outline-danger btn-sm">{% translate "Log out" %}</button>
           </form>
         {% else %}
-          <a class="btn btn-outline-light btn-sm" href="{% url 'accounts:login' %}">{% translate "Log in" %}</a>
+          <a class="btn btn-danger btn-sm" href="{% url 'accounts:login' %}">{% translate "Log in" %}</a>
         {% endif %}
       </div>
     </div>
