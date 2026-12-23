@@ -211,6 +211,12 @@ if REDIS_URL:
 else:
     CHANNEL_LAYERS = {"default": {"BACKEND": "channels.layers.InMemoryChannelLayer"}}
 
+# The cache holds the sign-in failure counter (users/throttle.py). Redis shares it between worker processes.
+if REDIS_URL:
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.redis.RedisCache", "LOCATION": REDIS_URL}}
+else:
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache", "LOCATION": "smec"}}
+
 # Energy and retention (Phase 15).
 # Raw readings older than this are deleted by `manage.py purge_readings`. Hourly energy totals are kept.
 READING_RETENTION_DAYS = int(os.environ.get("READING_RETENTION_DAYS", "365"))

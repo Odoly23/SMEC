@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 15:20+0900\n"
+"POT-Creation-Date: 2026-12-23 15:29+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: pt\n"
@@ -521,7 +521,7 @@ msgstr "Escolha aprovar ou rejeitar."
 
 #: iot/apps.py:8 iot/templates/iot/device_detail.html:7
 #: iot/templates/iot/device_form.html:7 iot/templates/iot/device_list.html:6
-#: iot/templates/iot/sensor_form.html:7 iot/views.py:45
+#: iot/templates/iot/sensor_form.html:7 iot/views.py:47
 #: main/templates/main/navbar.html:25
 msgid "IoT devices"
 msgstr "Dispositivos IoT"
@@ -858,7 +858,7 @@ msgstr "Criar nova chave"
 msgid "Sensors"
 msgstr "Sensores"
 
-#: iot/templates/iot/device_detail.html:49 iot/views.py:165
+#: iot/templates/iot/device_detail.html:49 iot/views.py:172
 msgid "New sensor"
 msgstr "Novo sensor"
 
@@ -918,7 +918,7 @@ msgstr ""
 msgid "Save"
 msgstr "Guardar"
 
-#: iot/templates/iot/device_list.html:7 iot/views.py:90
+#: iot/templates/iot/device_list.html:7 iot/views.py:93
 msgid "New device"
 msgstr "Novo dispositivo"
 
@@ -983,52 +983,52 @@ msgstr ""
 "Tem a certeza de que pretende eliminar o sensor “%(name)s”? Esta ação não "
 "pode ser revertida."
 
-#: iot/views.py:98
+#: iot/views.py:102
 msgid "Device updated successfully."
 msgstr "Dispositivo atualizado com sucesso."
 
-#: iot/views.py:102
+#: iot/views.py:106
 msgid "Edit device"
 msgstr "Editar dispositivo"
 
-#: iot/views.py:116
+#: iot/views.py:121
 msgid "This device cannot be deleted because it still has sensors."
 msgstr "Este dispositivo não pode ser eliminado porque ainda tem sensores."
 
-#: iot/views.py:118
+#: iot/views.py:123
 #, python-format
 msgid "Device “%(name)s” was deleted."
 msgstr "Dispositivo “%(name)s” eliminado."
 
-#: iot/views.py:157
+#: iot/views.py:164
 msgid "Sensor created successfully."
 msgstr "Sensor criado com sucesso."
 
-#: iot/views.py:173
+#: iot/views.py:181
 msgid "Sensor updated successfully."
 msgstr "Sensor atualizado com sucesso."
 
-#: iot/views.py:180
+#: iot/views.py:188
 msgid "Edit sensor"
 msgstr "Editar sensor"
 
-#: iot/views.py:197
+#: iot/views.py:206
 msgid "This sensor cannot be deleted because other records still use it."
 msgstr ""
 "Este sensor não pode ser eliminado porque outros registos ainda o utilizam."
 
-#: iot/views.py:199
+#: iot/views.py:208
 #, python-format
 msgid "Sensor “%(name)s” was deleted."
 msgstr "Sensor “%(name)s” eliminado."
 
-#: iot/views.py:205
+#: iot/views.py:214
 msgid "Delete sensor"
 msgstr "Eliminar sensor"
 
 #: locations/apps.py:8 locations/templates/locations/building_form.html:7
 #: locations/templates/locations/location_detail.html:7
-#: locations/templates/locations/location_list.html:6 locations/views.py:32
+#: locations/templates/locations/location_list.html:6 locations/views.py:33
 #: main/templates/main/navbar.html:19
 msgid "Locations"
 msgstr "Localizações"
@@ -1074,7 +1074,7 @@ msgid "buildings"
 msgstr "edifícios"
 
 #: locations/templates/locations/building_confirm_delete.html:7
-#: locations/views.py:164
+#: locations/views.py:171
 msgid "Delete building"
 msgstr "Eliminar edifício"
 
@@ -1114,7 +1114,7 @@ msgid "Buildings"
 msgstr "Edifícios"
 
 #: locations/templates/locations/location_detail.html:31
-#: locations/views.py:115
+#: locations/views.py:120
 msgid "New building"
 msgstr "Novo edifício"
 
@@ -1132,7 +1132,7 @@ msgstr "Nome"
 msgid "This location has no buildings yet."
 msgstr "Esta localização ainda não tem edifícios."
 
-#: locations/templates/locations/location_list.html:7 locations/views.py:56
+#: locations/templates/locations/location_list.html:7 locations/views.py:58
 msgid "New location"
 msgstr "Nova localização"
 
@@ -1152,53 +1152,53 @@ msgstr "Nenhuma localização corresponde à pesquisa."
 msgid "No locations yet. Create the first one."
 msgstr "Ainda não há localizações. Crie a primeira."
 
-#: locations/views.py:52
+#: locations/views.py:54
 msgid "Location created successfully."
 msgstr "Localização criada com sucesso."
 
-#: locations/views.py:64
+#: locations/views.py:67
 msgid "Location updated successfully."
 msgstr "Localização atualizada com sucesso."
 
-#: locations/views.py:68
+#: locations/views.py:71
 msgid "Edit location"
 msgstr "Editar localização"
 
-#: locations/views.py:84
+#: locations/views.py:88
 msgid "This location cannot be deleted because it still has buildings."
 msgstr "Esta localização não pode ser eliminada porque ainda tem edifícios."
 
-#: locations/views.py:87
+#: locations/views.py:91
 #, python-format
 msgid "Location “%(name)s” was deleted."
 msgstr "Localização “%(name)s” eliminada."
 
-#: locations/views.py:95
+#: locations/views.py:100
 msgid "Building created successfully."
 msgstr "Edifício criado com sucesso."
 
-#: locations/views.py:124
+#: locations/views.py:130
 msgid "Building updated successfully."
 msgstr "Edifício atualizado com sucesso."
 
-#: locations/views.py:136
+#: locations/views.py:142
 msgid "Edit building"
 msgstr "Editar edifício"
 
-#: locations/views.py:156
+#: locations/views.py:163
 msgid "This building cannot be deleted because other records still use it."
 msgstr ""
 "Este edifício não pode ser eliminado porque outros registos ainda o "
 "utilizam."
 
-#: locations/views.py:159
+#: locations/views.py:166
 #, python-format
 msgid "Building “%(name)s” was deleted."
 msgstr "Edifício “%(name)s” eliminado."
 
 #: machines/apps.py:8 machines/templates/machines/machine_detail.html:7
 #: machines/templates/machines/machine_form.html:7
-#: machines/templates/machines/machine_list.html:6 machines/views.py:40
+#: machines/templates/machines/machine_list.html:6 machines/views.py:41
 #: main/templates/main/navbar.html:22
 msgid "Machines"
 msgstr "Máquinas"
@@ -1333,7 +1333,7 @@ msgstr "Instalado em"
 msgid "None assigned."
 msgstr "Nenhum atribuído."
 
-#: machines/templates/machines/machine_list.html:7 machines/views.py:72
+#: machines/templates/machines/machine_list.html:7 machines/views.py:74
 msgid "New machine"
 msgstr "Nova máquina"
 
@@ -1358,24 +1358,24 @@ msgstr "Nenhuma máquina corresponde aos filtros."
 msgid "No machines yet. Create the first one."
 msgstr "Ainda não há máquinas. Crie a primeira."
 
-#: machines/views.py:68
+#: machines/views.py:70
 msgid "Machine created successfully."
 msgstr "Máquina criada com sucesso."
 
-#: machines/views.py:80
+#: machines/views.py:83
 msgid "Machine updated successfully."
 msgstr "Máquina atualizada com sucesso."
 
-#: machines/views.py:91
+#: machines/views.py:94
 msgid "Edit machine"
 msgstr "Editar máquina"
 
-#: machines/views.py:105
+#: machines/views.py:109
 msgid "This machine cannot be deleted because other records still use it."
 msgstr ""
 "Esta máquina não pode ser eliminada porque outros registos ainda a utilizam."
 
-#: machines/views.py:107
+#: machines/views.py:111
 #, python-format
 msgid "Machine “%(name)s” was deleted."
 msgstr "Máquina “%(name)s” eliminada."
@@ -2440,3 +2440,9 @@ msgstr "utilizadores"
 #: users/templates/auth/change_password_done.html:4
 msgid "Your password was changed."
 msgstr "A sua palavra-passe foi alterada."
+
+#: users/views.py:15
+msgid "Too many failed sign-in attempts. Try again in 15 minutes."
+msgstr ""
+"Demasiadas tentativas de entrada falhadas. Tente novamente dentro de 15 "
+"minutos."

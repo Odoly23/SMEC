@@ -13,7 +13,7 @@ User = get_user_model()
 class IotTestCase(TestCase):
     def setUp(self):
         self.password = "a-long-test-password-123"  # test fixture only
-        self.user = User.objects.create_user(username="manager1", password=self.password)
+        self.user = User.objects.create_user(username="manager1", password=self.password, role="manager")
         self.client.force_login(self.user)
         self.location = Location.objects.create(name="Campus Dili")
         self.building = Building.objects.create(location=self.location, code="A1", name="Bloku A")

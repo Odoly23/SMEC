@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 15:20+0900\n"
+"POT-Creation-Date: 2026-12-23 15:29+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: id\n"
@@ -521,7 +521,7 @@ msgstr "Pilih setujui atau tolak."
 
 #: iot/apps.py:8 iot/templates/iot/device_detail.html:7
 #: iot/templates/iot/device_form.html:7 iot/templates/iot/device_list.html:6
-#: iot/templates/iot/sensor_form.html:7 iot/views.py:45
+#: iot/templates/iot/sensor_form.html:7 iot/views.py:47
 #: main/templates/main/navbar.html:25
 msgid "IoT devices"
 msgstr "Perangkat IoT"
@@ -857,7 +857,7 @@ msgstr "Buat kunci baru"
 msgid "Sensors"
 msgstr "Sensor"
 
-#: iot/templates/iot/device_detail.html:49 iot/views.py:165
+#: iot/templates/iot/device_detail.html:49 iot/views.py:172
 msgid "New sensor"
 msgstr "Sensor baru"
 
@@ -917,7 +917,7 @@ msgstr ""
 msgid "Save"
 msgstr "Simpan"
 
-#: iot/templates/iot/device_list.html:7 iot/views.py:90
+#: iot/templates/iot/device_list.html:7 iot/views.py:93
 msgid "New device"
 msgstr "Perangkat baru"
 
@@ -982,51 +982,51 @@ msgstr ""
 "Yakin ingin menghapus sensor “%(name)s”? Tindakan ini tidak dapat "
 "dibatalkan."
 
-#: iot/views.py:98
+#: iot/views.py:102
 msgid "Device updated successfully."
 msgstr "Perangkat berhasil diperbarui."
 
-#: iot/views.py:102
+#: iot/views.py:106
 msgid "Edit device"
 msgstr "Ubah perangkat"
 
-#: iot/views.py:116
+#: iot/views.py:121
 msgid "This device cannot be deleted because it still has sensors."
 msgstr "Perangkat ini tidak dapat dihapus karena masih memiliki sensor."
 
-#: iot/views.py:118
+#: iot/views.py:123
 #, python-format
 msgid "Device “%(name)s” was deleted."
 msgstr "Perangkat “%(name)s” telah dihapus."
 
-#: iot/views.py:157
+#: iot/views.py:164
 msgid "Sensor created successfully."
 msgstr "Sensor berhasil dibuat."
 
-#: iot/views.py:173
+#: iot/views.py:181
 msgid "Sensor updated successfully."
 msgstr "Sensor berhasil diperbarui."
 
-#: iot/views.py:180
+#: iot/views.py:188
 msgid "Edit sensor"
 msgstr "Ubah sensor"
 
-#: iot/views.py:197
+#: iot/views.py:206
 msgid "This sensor cannot be deleted because other records still use it."
 msgstr "Sensor ini tidak dapat dihapus karena masih digunakan oleh data lain."
 
-#: iot/views.py:199
+#: iot/views.py:208
 #, python-format
 msgid "Sensor “%(name)s” was deleted."
 msgstr "Sensor “%(name)s” telah dihapus."
 
-#: iot/views.py:205
+#: iot/views.py:214
 msgid "Delete sensor"
 msgstr "Hapus sensor"
 
 #: locations/apps.py:8 locations/templates/locations/building_form.html:7
 #: locations/templates/locations/location_detail.html:7
-#: locations/templates/locations/location_list.html:6 locations/views.py:32
+#: locations/templates/locations/location_list.html:6 locations/views.py:33
 #: main/templates/main/navbar.html:19
 msgid "Locations"
 msgstr "Lokasi"
@@ -1072,7 +1072,7 @@ msgid "buildings"
 msgstr "gedung"
 
 #: locations/templates/locations/building_confirm_delete.html:7
-#: locations/views.py:164
+#: locations/views.py:171
 msgid "Delete building"
 msgstr "Hapus gedung"
 
@@ -1111,7 +1111,7 @@ msgid "Buildings"
 msgstr "Gedung"
 
 #: locations/templates/locations/location_detail.html:31
-#: locations/views.py:115
+#: locations/views.py:120
 msgid "New building"
 msgstr "Gedung baru"
 
@@ -1129,7 +1129,7 @@ msgstr "Nama"
 msgid "This location has no buildings yet."
 msgstr "Lokasi ini belum memiliki gedung."
 
-#: locations/templates/locations/location_list.html:7 locations/views.py:56
+#: locations/templates/locations/location_list.html:7 locations/views.py:58
 msgid "New location"
 msgstr "Lokasi baru"
 
@@ -1149,51 +1149,51 @@ msgstr "Tidak ada lokasi yang cocok dengan pencarian Anda."
 msgid "No locations yet. Create the first one."
 msgstr "Belum ada lokasi. Buat yang pertama."
 
-#: locations/views.py:52
+#: locations/views.py:54
 msgid "Location created successfully."
 msgstr "Lokasi berhasil dibuat."
 
-#: locations/views.py:64
+#: locations/views.py:67
 msgid "Location updated successfully."
 msgstr "Lokasi berhasil diperbarui."
 
-#: locations/views.py:68
+#: locations/views.py:71
 msgid "Edit location"
 msgstr "Ubah lokasi"
 
-#: locations/views.py:84
+#: locations/views.py:88
 msgid "This location cannot be deleted because it still has buildings."
 msgstr "Lokasi ini tidak dapat dihapus karena masih memiliki gedung."
 
-#: locations/views.py:87
+#: locations/views.py:91
 #, python-format
 msgid "Location “%(name)s” was deleted."
 msgstr "Lokasi “%(name)s” telah dihapus."
 
-#: locations/views.py:95
+#: locations/views.py:100
 msgid "Building created successfully."
 msgstr "Gedung berhasil dibuat."
 
-#: locations/views.py:124
+#: locations/views.py:130
 msgid "Building updated successfully."
 msgstr "Gedung berhasil diperbarui."
 
-#: locations/views.py:136
+#: locations/views.py:142
 msgid "Edit building"
 msgstr "Ubah gedung"
 
-#: locations/views.py:156
+#: locations/views.py:163
 msgid "This building cannot be deleted because other records still use it."
 msgstr "Gedung ini tidak dapat dihapus karena masih digunakan oleh data lain."
 
-#: locations/views.py:159
+#: locations/views.py:166
 #, python-format
 msgid "Building “%(name)s” was deleted."
 msgstr "Gedung “%(name)s” telah dihapus."
 
 #: machines/apps.py:8 machines/templates/machines/machine_detail.html:7
 #: machines/templates/machines/machine_form.html:7
-#: machines/templates/machines/machine_list.html:6 machines/views.py:40
+#: machines/templates/machines/machine_list.html:6 machines/views.py:41
 #: main/templates/main/navbar.html:22
 msgid "Machines"
 msgstr "Mesin"
@@ -1327,7 +1327,7 @@ msgstr "Dipasang pada"
 msgid "None assigned."
 msgstr "Belum ada yang ditugaskan."
 
-#: machines/templates/machines/machine_list.html:7 machines/views.py:72
+#: machines/templates/machines/machine_list.html:7 machines/views.py:74
 msgid "New machine"
 msgstr "Mesin baru"
 
@@ -1352,23 +1352,23 @@ msgstr "Tidak ada mesin yang cocok dengan filter."
 msgid "No machines yet. Create the first one."
 msgstr "Belum ada mesin. Buat yang pertama."
 
-#: machines/views.py:68
+#: machines/views.py:70
 msgid "Machine created successfully."
 msgstr "Mesin berhasil dibuat."
 
-#: machines/views.py:80
+#: machines/views.py:83
 msgid "Machine updated successfully."
 msgstr "Mesin berhasil diperbarui."
 
-#: machines/views.py:91
+#: machines/views.py:94
 msgid "Edit machine"
 msgstr "Ubah mesin"
 
-#: machines/views.py:105
+#: machines/views.py:109
 msgid "This machine cannot be deleted because other records still use it."
 msgstr "Mesin ini tidak dapat dihapus karena masih digunakan oleh data lain."
 
-#: machines/views.py:107
+#: machines/views.py:111
 #, python-format
 msgid "Machine “%(name)s” was deleted."
 msgstr "Mesin “%(name)s” telah dihapus."
@@ -2432,3 +2432,7 @@ msgstr "pengguna"
 #: users/templates/auth/change_password_done.html:4
 msgid "Your password was changed."
 msgstr "Kata sandi Anda sudah diubah."
+
+#: users/views.py:15
+msgid "Too many failed sign-in attempts. Try again in 15 minutes."
+msgstr "Terlalu banyak percobaan masuk yang gagal. Coba lagi dalam 15 menit."

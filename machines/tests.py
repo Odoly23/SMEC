@@ -12,7 +12,7 @@ User = get_user_model()
 class MachineTestCase(TestCase):
     def setUp(self):
         self.password = "a-long-test-password-123"  # test fixture only
-        self.user = User.objects.create_user(username="manager1", password=self.password)
+        self.user = User.objects.create_user(username="manager1", password=self.password, role="manager")
         self.client.force_login(self.user)
         self.technician = User.objects.create_user(username="tech1", password=self.password, role="technician")
         self.operator = User.objects.create_user(username="op1", password=self.password, role="operator")

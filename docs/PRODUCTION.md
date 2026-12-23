@@ -450,6 +450,35 @@ Catatan:
   Tautan media sosial diisi lewat `SOCIAL_WEBSITE`, `SOCIAL_FACEBOOK`, `SOCIAL_INSTAGRAM`, `SOCIAL_LINKEDIN`, `SOCIAL_YOUTUBE`
   di `.env`. Kosong berarti tidak ditampilkan.
 
+## Keamanan (Phase 20)
+
+**Siapa boleh mengubah data aset.** Mesin, lokasi, gedung, perangkat, sensor, dan kunci API perangkat hanya bisa diubah oleh
+administrator dan manajer (`users/mixins.py`, `MANAGE_ROLES`). Operator dan teknisi tetap bisa melihat daftar dan detail.
+Tombol ubah dan hapus tidak ditampilkan kepada mereka, dan jika URL dibuka langsung, server menjawab 403.
+Test `main/test_security.py` memeriksa setiap halaman tulis untuk setiap peran.
+
+**Pembatasan percobaan login.** Lima kegagalan dalam 15 menit untuk pasangan (nama pengguna, alamat IP) mengunci pasangan itu
+selama 15 menit (`users/throttle.py`). Penghitung disimpan di cache Django:
+
+- Tanpa `REDIS_URL`, cache berada di memori tiap proses. Pembatasan tetap berjalan, tetapi setiap worker menghitung sendiri.
+- Di produksi isi `REDIS_URL`. Cache lalu memakai Redis yang sama dengan Channels, dan penghitungnya dibagi antar worker.
+- Server di belakang Nginx hanya melihat alamat proxy. Akibatnya percobaan dari semua klien dengan nama yang sama
+  berbagi satu hitungan. Ini disengaja: penyerang tidak bisa mengunci orang lain dengan nama yang berbeda.
+
+**Hasil `check --deploy`.** Dengan `DJANGO_DEBUG=False`, `DJANGO_SECURE_SSL_REDIRECT=True`, `DJANGO_SECURE_COOKIES=True`,
+dan `DJANGO_HSTS_SECONDS=3600`, tersisa dua peringatan yang sengaja tidak diubah:
+
+- `SECURE_HSTS_INCLUDE_SUBDOMAINS`: aktifkan hanya jika semua subdomain `smec` memakai HTTPS.
+- `SECURE_HSTS_PRELOAD`: aktifkan hanya jika domain siap didaftarkan ke daftar preload browser. Ini sulit dibatalkan.
+
+Mulai dengan `DJANGO_HSTS_SECONDS=3600`, lalu naikkan secara bertahap ke nilai yang lebih besar setelah yakin.
+
+**Halaman tanpa login.** Hanya beranda, halaman masuk, pergantian bahasa, dan katalog terjemahan JavaScript yang bisa dibuka
+tanpa masuk. Test `AnonymousAccessTests` memeriksa semua URL lain dan gagal bila ada yang terbuka.
+
+**Performa halaman daftar.** `main/test_performance.py` memastikan jumlah query halaman daftar tidak naik saat jumlah baris
+bertambah dari 3 ke 30.
+
 ## Laporan PDF dan Excel
 
 Laporan dibuat dari halaman **Laporan** (`/reports/`). Ada tiga jenis: konsumsi energi per mesin, jam energi

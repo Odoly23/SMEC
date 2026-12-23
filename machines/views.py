@@ -11,6 +11,7 @@ from django.views.generic import CreateView, DeleteView, DetailView, ListView, U
 from locations.models import Location
 from notifications.services import notify_machine_status_change
 
+from users.mixins import MANAGE_ROLES, RoleRequiredMixin
 from .forms import MachineForm
 from .models import Machine, MachineStatus
 
@@ -61,7 +62,8 @@ class MachineDetailView(LoginRequiredMixin, DetailView):
         return context
 
 
-class MachineCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
+class MachineCreateView(RoleRequiredMixin, SuccessMessageMixin, CreateView):
+    allowed_roles = MANAGE_ROLES
     model = Machine
     form_class = MachineForm
     template_name = "machines/machine_form.html"
@@ -73,7 +75,8 @@ class MachineCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
         return context
 
 
-class MachineUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
+class MachineUpdateView(RoleRequiredMixin, SuccessMessageMixin, UpdateView):
+    allowed_roles = MANAGE_ROLES
     model = Machine
     form_class = MachineForm
     template_name = "machines/machine_form.html"
@@ -92,7 +95,8 @@ class MachineUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
         return context
 
 
-class MachineDeleteView(LoginRequiredMixin, DeleteView):
+class MachineDeleteView(RoleRequiredMixin, DeleteView):
+    allowed_roles = MANAGE_ROLES
     model = Machine
     template_name = "machines/machine_confirm_delete.html"
     success_url = reverse_lazy("machines:list")

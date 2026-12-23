@@ -10,6 +10,8 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
+from users.decorators import allowed_users
+from users.mixins import MANAGE_ROLES, RoleRequiredMixin
 from users.models import Role
 
 from .forms import DeviceForm, SensorForm
@@ -73,7 +75,8 @@ class DeviceFormControlMixin:
         return kwargs
 
 
-class DeviceCreateView(LoginRequiredMixin, DeviceFormControlMixin, CreateView):
+class DeviceCreateView(RoleRequiredMixin, DeviceFormControlMixin, CreateView):
+    allowed_roles = MANAGE_ROLES
     model = Device
     form_class = DeviceForm
     template_name = "iot/device_form.html"
@@ -91,7 +94,8 @@ class DeviceCreateView(LoginRequiredMixin, DeviceFormControlMixin, CreateView):
         return context
 
 
-class DeviceUpdateView(LoginRequiredMixin, DeviceFormControlMixin, SuccessMessageMixin, UpdateView):
+class DeviceUpdateView(RoleRequiredMixin, DeviceFormControlMixin, SuccessMessageMixin, UpdateView):
+    allowed_roles = MANAGE_ROLES
     model = Device
     form_class = DeviceForm
     template_name = "iot/device_form.html"
@@ -103,7 +107,8 @@ class DeviceUpdateView(LoginRequiredMixin, DeviceFormControlMixin, SuccessMessag
         return context
 
 
-class DeviceDeleteView(LoginRequiredMixin, DeleteView):
+class DeviceDeleteView(RoleRequiredMixin, DeleteView):
+    allowed_roles = MANAGE_ROLES
     model = Device
     template_name = "iot/device_confirm_delete.html"
     success_url = reverse_lazy("iot:list")
@@ -121,6 +126,7 @@ class DeviceDeleteView(LoginRequiredMixin, DeleteView):
 
 @login_required
 @require_POST
+@allowed_users(allowed_roles=MANAGE_ROLES)
 def device_regenerate_key(request, pk):
     device = get_object_or_404(Device, pk=pk)
     key = device.issue_api_key()
@@ -150,7 +156,8 @@ class SensorBaseMixin:
         return context
 
 
-class SensorCreateView(LoginRequiredMixin, SensorBaseMixin, SuccessMessageMixin, CreateView):
+class SensorCreateView(RoleRequiredMixin, SensorBaseMixin, SuccessMessageMixin, CreateView):
+    allowed_roles = MANAGE_ROLES
     model = Sensor
     form_class = SensorForm
     template_name = "iot/sensor_form.html"
@@ -166,7 +173,8 @@ class SensorCreateView(LoginRequiredMixin, SensorBaseMixin, SuccessMessageMixin,
         return context
 
 
-class SensorUpdateView(LoginRequiredMixin, SensorBaseMixin, SuccessMessageMixin, UpdateView):
+class SensorUpdateView(RoleRequiredMixin, SensorBaseMixin, SuccessMessageMixin, UpdateView):
+    allowed_roles = MANAGE_ROLES
     model = Sensor
     form_class = SensorForm
     template_name = "iot/sensor_form.html"
@@ -181,7 +189,8 @@ class SensorUpdateView(LoginRequiredMixin, SensorBaseMixin, SuccessMessageMixin,
         return context
 
 
-class SensorDeleteView(LoginRequiredMixin, DeleteView):
+class SensorDeleteView(RoleRequiredMixin, DeleteView):
+    allowed_roles = MANAGE_ROLES
     model = Sensor
     template_name = "iot/sensor_confirm_delete.html"
 

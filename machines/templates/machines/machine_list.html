@@ -4,7 +4,7 @@
 {% block content %}
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
 	<h3 class="mb-2">{% translate "Machines" %}</h3>
-	<a class="btn btn-primary mb-2" href="{% url 'machines:create' %}"><i class="fa fa-plus"></i> {% translate "New machine" %}</a>
+	{% if user.role == "administrator" or user.role == "manager" %}<a class="btn btn-primary mb-2" href="{% url 'machines:create' %}"><i class="fa fa-plus"></i> {% translate "New machine" %}</a>{% endif %}
 </div>
 
 <form method="get" class="form-row align-items-end mb-3" role="search">
@@ -59,7 +59,7 @@
 				<td>{% include "machines/_status_badge.html" with status=machine.status label=machine.get_status_display %}</td>
 				<td class="text-right text-nowrap">
 					<a class="btn btn-sm btn-outline-secondary" href="{{ machine.get_absolute_url }}">{% translate "View" %}</a>
-					<a class="btn btn-sm btn-outline-primary" href="{% url 'machines:update' machine.pk %}">{% translate "Edit" %}</a>
+					{% if user.role == "administrator" or user.role == "manager" %}<a class="btn btn-sm btn-outline-primary" href="{% url 'machines:update' machine.pk %}">{% translate "Edit" %}</a>{% endif %}
 				</td>
 			</tr>
 			{% endfor %}

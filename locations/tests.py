@@ -9,7 +9,7 @@ from .models import Building, Location
 class LocationTestCase(TestCase):
     def setUp(self):
         self.password = "a-long-test-password-123"  # test fixture only
-        self.user = get_user_model().objects.create_user(username="manager1", password=self.password)
+        self.user = get_user_model().objects.create_user(username="manager1", password=self.password, role="manager")
         self.client.force_login(self.user)
         self.location = Location.objects.create(name="Campus Dili", address="Rua Central 1")
 

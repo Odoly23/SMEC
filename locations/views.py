@@ -8,6 +8,7 @@ from django.urls import reverse, reverse_lazy
 from django.utils.translation import gettext as _
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
+from users.mixins import MANAGE_ROLES, RoleRequiredMixin
 from .forms import BuildingForm, LocationForm
 from .models import Building, Location
 
@@ -45,7 +46,8 @@ class LocationDetailView(LoginRequiredMixin, DetailView):
         return context
 
 
-class LocationCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
+class LocationCreateView(RoleRequiredMixin, SuccessMessageMixin, CreateView):
+    allowed_roles = MANAGE_ROLES
     model = Location
     form_class = LocationForm
     template_name = "locations/location_form.html"
@@ -57,7 +59,8 @@ class LocationCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
         return context
 
 
-class LocationUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
+class LocationUpdateView(RoleRequiredMixin, SuccessMessageMixin, UpdateView):
+    allowed_roles = MANAGE_ROLES
     model = Location
     form_class = LocationForm
     template_name = "locations/location_form.html"
@@ -69,7 +72,8 @@ class LocationUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
         return context
 
 
-class LocationDeleteView(LoginRequiredMixin, DeleteView):
+class LocationDeleteView(RoleRequiredMixin, DeleteView):
+    allowed_roles = MANAGE_ROLES
     model = Location
     template_name = "locations/location_confirm_delete.html"
     success_url = reverse_lazy("locations:list")
@@ -88,7 +92,8 @@ class LocationDeleteView(LoginRequiredMixin, DeleteView):
         return response
 
 
-class BuildingCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
+class BuildingCreateView(RoleRequiredMixin, SuccessMessageMixin, CreateView):
+    allowed_roles = MANAGE_ROLES
     model = Building
     form_class = BuildingForm
     template_name = "locations/building_form.html"
@@ -117,7 +122,8 @@ class BuildingCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
         return context
 
 
-class BuildingUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
+class BuildingUpdateView(RoleRequiredMixin, SuccessMessageMixin, UpdateView):
+    allowed_roles = MANAGE_ROLES
     model = Building
     form_class = BuildingForm
     template_name = "locations/building_form.html"
@@ -138,7 +144,8 @@ class BuildingUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
         return context
 
 
-class BuildingDeleteView(LoginRequiredMixin, DeleteView):
+class BuildingDeleteView(RoleRequiredMixin, DeleteView):
+    allowed_roles = MANAGE_ROLES
     model = Building
     template_name = "locations/building_confirm_delete.html"
 

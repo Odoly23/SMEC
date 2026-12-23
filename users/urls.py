@@ -2,13 +2,14 @@ from django.contrib.auth import views as auth_views
 from django.urls import path, reverse_lazy
 
 from .forms import LoginForm
+from .views import ThrottledLoginView
 
 app_name = "users"
 
 urlpatterns = [
     path(
         "login/",
-        auth_views.LoginView.as_view(
+        ThrottledLoginView.as_view(
             template_name="auth/login.html",
             authentication_form=LoginForm,
         ),

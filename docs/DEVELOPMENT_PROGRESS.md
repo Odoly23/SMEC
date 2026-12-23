@@ -30,7 +30,7 @@ Legenda status: `selesai` · `berjalan` · `diblokir` · `belum dimulai`
 | 17 | Notifikasi (email, Telegram, dalam aplikasi) | berjalan | Email dan Telegram lewat antrean (`send_notifications` tiap menit); preferensi per pengguna; percobaan ulang dan galat tanpa token; badge dan daftar hanya dalam aplikasi; 232 test |
 | 18 | Pemeliharaan dan simulasi kontrol peralatan yang diotorisasi | berjalan | Perintah kerja pemeliharaan; kontrol simulasi dengan persetujuan orang lain dan izin administrator per perangkat; kontak organisasi di footer; 263 test |
 | 19 | Laporan PDF dan Excel multibahasa | berjalan | Laporan PDF dan Excel untuk energi per mesin, jam tidak biasa, dan perintah kerja; empat bahasa; unduhan dengan pemeriksaan izin; file di luar folder media; pembersihan terjadwal; 282 test |
-| 20 | Keamanan, performa, dan test otomatis | belum dimulai | |
+| 20 | Keamanan, performa, dan test otomatis | berjalan | Pembatasan peran untuk data aset (sebelumnya terbuka untuk semua pengguna masuk); pembatasan percobaan login; test keamanan untuk semua URL; test performa daftar; cache bersama lewat Redis |
 | 21 | Konfigurasi deployment produksi | belum dimulai | |
 | 22 | Dokumentasi lengkap dan verifikasi akhir | belum dimulai | |
 
@@ -112,7 +112,17 @@ pengujian browser dilihat langsung (screenshot desktop dan mobile).
   `views.py` tiap aplikasi, `users/urls.py`, `report/api/*.py`, `requirements.txt`, dan tiga
   template yang hilang (atau konfirmasi tidak dipakai).
 
-## Pengerjaan terbaru: laporan PDF dan Excel (Phase 19)
+## Pengerjaan terbaru: keamanan dan performa (Phase 20)
+
+- **Celah yang ditemukan dan diperbaiki.** View tambah, ubah, dan hapus untuk mesin, lokasi, gedung, perangkat, dan sensor hanya memeriksa "sudah login". Operator bisa membuat atau mengubah data aset, dan kunci API perangkat bisa dibuat ulang oleh siapa saja yang sudah masuk. Sekarang hanya administrator dan manajer.
+- **Test yang ikut diperbaiki.** Beberapa test memakai akun bernama `manager1` tanpa peran, sehingga default-nya operator. Peran diset ke manajer sesuai namanya (`machines`, `locations`, `iot`).
+- **Pembatasan login.** Lima kegagalan per pasangan (nama, IP) dalam 15 menit. Penghitung di cache; `REDIS_URL` membuatnya dibagi antar worker.
+- **Cache.** `CACHES` memakai Redis bila `REDIS_URL` diisi, selain itu memori lokal.
+- **Test.** 297 test lulus, termasuk pemeriksaan semua URL tanpa login, akses tiap halaman tulis per peran, pembatasan login, dan jumlah query halaman daftar.
+- **Browser.** Operator mendapat 403 saat membuka halaman tambah mesin dan tidak melihat tombol tulis. Manajer melihat tombol tersebut.
+- **Belum diverifikasi.** Pembatasan login belum diuji lewat Redis sungguhan. Di belakang Nginx, alamat yang dihitung adalah alamat proxy, sehingga nilai `X-Forwarded-For` belum dipakai.
+
+## Pengerjaan sebelumnya: laporan PDF dan Excel (Phase 19)
 
 - App `reports`: `ExportJob` sesuai skema. Tiga jenis laporan, masing-masing satu fungsi data (`reports/catalog.py`) yang dipakai bersama oleh PDF dan Excel, sehingga isinya sama.
 - Konten diambil dari data yang sama dengan halaman energi (`EnergySummary`, `Anomaly`, `WorkOrder`). Total energi di laporan cocok dengan halaman energi.
