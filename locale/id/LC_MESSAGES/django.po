@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 14:50+0900\n"
+"POT-Creation-Date: 2026-12-23 14:56+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: id\n"
@@ -18,7 +18,7 @@ msgstr ""
 msgid "AI analysis"
 msgstr "Analisis AI"
 
-#: ai/models.py:7 notifications/templates/notifications/notifications.html:47
+#: ai/models.py:7 notifications/templates/notifications/notifications.html:50
 msgid "Open"
 msgstr "Buka"
 
@@ -135,7 +135,7 @@ msgstr "Prakiraan"
 #: locations/templates/locations/location_list.html:26
 #: machines/templates/machines/machine_list.html:25
 #: machines/templates/machines/machine_list.html:48
-#: notifications/templates/notifications/notifications.html:25
+#: notifications/templates/notifications/notifications.html:28
 msgid "Status"
 msgstr "Status"
 
@@ -212,14 +212,14 @@ msgstr "Tidak ada pemakaian energi yang tidak biasa."
 #: machines/templates/machines/machine_list.html:74
 #: monitoring/templates/monitoring/monitoring.html:106
 #: monitoring/templates/monitoring/monitoring.html:206
-#: notifications/templates/notifications/notifications.html:61
+#: notifications/templates/notifications/notifications.html:64
 msgid "Previous"
 msgstr "Sebelumnya"
 
 #: ai/templates/ai/analysis.html:79
 #: monitoring/templates/monitoring/monitoring.html:108
 #: monitoring/templates/monitoring/monitoring.html:208
-#: notifications/templates/notifications/notifications.html:63
+#: notifications/templates/notifications/notifications.html:66
 #, python-format
 msgid "Page %(number)s of %(total)s."
 msgstr "Halaman %(number)s dari %(total)s."
@@ -229,7 +229,7 @@ msgstr "Halaman %(number)s dari %(total)s."
 #: machines/templates/machines/machine_list.html:78
 #: monitoring/templates/monitoring/monitoring.html:110
 #: monitoring/templates/monitoring/monitoring.html:210
-#: notifications/templates/notifications/notifications.html:65
+#: notifications/templates/notifications/notifications.html:68
 msgid "Next"
 msgstr "Berikutnya"
 
@@ -621,7 +621,7 @@ msgstr "Offset kalibrasi"
 #: locations/templates/locations/location_detail.html:42
 #: locations/templates/locations/location_list.html:27
 #: machines/templates/machines/machine_list.html:49
-#: notifications/templates/notifications/notifications.html:28
+#: notifications/templates/notifications/notifications.html:31
 msgid "Actions"
 msgstr "Tindakan"
 
@@ -652,6 +652,7 @@ msgstr ""
 #: locations/templates/locations/building_form.html:33
 #: locations/templates/locations/location_form.html:26
 #: machines/templates/machines/machine_form.html:28
+#: notifications/templates/notifications/notifications.html:108
 #: users/templates/auth/change_password.html:16
 msgid "Save"
 msgstr "Simpan"
@@ -1192,12 +1193,13 @@ msgid "Home"
 msgstr "Beranda"
 
 #: main/templates/main/navbar.html:32
-#: notifications/templates/notifications/notifications.html:52
+#: notifications/templates/notifications/notifications.html:55
 msgid "No notifications yet."
 msgstr "Belum ada notifikasi."
 
 #: main/templates/main/navbar.html:32 notifications/apps.py:8
-#: notifications/views.py:27 notifications/views.py:28
+#: notifications/views.py:32 notifications/views.py:33
+#: notifications/views.py:76
 msgid "Notifications"
 msgstr "Notifikasi"
 
@@ -1520,6 +1522,35 @@ msgstr ""
 "%(machine)s memakai %(actual)s kWh pada %(hour)s. Biasanya sekitar "
 "%(expected)s kWh."
 
+#: notifications/forms.py:17
+msgid "Send notifications by email"
+msgstr "Kirim notifikasi lewat email"
+
+#: notifications/forms.py:18
+msgid "Send notifications by Telegram"
+msgstr "Kirim notifikasi lewat Telegram"
+
+#: notifications/forms.py:19 notifications/models.py:70
+msgid "Telegram chat ID"
+msgstr "ID chat Telegram"
+
+#: notifications/forms.py:29
+msgid "The chat ID is a number, for example 123456789."
+msgstr "ID chat berupa angka, misalnya 123456789."
+
+#: notifications/forms.py:35
+msgid "Add an email address to your account first."
+msgstr "Tambahkan alamat email ke akun Anda dulu."
+
+#: notifications/forms.py:38
+msgid "Enter your chat ID to receive Telegram messages."
+msgstr "Isi ID chat Anda untuk menerima pesan Telegram."
+
+#: notifications/forms.py:40
+#: notifications/templates/notifications/notifications.html:85
+msgid "Telegram is not set up on this server yet."
+msgstr "Telegram belum disiapkan di server ini."
+
 #: notifications/models.py:8
 msgid "In the app"
 msgstr "Di aplikasi"
@@ -1528,7 +1559,7 @@ msgstr "Di aplikasi"
 msgid "Email"
 msgstr "Email"
 
-#: notifications/models.py:10
+#: notifications/models.py:10 notifications/models.py:68
 msgid "Telegram"
 msgstr "Telegram"
 
@@ -1576,13 +1607,45 @@ msgstr "dikirim pada"
 msgid "read at"
 msgstr "dibaca pada"
 
-#: notifications/models.py:41
+#: notifications/models.py:39
+msgid "attempts"
+msgstr "percobaan"
+
+#: notifications/models.py:40
+msgid "last error"
+msgstr "galat terakhir"
+
+#: notifications/models.py:44
 msgid "notification"
 msgstr "notifikasi"
 
-#: notifications/models.py:42
+#: notifications/models.py:45
 msgid "notifications"
 msgstr "notifikasi"
+
+#: notifications/models.py:63 users/models.py:27
+msgid "user"
+msgstr "pengguna"
+
+#: notifications/models.py:66
+msgid "email"
+msgstr "email"
+
+#: notifications/models.py:66
+msgid "Send a copy to the email address on the account."
+msgstr "Kirim salinan ke alamat email di akun."
+
+#: notifications/models.py:70
+msgid "A number, for example 123456789."
+msgstr "Angka, misalnya 123456789."
+
+#: notifications/models.py:74
+msgid "notification preference"
+msgstr "preferensi notifikasi"
+
+#: notifications/models.py:75
+msgid "notification preferences"
+msgstr "preferensi notifikasi"
 
 #: notifications/templates/notifications/notifications.html:7
 msgid "NOTIFICATIONS"
@@ -1593,25 +1656,62 @@ msgstr "NOTIFIKASI"
 msgid "Unread: %(unread)s"
 msgstr "Belum dibaca: %(unread)s"
 
-#: notifications/templates/notifications/notifications.html:17
+#: notifications/templates/notifications/notifications.html:15
+msgid "Settings"
+msgstr "Pengaturan"
+
+#: notifications/templates/notifications/notifications.html:19
 msgid "Mark all as read"
 msgstr "Tandai semua sudah dibaca"
 
-#: notifications/templates/notifications/notifications.html:26
+#: notifications/templates/notifications/notifications.html:29
 msgid "Notification"
 msgstr "Notifikasi"
 
-#: notifications/templates/notifications/notifications.html:27
+#: notifications/templates/notifications/notifications.html:30
 msgid "Time"
 msgstr "Waktu"
 
-#: notifications/templates/notifications/notifications.html:36
+#: notifications/templates/notifications/notifications.html:39
 msgid "Read"
 msgstr "Sudah dibaca"
 
-#: notifications/templates/notifications/notifications.html:38
+#: notifications/templates/notifications/notifications.html:41
 msgid "New"
 msgstr "Baru"
+
+#: notifications/templates/notifications/notifications.html:76
+msgid "Where to receive notifications"
+msgstr "Tempat menerima notifikasi"
+
+#: notifications/templates/notifications/notifications.html:77
+msgid "All notifications"
+msgstr "Semua notifikasi"
+
+#: notifications/templates/notifications/notifications.html:80
+msgid ""
+"Notifications always appear in the app. Choose whether to also get a copy by"
+" email or Telegram."
+msgstr ""
+"Notifikasi selalu muncul di aplikasi. Pilih apakah juga ingin menerima "
+"salinan lewat email atau Telegram."
+
+#: notifications/templates/notifications/notifications.html:82
+msgid "Your account has no email address yet, so email is not available."
+msgstr "Akun Anda belum memiliki alamat email, sehingga email tidak tersedia."
+
+#: notifications/templates/notifications/notifications.html:105
+msgid "Ask the administrator how to get your chat ID. It is a number."
+msgstr ""
+"Tanyakan kepada administrator cara mendapatkan ID chat Anda. Berupa angka."
+
+#: notifications/views.py:65
+msgid "Your notification settings were saved."
+msgstr "Pengaturan notifikasi Anda sudah disimpan."
+
+#: notifications/views.py:75
+msgid "Notification settings"
+msgstr "Pengaturan notifikasi"
 
 #: simulator/apps.py:8
 msgid "Device simulator"
@@ -1680,10 +1780,6 @@ msgstr "bahasa pilihan"
 #: users/models.py:23
 msgid "Language used across the interface after login."
 msgstr "Bahasa yang digunakan di seluruh antarmuka setelah masuk."
-
-#: users/models.py:27
-msgid "user"
-msgstr "pengguna"
 
 #: users/models.py:28
 msgid "users"

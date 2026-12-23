@@ -5,7 +5,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import Notification
+from .models import Channel, Notification
 from .services import render_notification
 
 LATEST_LIMIT = 8
@@ -18,7 +18,9 @@ class APINotifBadge(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request, format=None):
-        unread = Notification.objects.filter(recipient=request.user, read_at__isnull=True).count()
+        unread = Notification.objects.filter(
+            recipient=request.user, channel=Channel.IN_APP, read_at__isnull=True,
+        ).count()
         return Response({"value": unread})
 
 
@@ -30,7 +32,7 @@ class APINotifLatest(APIView):
 
     def get(self, request, format=None):
         results = []
-        latest = Notification.objects.filter(recipient=request.user)[:LATEST_LIMIT]
+        latest = Notification.objects.filter(recipient=request.user, channel=Channel.IN_APP)[:LATEST_LIMIT]
         for notification in latest:
             title, message = render_notification(notification)
             results.append({

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 14:50+0900\n"
+"POT-Creation-Date: 2026-12-23 14:56+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: pt\n"
@@ -18,7 +18,7 @@ msgstr ""
 msgid "AI analysis"
 msgstr "Análise de IA"
 
-#: ai/models.py:7 notifications/templates/notifications/notifications.html:47
+#: ai/models.py:7 notifications/templates/notifications/notifications.html:50
 msgid "Open"
 msgstr "Abrir"
 
@@ -135,7 +135,7 @@ msgstr "Previsão"
 #: locations/templates/locations/location_list.html:26
 #: machines/templates/machines/machine_list.html:25
 #: machines/templates/machines/machine_list.html:48
-#: notifications/templates/notifications/notifications.html:25
+#: notifications/templates/notifications/notifications.html:28
 msgid "Status"
 msgstr "Estado"
 
@@ -212,14 +212,14 @@ msgstr "Nenhum uso de energia fora do normal foi encontrado."
 #: machines/templates/machines/machine_list.html:74
 #: monitoring/templates/monitoring/monitoring.html:106
 #: monitoring/templates/monitoring/monitoring.html:206
-#: notifications/templates/notifications/notifications.html:61
+#: notifications/templates/notifications/notifications.html:64
 msgid "Previous"
 msgstr "Anterior"
 
 #: ai/templates/ai/analysis.html:79
 #: monitoring/templates/monitoring/monitoring.html:108
 #: monitoring/templates/monitoring/monitoring.html:208
-#: notifications/templates/notifications/notifications.html:63
+#: notifications/templates/notifications/notifications.html:66
 #, python-format
 msgid "Page %(number)s of %(total)s."
 msgstr "Página %(number)s de %(total)s."
@@ -229,7 +229,7 @@ msgstr "Página %(number)s de %(total)s."
 #: machines/templates/machines/machine_list.html:78
 #: monitoring/templates/monitoring/monitoring.html:110
 #: monitoring/templates/monitoring/monitoring.html:210
-#: notifications/templates/notifications/notifications.html:65
+#: notifications/templates/notifications/notifications.html:68
 msgid "Next"
 msgstr "Seguinte"
 
@@ -622,7 +622,7 @@ msgstr "Desvio de calibração"
 #: locations/templates/locations/location_detail.html:42
 #: locations/templates/locations/location_list.html:27
 #: machines/templates/machines/machine_list.html:49
-#: notifications/templates/notifications/notifications.html:28
+#: notifications/templates/notifications/notifications.html:31
 msgid "Actions"
 msgstr "Ações"
 
@@ -653,6 +653,7 @@ msgstr ""
 #: locations/templates/locations/building_form.html:33
 #: locations/templates/locations/location_form.html:26
 #: machines/templates/machines/machine_form.html:28
+#: notifications/templates/notifications/notifications.html:108
 #: users/templates/auth/change_password.html:16
 msgid "Save"
 msgstr "Guardar"
@@ -1199,12 +1200,13 @@ msgid "Home"
 msgstr "Início"
 
 #: main/templates/main/navbar.html:32
-#: notifications/templates/notifications/notifications.html:52
+#: notifications/templates/notifications/notifications.html:55
 msgid "No notifications yet."
 msgstr "Ainda não há notificações."
 
 #: main/templates/main/navbar.html:32 notifications/apps.py:8
-#: notifications/views.py:27 notifications/views.py:28
+#: notifications/views.py:32 notifications/views.py:33
+#: notifications/views.py:76
 msgid "Notifications"
 msgstr "Notificações"
 
@@ -1526,6 +1528,35 @@ msgstr ""
 "%(machine)s usou %(actual)s kWh às %(hour)s. Normalmente cerca de "
 "%(expected)s kWh."
 
+#: notifications/forms.py:17
+msgid "Send notifications by email"
+msgstr "Enviar notificações por email"
+
+#: notifications/forms.py:18
+msgid "Send notifications by Telegram"
+msgstr "Enviar notificações pelo Telegram"
+
+#: notifications/forms.py:19 notifications/models.py:70
+msgid "Telegram chat ID"
+msgstr "ID de conversa do Telegram"
+
+#: notifications/forms.py:29
+msgid "The chat ID is a number, for example 123456789."
+msgstr "O ID de conversa é um número, por exemplo 123456789."
+
+#: notifications/forms.py:35
+msgid "Add an email address to your account first."
+msgstr "Adicione primeiro um endereço de email à sua conta."
+
+#: notifications/forms.py:38
+msgid "Enter your chat ID to receive Telegram messages."
+msgstr "Introduza o seu ID de conversa para receber mensagens do Telegram."
+
+#: notifications/forms.py:40
+#: notifications/templates/notifications/notifications.html:85
+msgid "Telegram is not set up on this server yet."
+msgstr "O Telegram ainda não está configurado neste servidor."
+
 #: notifications/models.py:8
 msgid "In the app"
 msgstr "Na aplicação"
@@ -1534,7 +1565,7 @@ msgstr "Na aplicação"
 msgid "Email"
 msgstr "E-mail"
 
-#: notifications/models.py:10
+#: notifications/models.py:10 notifications/models.py:68
 msgid "Telegram"
 msgstr "Telegram"
 
@@ -1582,13 +1613,45 @@ msgstr "enviado em"
 msgid "read at"
 msgstr "lido em"
 
-#: notifications/models.py:41
+#: notifications/models.py:39
+msgid "attempts"
+msgstr "tentativas"
+
+#: notifications/models.py:40
+msgid "last error"
+msgstr "último erro"
+
+#: notifications/models.py:44
 msgid "notification"
 msgstr "notificação"
 
-#: notifications/models.py:42
+#: notifications/models.py:45
 msgid "notifications"
 msgstr "notificações"
+
+#: notifications/models.py:63 users/models.py:27
+msgid "user"
+msgstr "utilizador"
+
+#: notifications/models.py:66
+msgid "email"
+msgstr "email"
+
+#: notifications/models.py:66
+msgid "Send a copy to the email address on the account."
+msgstr "Envia uma cópia para o endereço de email da conta."
+
+#: notifications/models.py:70
+msgid "A number, for example 123456789."
+msgstr "Um número, por exemplo 123456789."
+
+#: notifications/models.py:74
+msgid "notification preference"
+msgstr "preferência de notificação"
+
+#: notifications/models.py:75
+msgid "notification preferences"
+msgstr "preferências de notificação"
 
 #: notifications/templates/notifications/notifications.html:7
 msgid "NOTIFICATIONS"
@@ -1599,25 +1662,64 @@ msgstr "NOTIFICAÇÕES"
 msgid "Unread: %(unread)s"
 msgstr "Não lidas: %(unread)s"
 
-#: notifications/templates/notifications/notifications.html:17
+#: notifications/templates/notifications/notifications.html:15
+msgid "Settings"
+msgstr "Definições"
+
+#: notifications/templates/notifications/notifications.html:19
 msgid "Mark all as read"
 msgstr "Marcar tudo como lido"
 
-#: notifications/templates/notifications/notifications.html:26
+#: notifications/templates/notifications/notifications.html:29
 msgid "Notification"
 msgstr "Notificação"
 
-#: notifications/templates/notifications/notifications.html:27
+#: notifications/templates/notifications/notifications.html:30
 msgid "Time"
 msgstr "Hora"
 
-#: notifications/templates/notifications/notifications.html:36
+#: notifications/templates/notifications/notifications.html:39
 msgid "Read"
 msgstr "Lido"
 
-#: notifications/templates/notifications/notifications.html:38
+#: notifications/templates/notifications/notifications.html:41
 msgid "New"
 msgstr "Novo"
+
+#: notifications/templates/notifications/notifications.html:76
+msgid "Where to receive notifications"
+msgstr "Onde receber notificações"
+
+#: notifications/templates/notifications/notifications.html:77
+msgid "All notifications"
+msgstr "Todas as notificações"
+
+#: notifications/templates/notifications/notifications.html:80
+msgid ""
+"Notifications always appear in the app. Choose whether to also get a copy by"
+" email or Telegram."
+msgstr ""
+"As notificações aparecem sempre na aplicação. Escolha se também quer receber"
+" uma cópia por email ou Telegram."
+
+#: notifications/templates/notifications/notifications.html:82
+msgid "Your account has no email address yet, so email is not available."
+msgstr ""
+"A sua conta ainda não tem endereço de email, por isso o email não está "
+"disponível."
+
+#: notifications/templates/notifications/notifications.html:105
+msgid "Ask the administrator how to get your chat ID. It is a number."
+msgstr ""
+"Pergunte ao administrador como obter o seu ID de conversa. É um número."
+
+#: notifications/views.py:65
+msgid "Your notification settings were saved."
+msgstr "As suas definições de notificação foram guardadas."
+
+#: notifications/views.py:75
+msgid "Notification settings"
+msgstr "Definições de notificação"
 
 #: simulator/apps.py:8
 msgid "Device simulator"
@@ -1686,10 +1788,6 @@ msgstr "idioma preferido"
 #: users/models.py:23
 msgid "Language used across the interface after login."
 msgstr "Idioma usado em toda a interface após o início de sessão."
-
-#: users/models.py:27
-msgid "user"
-msgstr "utilizador"
 
 #: users/models.py:28
 msgid "users"

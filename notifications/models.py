@@ -35,6 +35,9 @@ class Notification(models.Model):
     sent_at = models.DateTimeField(_("sent at"), null=True, blank=True)
     read_at = models.DateTimeField(_("read at"), null=True, blank=True)
     created_at = models.DateTimeField(_("created at"), default=timezone.now)
+    # Only email and Telegram rows use these. The error text never contains the bot token.
+    attempts = models.PositiveSmallIntegerField(_("attempts"), default=0)
+    last_error = models.CharField(_("last error"), max_length=255, blank=True)
 
     class Meta:
         ordering = ["-created_at", "-id"]
@@ -48,3 +51,28 @@ class Notification(models.Model):
     @property
     def is_read(self):
         return self.read_at is not None
+
+
+class NotificationPreference(models.Model):
+    """Where a user wants notifications besides the app. Everything is off until the user turns it on."""
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="notification_preference",
+        verbose_name=_("user"),
+    )
+    email_enabled = models.BooleanField(
+        _("email"), default=False, help_text=_("Send a copy to the email address on the account.")
+    )
+    telegram_enabled = models.BooleanField(_("Telegram"), default=False)
+    telegram_chat_id = models.CharField(
+        _("Telegram chat ID"), max_length=20, blank=True, help_text=_("A number, for example 123456789."),
+    )
+
+    class Meta:
+        verbose_name = _("notification preference")
+        verbose_name_plural = _("notification preferences")
+
+    def __str__(self):
+        return f"{self.user} · notification preference"

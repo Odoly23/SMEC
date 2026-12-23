@@ -406,6 +406,35 @@ Dua perintah dijalankan terjadwal, setelah `calculate_energy`:
 
 Halaman: `/ai/` (daftar anomali; admin, manajer, dan teknisi dapat mengubah status) dan `/ai/forecast/` (grafik terukur dan prediksi).
 
+## Notifikasi: email dan Telegram
+
+Notifikasi selalu muncul di aplikasi. Email dan Telegram hanya dikirim jika pengguna mengaktifkannya di
+halaman **Notifikasi → Pengaturan** (`/notifications/settings/`). Semuanya nonaktif secara default.
+
+Pesan tidak langsung dikirim saat kejadian terjadi. Pesan masuk antrean dan dikirim oleh perintah
+`send_notifications`, yang harus berjalan tiap menit. Gunakan `flock` agar dua proses tidak mengirim pesan yang sama:
+
+```bash
+* * * * * cd /srv/smec && flock -n /var/lock/smec-notify.lock .venv/bin/python manage.py send_notifications >> /var/log/smec-notify.log 2>&1
+```
+
+Variabel di `.env`:
+
+| Variabel | Keterangan |
+|----------|------------|
+| `SITE_URL` | Alamat publik, misalnya `https://smec.example.org`. Dipakai untuk tautan di email dan Telegram. |
+| `EMAIL_BACKEND` | Default: cetak ke konsol. Produksi: `django.core.mail.backends.smtp.EmailBackend`. |
+| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS` | Server SMTP. Kata sandi hanya di `.env`, jangan di repositori. |
+| `DEFAULT_FROM_EMAIL` | Alamat pengirim. |
+| `TELEGRAM_BOT_TOKEN` | Token bot dari BotFather. Kosong berarti Telegram tidak ditawarkan. **Rahasia**: jangan ditulis di dokumen, log, atau repositori. |
+| `NOTIFICATION_MAX_ATTEMPTS` | Berapa kali satu pesan dicoba sebelum ditandai gagal. Default 3. |
+
+Catatan:
+
+- Pesan Telegram melewati server Telegram. Pesan hanya berisi nama mesin, lokasi, dan tautan, tanpa data pribadi atau kata sandi. Jaga agar tetap begitu saat menambah pesan baru.
+- Chat ID Telegram diisi pengguna sendiri. Administrator dapat memberi tahu cara mendapatkannya, misalnya dengan mengirim pesan ke bot lalu membaca ID dari pembaruan bot.
+- Galat pengiriman dicatat di kolom `last_error` tanpa token. Lihat di admin Django (`Notifikasi`).
+
 ## Hal yang perlu diperhatikan
 
 - **Cadangan database.** Gunakan `mysqldump` terjadwal dan simpan di tempat lain. Tabel pembacaan akan

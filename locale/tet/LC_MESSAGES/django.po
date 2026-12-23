@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 14:50+0900\n"
+"POT-Creation-Date: 2026-12-23 14:56+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: tet\n"
@@ -13,27 +13,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/apps.py:9 ai/views.py:34 ai/views.py:35 ai/views.py:63 ai/views.py:64
 #: monitoring/templates/monitoring/monitoring.html:52
 msgid "AI analysis"
 msgstr "Análize AI"
 
-#: ai/models.py:7 notifications/templates/notifications/notifications.html:47
+#: ai/models.py:7 notifications/templates/notifications/notifications.html:50
 msgid "Open"
 msgstr "Loke"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/models.py:8
 msgid "Acknowledged"
 msgstr "Hatene ona"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/models.py:9 ai/templates/ai/analysis.html:61
 msgid "Resolved"
 msgstr "Rezolvidu"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/models.py:10 ai/templates/ai/analysis.html:62
 msgid "False alarm"
 msgstr "Alarme falsu"
@@ -47,22 +43,18 @@ msgstr "sensor"
 msgid "machine"
 msgstr "mesin"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/models.py:25 ai/models.py:52
 msgid "hour"
 msgstr "oras"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/models.py:26
 msgid "score"
 msgstr "skor"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/models.py:26
 msgid "Robust z-score."
 msgstr "Skor z robustu."
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/models.py:27
 msgid "reason"
 msgstr "razaun"
@@ -72,12 +64,10 @@ msgstr "razaun"
 msgid "status"
 msgstr "estadu"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/models.py:32
 msgid "measured (kWh)"
 msgstr "medidu (kWh)"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/models.py:33
 msgid "expected (kWh)"
 msgstr "espera (kWh)"
@@ -87,42 +77,34 @@ msgstr "espera (kWh)"
 msgid "created at"
 msgstr "kria iha"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/models.py:38
 msgid "anomaly"
 msgstr "anomalia"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/models.py:39
 msgid "anomalies"
 msgstr "anomalia sira"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/models.py:52
 msgid "Start of the forecast hour, UTC."
 msgstr "Hahu oras previzaun, UTC."
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/models.py:53
 msgid "hour end"
 msgstr "fim oras"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/models.py:54
 msgid "predicted (kWh)"
 msgstr "prevé (kWh)"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/models.py:55
 msgid "model version"
 msgstr "versaun modelu"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/models.py:60
 msgid "forecast"
 msgstr "previzaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/models.py:61
 msgid "forecasts"
 msgstr "previzaun sira"
@@ -134,17 +116,14 @@ msgstr "previzaun sira"
 msgid "HOME"
 msgstr "VARANDA"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:7
 msgid "AI ANALYSIS"
 msgstr "ANÁLIZE AI"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:11
 msgid "Unusual use"
 msgstr "Uza ne'ebé la normal"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:12 ai/templates/ai/analysis.html:114
 msgid "Forecast"
 msgstr "Previzaun"
@@ -156,11 +135,10 @@ msgstr "Previzaun"
 #: locations/templates/locations/location_list.html:26
 #: machines/templates/machines/machine_list.html:25
 #: machines/templates/machines/machine_list.html:48
-#: notifications/templates/notifications/notifications.html:25
+#: notifications/templates/notifications/notifications.html:28
 msgid "Status"
 msgstr "Estadu"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:21
 msgid "All"
 msgstr "Hotu"
@@ -173,7 +151,6 @@ msgstr "Hotu"
 msgid "Filter"
 msgstr "Filtra"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:30
 msgid ""
 "An hour is unusual when its energy is far from the same hour in the previous"
@@ -194,47 +171,38 @@ msgstr "Oras"
 msgid "Machine"
 msgstr "Mesin"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:37
 msgid "Measured (kWh)"
 msgstr "Medidu (kWh)"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:38
 msgid "Expected (kWh)"
 msgstr "Espera (kWh)"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:39
 msgid "Score"
 msgstr "Skor"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:40
 msgid "Reason"
 msgstr "Razaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:42
 msgid "Decision"
 msgstr "Desizaun"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:53
 msgid "Higher than usual"
 msgstr "Aas liu normál"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:53
 msgid "Lower than usual"
 msgstr "Ki'ik liu normál"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:60
 msgid "Seen"
 msgstr "Hare ona"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:69
 msgid "No unusual energy use found."
 msgstr "La hetan uza enerjia ne'ebé la normal."
@@ -244,14 +212,14 @@ msgstr "La hetan uza enerjia ne'ebé la normal."
 #: machines/templates/machines/machine_list.html:74
 #: monitoring/templates/monitoring/monitoring.html:106
 #: monitoring/templates/monitoring/monitoring.html:206
-#: notifications/templates/notifications/notifications.html:61
+#: notifications/templates/notifications/notifications.html:64
 msgid "Previous"
 msgstr "Anterior"
 
 #: ai/templates/ai/analysis.html:79
 #: monitoring/templates/monitoring/monitoring.html:108
 #: monitoring/templates/monitoring/monitoring.html:208
-#: notifications/templates/notifications/notifications.html:63
+#: notifications/templates/notifications/notifications.html:66
 #, python-format
 msgid "Page %(number)s of %(total)s."
 msgstr "Pájina %(number)s husi %(total)s."
@@ -261,31 +229,26 @@ msgstr "Pájina %(number)s husi %(total)s."
 #: machines/templates/machines/machine_list.html:78
 #: monitoring/templates/monitoring/monitoring.html:110
 #: monitoring/templates/monitoring/monitoring.html:210
-#: notifications/templates/notifications/notifications.html:65
+#: notifications/templates/notifications/notifications.html:68
 msgid "Next"
 msgstr "Tuir mai"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:94
 msgid "Show"
 msgstr "Hatudu"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:96
 msgid "Model"
 msgstr "Modelu"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:104
 msgid "No machine yet."
 msgstr "Seidauk iha mesin."
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:113
 msgid "Measured"
 msgstr "Medidu"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:115
 msgid ""
 "No forecast yet. The forecast job has not run, or there is not enough "
@@ -294,12 +257,10 @@ msgstr ""
 "Seidauk iha previzaun. Tarefa previzaun seidauk halo, ka istóriu la to'o "
 "(semana 3)."
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:116
 msgid "Mean error over the last 7 days:"
 msgstr "Erru médiu iha loron 7 ikus:"
 
-#. REVIEW: draft Tetun, pending native review
 #: ai/templates/ai/analysis.html:117
 msgid "not enough history"
 msgstr "istóriu la to'o"
@@ -658,7 +619,7 @@ msgstr "Ofsete kalibrasaun"
 #: locations/templates/locations/location_detail.html:42
 #: locations/templates/locations/location_list.html:27
 #: machines/templates/machines/machine_list.html:49
-#: notifications/templates/notifications/notifications.html:28
+#: notifications/templates/notifications/notifications.html:31
 msgid "Actions"
 msgstr "Asaun sira"
 
@@ -688,6 +649,7 @@ msgstr "Kódigu perangkat kria bainhira ita salva. Hatudu de'it dala ida."
 #: locations/templates/locations/building_form.html:33
 #: locations/templates/locations/location_form.html:26
 #: machines/templates/machines/machine_form.html:28
+#: notifications/templates/notifications/notifications.html:108
 #: users/templates/auth/change_password.html:16
 msgid "Save"
 msgstr "Salva"
@@ -1221,12 +1183,13 @@ msgid "Home"
 msgstr "Varanda"
 
 #: main/templates/main/navbar.html:32
-#: notifications/templates/notifications/notifications.html:52
+#: notifications/templates/notifications/notifications.html:55
 msgid "No notifications yet."
 msgstr "Seidauk iha notifikasaun."
 
 #: main/templates/main/navbar.html:32 notifications/apps.py:8
-#: notifications/views.py:27 notifications/views.py:28
+#: notifications/views.py:32 notifications/views.py:33
+#: notifications/views.py:76
 msgid "Notifications"
 msgstr "Notifikasaun"
 
@@ -1520,7 +1483,6 @@ msgstr "Mesin iha manutensaun"
 msgid "Device offline"
 msgstr "Perangkat offline"
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:9
 msgid "Unusual energy use"
 msgstr "Uza enerjia ne'ebé la normal"
@@ -1540,7 +1502,6 @@ msgstr "%(machine)s iha %(location)s iha manutensaun."
 msgid "Device %(serial)s has not sent data since %(last_seen)s."
 msgstr "Perangkat %(serial)s la haruka dadus desde %(last_seen)s."
 
-#. REVIEW: draft Tetun, pending native review
 #: notifications/catalog.py:16
 #, python-format
 msgid ""
@@ -1548,6 +1509,42 @@ msgid ""
 msgstr ""
 "%(machine)s uza %(actual)s kWh iha %(hour)s. Normalmente sa'e besik "
 "%(expected)s kWh."
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/forms.py:17
+msgid "Send notifications by email"
+msgstr "Haruka notifikasaun liu-husi email"
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/forms.py:18
+msgid "Send notifications by Telegram"
+msgstr "Haruka notifikasaun liu-husi Telegram"
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/forms.py:19 notifications/models.py:70
+msgid "Telegram chat ID"
+msgstr "ID chat Telegram"
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/forms.py:29
+msgid "The chat ID is a number, for example 123456789."
+msgstr "ID chat ne'e numeru, ezemplu 123456789."
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/forms.py:35
+msgid "Add an email address to your account first."
+msgstr "Aumenta endereçu email ba ita-nia konta uluk."
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/forms.py:38
+msgid "Enter your chat ID to receive Telegram messages."
+msgstr "Hatama ita-nia ID chat atu simu mensajen Telegram."
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/forms.py:40
+#: notifications/templates/notifications/notifications.html:85
+msgid "Telegram is not set up on this server yet."
+msgstr "Telegram seidauk prepara iha servidor ne'e."
 
 #: notifications/models.py:8
 msgid "In the app"
@@ -1557,7 +1554,7 @@ msgstr "Iha aplikasaun"
 msgid "Email"
 msgstr "Email"
 
-#: notifications/models.py:10
+#: notifications/models.py:10 notifications/models.py:68
 msgid "Telegram"
 msgstr "Telegram"
 
@@ -1605,13 +1602,52 @@ msgstr "haruka iha"
 msgid "read at"
 msgstr "lee iha"
 
-#: notifications/models.py:41
+#. REVIEW: draft Tetun, pending native review
+#: notifications/models.py:39
+msgid "attempts"
+msgstr "tentativa"
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/models.py:40
+msgid "last error"
+msgstr "erru ikus"
+
+#: notifications/models.py:44
 msgid "notification"
 msgstr "notifikasaun"
 
-#: notifications/models.py:42
+#: notifications/models.py:45
 msgid "notifications"
 msgstr "notifikasaun"
+
+#: notifications/models.py:63 users/models.py:27
+msgid "user"
+msgstr "uza-na'in"
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/models.py:66
+msgid "email"
+msgstr "email"
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/models.py:66
+msgid "Send a copy to the email address on the account."
+msgstr "Haruka kopia ba endereçu email iha konta."
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/models.py:70
+msgid "A number, for example 123456789."
+msgstr "Numeru, ezemplu 123456789."
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/models.py:74
+msgid "notification preference"
+msgstr "preferénsia notifikasaun"
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/models.py:75
+msgid "notification preferences"
+msgstr "preferénsia notifikasaun sira"
 
 #: notifications/templates/notifications/notifications.html:7
 msgid "NOTIFICATIONS"
@@ -1622,25 +1658,70 @@ msgstr "NOTIFIKASAUN"
 msgid "Unread: %(unread)s"
 msgstr "Seidauk lee: %(unread)s"
 
-#: notifications/templates/notifications/notifications.html:17
+#. REVIEW: draft Tetun, pending native review
+#: notifications/templates/notifications/notifications.html:15
+msgid "Settings"
+msgstr "Konfigurasaun"
+
+#: notifications/templates/notifications/notifications.html:19
 msgid "Mark all as read"
 msgstr "Marka hotu lee ona"
 
-#: notifications/templates/notifications/notifications.html:26
+#: notifications/templates/notifications/notifications.html:29
 msgid "Notification"
 msgstr "Notifikasaun"
 
-#: notifications/templates/notifications/notifications.html:27
+#: notifications/templates/notifications/notifications.html:30
 msgid "Time"
 msgstr "Oras"
 
-#: notifications/templates/notifications/notifications.html:36
+#: notifications/templates/notifications/notifications.html:39
 msgid "Read"
 msgstr "Lee ona"
 
-#: notifications/templates/notifications/notifications.html:38
+#: notifications/templates/notifications/notifications.html:41
 msgid "New"
 msgstr "Foun"
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/templates/notifications/notifications.html:76
+msgid "Where to receive notifications"
+msgstr "Iha ne'ebé atu simu notifikasaun"
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/templates/notifications/notifications.html:77
+msgid "All notifications"
+msgstr "Notifikasaun hotu"
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/templates/notifications/notifications.html:80
+msgid ""
+"Notifications always appear in the app. Choose whether to also get a copy by"
+" email or Telegram."
+msgstr ""
+"Notifikasaun sempre hatudu iha aplikasaun. Hili se mos atu simu kopia liu-"
+"husi email ka Telegram."
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/templates/notifications/notifications.html:82
+msgid "Your account has no email address yet, so email is not available."
+msgstr "Konta ita-nia seidauk iha endereçu email, entaun email la disponivel."
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/templates/notifications/notifications.html:105
+msgid "Ask the administrator how to get your chat ID. It is a number."
+msgstr ""
+"Husu administradór kona-ba oinsá atu hetan ita-nia ID chat. Ida ne'e numeru."
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/views.py:65
+msgid "Your notification settings were saved."
+msgstr "Konfigurasaun notifikasaun ita-nian salva ona."
+
+#. REVIEW: draft Tetun, pending native review
+#: notifications/views.py:75
+msgid "Notification settings"
+msgstr "Konfigurasaun notifikasaun"
 
 #: simulator/apps.py:8
 msgid "Device simulator"
@@ -1709,10 +1790,6 @@ msgstr "lian preferidu"
 #: users/models.py:23
 msgid "Language used across the interface after login."
 msgstr "Lian ne'ebé uza iha interfaz tomak depois de tama sistema."
-
-#: users/models.py:27
-msgid "user"
-msgstr "uza-na'in"
 
 #: users/models.py:28
 msgid "users"

@@ -213,3 +213,19 @@ READING_RETENTION_DAYS = int(os.environ.get("READING_RETENTION_DAYS", "365"))
 # Electricity price in USD per kWh, used for cost. Empty means no cost is calculated.
 # Open question: a price per location instead of one global price.
 ENERGY_TARIFF_USD_PER_KWH = os.environ.get("ENERGY_TARIFF_USD_PER_KWH", "")
+
+# Notifications by email and Telegram (Phase 17). In-app notifications work without any of this.
+# Email: in development the console backend prints messages; set EMAIL_BACKEND for SMTP in production.
+EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "localhost")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", True)
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "SMEC <no-reply@localhost>")
+# Base address used in links inside emails and Telegram messages, for example https://smec.example.org
+SITE_URL = os.environ.get("SITE_URL", "http://127.0.0.1:8000").rstrip("/")
+# Telegram bot token from BotFather. Empty means Telegram messages are not offered to users.
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+# A message is tried this many times, then marked failed.
+NOTIFICATION_MAX_ATTEMPTS = int(os.environ.get("NOTIFICATION_MAX_ATTEMPTS", "3"))

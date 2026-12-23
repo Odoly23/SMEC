@@ -5,7 +5,7 @@ from machines.models import MachineStatus
 from users.models import Role, User
 
 from .catalog import MESSAGES, TITLES
-from .models import Channel, Notification, NotificationStatus
+from .models import Channel, Notification, NotificationPreference, NotificationStatus
 
 
 def recipients_for_admins():
@@ -23,14 +23,19 @@ def language_for(user):
 
 
 def notify(users, title_key, params=None, url=""):
-    """Create one in-app notification per user. The text follows each user's language at display time."""
+    """Create one in-app notification per user, and queue email or Telegram copies the user asked for.
+
+    The text follows each user's language at display time. Queued copies are sent by `send_notifications`.
+    """
+    users = list(users)
+    params = params or {}
     now = timezone.now()
     rows = [
         Notification(
             recipient=user,
             channel=Channel.IN_APP,
             title_key=title_key,
-            message_params=params or {},
+            message_params=params,
             url=url,
             language=language_for(user),
             status=NotificationStatus.SENT,
@@ -39,7 +44,32 @@ def notify(users, title_key, params=None, url=""):
         for user in users
     ]
     Notification.objects.bulk_create(rows)
+    _queue_external(users, title_key, params, url)
     return len(rows)
+
+
+def _queue_external(users, title_key, params, url):
+    if not users:
+        return
+    preferences = {p.user_id: p for p in NotificationPreference.objects.filter(user__in=users)}
+    rows = []
+    for user in users:
+        preference = preferences.get(user.pk)
+        if preference is None:
+            continue
+        common = {
+            "recipient": user,
+            "title_key": title_key,
+            "message_params": params,
+            "url": url,
+            "language": language_for(user),
+            "status": NotificationStatus.PENDING,
+        }
+        if preference.email_enabled and user.email:
+            rows.append(Notification(channel=Channel.EMAIL, **common))
+        if preference.telegram_enabled and preference.telegram_chat_id and settings.TELEGRAM_BOT_TOKEN:
+            rows.append(Notification(channel=Channel.TELEGRAM, **common))
+    Notification.objects.bulk_create(rows)
 
 
 def notify_machine_status_change(machine, old_status, new_status):

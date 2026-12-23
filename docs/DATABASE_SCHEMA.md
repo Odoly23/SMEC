@@ -148,6 +148,16 @@ UNIQUE (`machine_id`, `period_type`, `period_start`).
 | sent_at | DATETIME, NULL | |
 | read_at | DATETIME, NULL | |
 | status | VARCHAR(20) | `pending`, `sent`, `failed` |
+| attempts | SMALLINT | Jumlah percobaan kirim (email dan Telegram) |
+| last_error | VARCHAR(255) | Galat terakhir; tidak pernah berisi token bot |
+
+### `notifications_notificationpreference`
+| Kolom | Tipe | Keterangan |
+|-------|------|------------|
+| user_id | FK → accounts_user, UNIQUE | |
+| email_enabled | BOOLEAN | Default false |
+| telegram_enabled | BOOLEAN | Default false |
+| telegram_chat_id | VARCHAR(20) | Angka, boleh negatif (grup) |
 
 ## 8. Pemeliharaan dan kontrol (`maintenance`, `control`)
 
