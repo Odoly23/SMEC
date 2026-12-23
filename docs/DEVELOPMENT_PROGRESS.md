@@ -11,7 +11,7 @@ Legenda status: `selesai` · `berjalan` · `diblokir` · `belum dimulai`
 | Fase | Judul | Status | Catatan |
 |------|-------|--------|---------|
 | 0 | Membaca dan menganalisis repository | selesai | Repository kosong; tidak ada kode untuk dibaca |
-| 1 | Analisis struktur, model, view, URL, template, dan API yang ada | diblokir | Tidak ada struktur yang ada; menunggu keputusan pemilik (lihat PROJECT_CONTEXT.md §8) |
+| 1 | Analisis struktur, model, view, URL, template, dan API yang ada | berjalan (sebagian) | Template dan pohon folder sudah dianalisis (`docs/PHASE1_ANALYSIS.md`); settings, models, views, URL belum tersedia |
 | 2 | Konfigurasi Django, MySQL, dan variabel lingkungan | selesai (contoh) | `smec/settings.py`, `.env.example`; diuji di MariaDB 10.11 |
 | 3 | Multibahasa dengan Tetun INL sebagai default | selesai (contoh) | Locale 4 bahasa, middleware, pemilih bahasa, 25 test; terjemahan Tetun masih draf |
 | 4 | Autentikasi Django Allauth | berjalan | Sementara: login bawaan Django (`accounts/urls.py`); Allauth belum dipasang |
@@ -71,7 +71,15 @@ Urutan fase mengikuti spesifikasi terbaru dan menggantikan penomoran sebelumnya.
 - Belum selesai: terjemahan Django Allauth, admin, dan pesan dari paket pihak ketiga
   (fallback ke English). Pesan PDF dan API belum ada karena fasenya belum dikerjakan.
 
-### Fase 1 — Analisis struktur yang ada (diblokir)
+### Fase 1 — Analisis struktur yang ada (berjalan, sebagian)
+
+- Sumber yang diterima: `layout.html`, `navbar.html`, `adm.html`, `home.html`, dan pohon
+  folder (109 folder, 420 file). Hasil lengkap ada di `docs/PHASE1_ANALYSIS.md`.
+- Temuan utama: proyek yang diunggah adalah sistem sekolah (CSMA/SI-ECSMA), bukan
+  sistem energi; memakai Bootstrap 4; tiga template navbar tidak ada; ada data pribadi
+  dan dump database di pohon.
+- Belum bisa diselesaikan: nama URL, model, dan konfigurasi.
+- Yang lama (diblokir karena tidak ada proyek) sudah tidak berlaku.
 
 - Tidak ada `models.py`, `views.py`, `urls.py`, template, static file, API,
   atau migrasi untuk dianalisis.
