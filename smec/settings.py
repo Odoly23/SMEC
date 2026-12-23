@@ -56,6 +56,8 @@ INSTALLED_APPS = [
     "machines",
     "iot",
     "monitoring",
+    "simulator",
+    "notifications",
     "rest_framework",
 ]
 

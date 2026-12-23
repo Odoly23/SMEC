@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:42+0900\n"
+"POT-Creation-Date: 2026-12-23 14:19+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: tet\n"
@@ -17,10 +17,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#. Tetun proposal: pending native-speaker / INL review.
+#: main/static/main/js/app.js:8
 msgid "Loading…"
 msgstr "Karga…"
 
-#. Tetun proposal: pending native-speaker / INL review.
+#: main/static/main/js/app.js:9
 msgid "Something went wrong. Please try again."
 msgstr "Iha problema. Favor koko fali."

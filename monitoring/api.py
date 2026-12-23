@@ -19,6 +19,37 @@ from .views import MONITOR_ROLES
 MAX_CHART_POINTS = 5000
 
 
+def authenticate_device(request):
+    """Return (device, None) when the device headers are valid, else (None, error response).
+
+    Same answer for an unknown serial and a wrong key, so the API does not reveal which one failed.
+    """
+    serial = request.headers.get("X-Device-Serial", "")
+    key = request.headers.get("X-Device-Key", "")
+    device = Device.objects.filter(serial_number=serial).first() if serial else None
+    if device is None or not device.check_api_key(key):
+        return None, Response({"detail": _("Invalid device credentials.")}, status=status.HTTP_401_UNAUTHORIZED)
+    if device.status == DeviceStatus.DISABLED:
+        return None, Response({"detail": _("This device is disabled.")}, status=status.HTTP_403_FORBIDDEN)
+    return device, None
+
+
+class DeviceSensorsAPI(APIView):
+    """A device asks which sensors are active for it (used by the simulator and real devices)."""
+
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def get(self, request, format=None):
+        device, error = authenticate_device(request)
+        if error:
+            return error
+        sensors = device.sensors.filter(is_active=True).order_by("sensor_type")
+        return Response({"sensors": [
+            {"sensor_type": s.sensor_type, "unit": s.unit} for s in sensors
+        ]})
+
+
 class DeviceReadingsAPI(APIView):
     """Devices send readings here.
 
@@ -32,14 +63,9 @@ class DeviceReadingsAPI(APIView):
     permission_classes = [AllowAny]
 
     def post(self, request, format=None):
-        serial = request.headers.get("X-Device-Serial", "")
-        key = request.headers.get("X-Device-Key", "")
-        device = Device.objects.filter(serial_number=serial).first() if serial else None
-        # Same answer for unknown serial and wrong key: do not reveal which one failed.
-        if device is None or not device.check_api_key(key):
-            return Response({"detail": _("Invalid device credentials.")}, status=status.HTTP_401_UNAUTHORIZED)
-        if device.status == DeviceStatus.DISABLED:
-            return Response({"detail": _("This device is disabled.")}, status=status.HTTP_403_FORBIDDEN)
+        device, error = authenticate_device(request)
+        if error:
+            return error
 
         items = request.data.get("readings") if isinstance(request.data, dict) else None
         if not isinstance(items, list) or not 1 <= len(items) <= MAX_BATCH:

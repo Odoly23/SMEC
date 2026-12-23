@@ -112,7 +112,17 @@ pengujian browser dilihat langsung (screenshot desktop dan mobile).
   `views.py` tiap aplikasi, `users/urls.py`, `report/api/*.py`, `requirements.txt`, dan tiga
   template yang hilang (atau konfirmasi tidak dipakai).
 
-## Pengerjaan terbaru: monitoring (Phase 11)
+## Pengerjaan terbaru: simulator dan notifikasi (Phase 12)
+
+- Aplikasi `simulator`: generator data deterministik (`--seed`) dengan profil `normal`, `peak`, dan `fault` (tegangan turun dan kualitas buruk pukul 10:00 waktu lokal). Pengiriman memakai HTTP ke API perangkat, sama seperti perangkat sungguhan.
+- Perintah `python manage.py simulate_device <serial> --key <kunci>`: mode backfill (`--hours`) atau `--live` (terus mengirim tiap `--interval-seconds`).
+- Endpoint baru `GET /monitoring/api/sensors/`: perangkat membaca daftar sensor aktifnya. Autentikasi perangkat dipindah ke satu helper `authenticate_device`.
+- Aplikasi `notifications`: model `Notification` (teks disimpan sebagai kunci dan parameter, sehingga tampil dalam bahasa penerima). Halaman `/notifications/` memakai pola if/else pada `page`.
+- Lonceng di navbar memanggil `/notifications/api/badge/` setiap 5 detik. Dropdown memuat 8 notifikasi terbaru lewat `/notifications/api/latest/`.
+- Pemicu: mesin berubah ke rusak atau perawatan (teknisi penanggung jawab, administrator, dan manajer), perangkat offline oleh perintah `check_device_status` (administrator dan manajer, sekali per kejadian).
+- Verifikasi: 149 test lulus; simulator mengirim 50 pembacaan (0 ditolak) ke server berjalan; lonceng menampilkan angka 2 dan dropdown tampil di browser tanpa error.
+
+## Pengerjaan sebelumnya: monitoring (Phase 11)
 
 - Aplikasi `monitoring`: `Reading` (sensor, waktu ukur UTC, nilai hasil kalibrasi, kualitas), dengan unique (sensor, waktu) sehingga kiriman ulang diabaikan.
 - Endpoint `POST /monitoring/api/readings/` menerima batch 1 sampai 500 item, dengan autentikasi kunci perangkat. Item yang salah dilaporkan tanpa menggagalkan item lain.

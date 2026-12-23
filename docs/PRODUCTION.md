@@ -192,6 +192,32 @@ Kode status:
 | 403 | Perangkat dinonaktifkan. |
 | 429 | Terlalu banyak permintaan (dibatasi Nginx). |
 
+## Memeriksa perangkat yang berhenti mengirim
+
+Perangkat yang tidak mengirim data selama 15 menit ditandai offline, dan administrator serta manajer
+mendapat notifikasi. Jalankan perintah ini setiap 5 menit lewat cron:
+
+```bash
+*/5 * * * * cd /srv/smec && .venv/bin/python manage.py check_device_status --minutes 15 >> /var/log/smec-status.log 2>&1
+```
+
+Pengaturan di `.env` dibaca otomatis, jadi cron tidak perlu variabel tambahan.
+
+## Menguji tanpa perangkat asli
+
+Simulator membuat data palsu dan mengirimnya lewat API yang sama dengan perangkat sungguhan.
+Daftarkan perangkat di SMEC, tambahkan sensornya, lalu salin kunci dari halaman perangkat:
+
+```bash
+# isi satu jam terakhir dengan profil normal
+.venv/bin/python manage.py simulate_device EM-0001 --url https://smec.example.org --key KUNCI --hours 1
+
+# kirim terus setiap menit, dengan profil fault (tegangan turun pukul 10:00 waktu Dili)
+.venv/bin/python manage.py simulate_device EM-0001 --url https://smec.example.org --key KUNCI --live --profile fault
+```
+
+Jangan jalankan simulator dengan perangkat asli yang sama di produksi, karena data keduanya akan bercampur.
+
 ## Hal yang perlu diperhatikan
 
 - **Cadangan database.** Gunakan `mysqldump` terjadwal dan simpan di tempat lain. Tabel pembacaan akan

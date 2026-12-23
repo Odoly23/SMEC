@@ -9,6 +9,7 @@ from django.utils.translation import gettext as _
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
 from locations.models import Location
+from notifications.services import notify_machine_status_change
 
 from .forms import MachineForm
 from .models import Machine, MachineStatus
@@ -77,6 +78,13 @@ class MachineUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
     form_class = MachineForm
     template_name = "machines/machine_form.html"
     success_message = _("Machine updated successfully.")
+
+    def form_valid(self, form):
+        # form.initial still holds the status from the database, before this edit.
+        old_status = form.initial.get("status")
+        response = super().form_valid(form)
+        notify_machine_status_change(self.object, old_status, self.object.status)
+        return response
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

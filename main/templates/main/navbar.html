@@ -25,6 +25,20 @@
 					<a class="nav-link" href="{% url 'iot:list' %}"><i class="fa fa-microchip"></i> {% translate "IoT devices" %}</a>
 				</li>
 				{% endif %}
+				{% if user.is_authenticated %}
+				<li class="nav-item dropdown">
+					<a class="nav-link" id="notifDropdown" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+						data-badge-url="{% url 'notifications:api_badge' %}" data-latest-url="{% url 'notifications:api_latest' %}"
+						data-empty-text="{% translate 'No notifications yet.' %}" aria-label="{% translate 'Notifications' %}">
+						<i class="fa fa-bell"></i> <span id="notifbadge" class="badge badge-warning"></span>
+					</a>
+					<div class="dropdown-menu dropdown-menu-right" aria-labelledby="notifDropdown" style="min-width: 300px; max-height: 420px; overflow-y: auto;">
+						<div id="notifList"></div>
+						<div class="dropdown-divider"></div>
+						<a class="dropdown-item text-center" href="{% url 'notifications:list' %}">{% translate "See all notifications" %}</a>
+					</div>
+				</li>
+				{% endif %}
 				<li class="nav-item dropdown">
 					{% include 'main/language_switcher.html' %}
 				</li>

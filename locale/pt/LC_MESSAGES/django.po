@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMEC 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 14:07+0900\n"
+"POT-Creation-Date: 2026-12-23 14:19+0900\n"
 "PO-Revision-Date: 2026-12-23 00:00+0900\n"
 "Last-Translator: SMEC development team\n"
 "Language-Team: pt\n"
@@ -13,120 +13,169 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#: iot/apps.py:8 iot/templates/iot/device_detail.html:7
+#: iot/templates/iot/device_form.html:7 iot/templates/iot/device_list.html:6
+#: iot/templates/iot/sensor_form.html:7 iot/views.py:43
+#: main/templates/main/navbar.html:25
 msgid "IoT devices"
 msgstr "Dispositivos IoT"
 
+#: iot/forms.py:18 iot/templates/iot/device_detail.html:25
+#: iot/templates/iot/device_list.html:37
+#: monitoring/templates/monitoring/monitoring.html:64 monitoring/views.py:112
 msgid "Machine"
 msgstr "Máquina"
 
+#: iot/forms.py:19 iot/templates/iot/device_detail.html:30
+#: iot/templates/iot/device_list.html:48
+#: monitoring/templates/monitoring/monitoring.html:124
 msgid "Not installed yet"
 msgstr "Ainda não instalado"
 
+#: iot/forms.py:55 iot/models.py:146
 msgid "This device already has a sensor of this type."
 msgstr "Este dispositivo já tem um sensor deste tipo."
 
+#: iot/models.py:19
 msgid "Energy meter"
 msgstr "Contador de energia"
 
+#: iot/models.py:20
 msgid "Gateway"
 msgstr "Gateway"
 
+#: iot/models.py:21
 msgid "Simulator"
 msgstr "Simulador"
 
+#: iot/models.py:22 machines/models.py:18
 msgid "Other"
 msgstr "Outro"
 
+#: iot/models.py:28
 msgid "HTTP with device key"
 msgstr "HTTP com chave do dispositivo"
 
+#: iot/models.py:32
 msgid "Online"
 msgstr "Online"
 
+#: iot/models.py:33
 msgid "Offline"
 msgstr "Offline"
 
+#: iot/models.py:34
 msgid "Disabled"
 msgstr "Desativado"
 
+#: iot/models.py:38
 msgid "Voltage"
 msgstr "Tensão"
 
+#: iot/models.py:39
 msgid "Current"
 msgstr "Corrente"
 
+#: iot/models.py:40
 msgid "Active power"
 msgstr "Potência ativa"
 
+#: iot/models.py:41
 msgid "Energy"
 msgstr "Energia"
 
+#: iot/models.py:42
 msgid "Temperature"
 msgstr "Temperatura"
 
+#: iot/models.py:43
 msgid "Frequency"
 msgstr "Frequência"
 
+#: iot/models.py:44
 msgid "Power factor"
 msgstr "Fator de potência"
 
+#: iot/models.py:59
 msgid "serial number"
 msgstr "número de série"
 
+#: iot/models.py:61
 msgid "device type"
 msgstr "tipo de dispositivo"
 
+#: iot/models.py:64
 msgid "protocol"
 msgstr "protocolo"
 
+#: iot/models.py:74 machines/models.py:71
 msgid "machine"
 msgstr "máquina"
 
+#: iot/models.py:77 machines/models.py:52 notifications/models.py:33
 msgid "status"
 msgstr "estado"
 
+#: iot/models.py:79
 msgid "last seen"
 msgstr "visto pela última vez"
 
+#: iot/models.py:82 locations/models.py:26 locations/models.py:51
+#: machines/models.py:66 notifications/models.py:37
 msgid "created at"
 msgstr "criado em"
 
+#: iot/models.py:83 locations/models.py:27 locations/models.py:52
+#: machines/models.py:67
 msgid "updated at"
 msgstr "atualizado em"
 
+#: iot/models.py:87 iot/models.py:125
 msgid "device"
 msgstr "dispositivo"
 
+#: iot/models.py:88
 msgid "devices"
 msgstr "dispositivos"
 
+#: iot/models.py:127
 msgid "sensor type"
 msgstr "tipo de sensor"
 
+#: iot/models.py:128
 msgid "unit"
 msgstr "unidade"
 
+#: iot/models.py:130
 msgid "calibration offset"
 msgstr "desvio de calibração"
 
+#: iot/models.py:134
 msgid "Added to every reading from this sensor."
 msgstr "Somado a cada leitura deste sensor."
 
+#: iot/models.py:136 locations/models.py:25 locations/models.py:50
 msgid "active"
 msgstr "ativo"
 
+#: iot/models.py:140 monitoring/models.py:19
 msgid "sensor"
 msgstr "sensor"
 
+#: iot/models.py:141
 msgid "sensors"
 msgstr "sensores"
 
+#: iot/templates/iot/device_api_key.html:7
+#: iot/templates/iot/device_detail.html:34
 msgid "Device key"
 msgstr "Chave do dispositivo"
 
+#: iot/templates/iot/device_api_key.html:9
 msgid "Copy this key now."
 msgstr "Copie esta chave agora."
 
+#: iot/templates/iot/device_api_key.html:10
 msgid ""
 "For security it is stored only as a hash and will not be shown again. If it "
 "is lost, create a new key; the old one then stops working."
@@ -134,15 +183,19 @@ msgstr ""
 "Por segurança, a chave é guardada apenas como hash e não será mostrada "
 "novamente. Se a perder, crie uma nova chave; a antiga deixa de funcionar."
 
+#: iot/templates/iot/device_api_key.html:13
 msgid "Keep this key secret. The device sends it with each reading."
 msgstr "Mantenha esta chave secreta. O dispositivo envia-a em cada leitura."
 
+#: iot/templates/iot/device_api_key.html:14
 msgid "Back to device"
 msgstr "Voltar ao dispositivo"
 
+#: iot/templates/iot/device_confirm_delete.html:7
 msgid "Delete device"
 msgstr "Eliminar dispositivo"
 
+#: iot/templates/iot/device_confirm_delete.html:8
 #, python-format
 msgid ""
 "Are you sure you want to delete the device “%(name)s”? This cannot be "
@@ -151,123 +204,241 @@ msgstr ""
 "Tem a certeza de que pretende eliminar o dispositivo “%(name)s”? Esta ação "
 "não pode ser revertida."
 
+#: iot/templates/iot/device_confirm_delete.html:11
+#: iot/templates/iot/device_detail.html:16
+#: iot/templates/iot/device_detail.html:71
+#: iot/templates/iot/sensor_confirm_delete.html:11
+#: locations/templates/locations/building_confirm_delete.html:11
+#: locations/templates/locations/location_confirm_delete.html:11
+#: locations/templates/locations/location_detail.html:18
+#: locations/templates/locations/location_detail.html:53
+#: machines/templates/machines/machine_confirm_delete.html:11
+#: machines/templates/machines/machine_detail.html:16
 msgid "Delete"
 msgstr "Eliminar"
 
+#: iot/templates/iot/device_confirm_delete.html:12
+#: iot/templates/iot/device_form.html:30
+#: iot/templates/iot/sensor_confirm_delete.html:12
+#: iot/templates/iot/sensor_form.html:35
+#: locations/templates/locations/building_confirm_delete.html:12
+#: locations/templates/locations/building_form.html:34
+#: locations/templates/locations/location_confirm_delete.html:12
+#: locations/templates/locations/location_form.html:27
+#: machines/templates/machines/machine_confirm_delete.html:12
+#: machines/templates/machines/machine_form.html:29
 msgid "Cancel"
 msgstr "Cancelar"
 
+#: iot/templates/iot/device_detail.html:5 iot/templates/iot/device_form.html:5
+#: iot/templates/iot/sensor_form.html:5
+#: locations/templates/locations/building_form.html:5
+#: locations/templates/locations/location_detail.html:5
+#: machines/templates/machines/machine_detail.html:5
+#: machines/templates/machines/machine_form.html:5
 msgid "Breadcrumb"
 msgstr "Caminho de navegação"
 
+#: iot/templates/iot/device_detail.html:15
+#: iot/templates/iot/device_detail.html:70
+#: iot/templates/iot/device_list.html:53
+#: locations/templates/locations/location_detail.html:17
+#: locations/templates/locations/location_detail.html:52
+#: locations/templates/locations/location_list.html:46
+#: machines/templates/machines/machine_detail.html:15
+#: machines/templates/machines/machine_list.html:62
 msgid "Edit"
 msgstr "Editar"
 
+#: iot/templates/iot/device_detail.html:21
+#: iot/templates/iot/device_list.html:36
 msgid "Device type"
 msgstr "Tipo de dispositivo"
 
+#: iot/templates/iot/device_detail.html:23
 msgid "Protocol"
 msgstr "Protocolo"
 
+#: iot/templates/iot/device_detail.html:32
+#: iot/templates/iot/device_list.html:39
 msgid "Last seen"
 msgstr "Visto pela última vez"
 
+#: iot/templates/iot/device_detail.html:33
 msgid "Never"
 msgstr "Nunca"
 
+#: iot/templates/iot/device_detail.html:36
 msgid "Key issued"
 msgstr "Chave emitida"
 
+#: iot/templates/iot/device_detail.html:36
 msgid "No key"
 msgstr "Sem chave"
 
+#: iot/templates/iot/device_detail.html:38
 msgid "The current key will stop working immediately. Create a new key?"
 msgstr ""
 "A chave atual deixará de funcionar imediatamente. Criar uma nova chave?"
 
+#: iot/templates/iot/device_detail.html:40
 msgid "Create new key"
 msgstr "Criar nova chave"
 
+#: iot/templates/iot/device_detail.html:46
 msgid "Sensors"
 msgstr "Sensores"
 
+#: iot/templates/iot/device_detail.html:47 iot/views.py:154
 msgid "New sensor"
 msgstr "Novo sensor"
 
+#: iot/templates/iot/device_detail.html:55
+#: monitoring/templates/monitoring/monitoring.html:31
+#: monitoring/templates/monitoring/monitoring.html:65 monitoring/views.py:113
 msgid "Sensor type"
 msgstr "Tipo de sensor"
 
+#: iot/templates/iot/device_detail.html:56 monitoring/views.py:113
 msgid "Unit"
 msgstr "Unidade"
 
+#: iot/templates/iot/device_detail.html:57
 msgid "Calibration offset"
 msgstr "Desvio de calibração"
 
+#: iot/templates/iot/device_detail.html:58
+#: iot/templates/iot/device_list.html:16 iot/templates/iot/device_list.html:38
+#: locations/templates/locations/location_detail.html:41
+#: locations/templates/locations/location_list.html:26
+#: machines/templates/machines/machine_list.html:25
+#: machines/templates/machines/machine_list.html:48
+#: notifications/templates/notifications/notifications.html:25
 msgid "Status"
 msgstr "Estado"
 
+#: iot/templates/iot/device_detail.html:59
+#: iot/templates/iot/device_list.html:40
+#: locations/templates/locations/location_detail.html:42
+#: locations/templates/locations/location_list.html:27
+#: machines/templates/machines/machine_list.html:49
+#: notifications/templates/notifications/notifications.html:28
 msgid "Actions"
 msgstr "Ações"
 
+#: iot/templates/iot/device_detail.html:68
+#: locations/templates/locations/location_detail.html:14
+#: locations/templates/locations/location_detail.html:50
+#: locations/templates/locations/location_list.html:39
 msgid "Active"
 msgstr "Ativo"
 
+#: iot/templates/iot/device_detail.html:68
+#: locations/templates/locations/location_detail.html:14
+#: locations/templates/locations/location_detail.html:50
+#: locations/templates/locations/location_list.html:41
 msgid "Inactive"
 msgstr "Inativo"
 
+#: iot/templates/iot/device_detail.html:79
 msgid "This device has no sensors yet."
 msgstr "Este dispositivo ainda não tem sensores."
 
+#: iot/templates/iot/device_form.html:28
 msgid "A device key is created when you save. It is shown only once."
 msgstr ""
 "A chave do dispositivo é criada ao guardar. É mostrada apenas uma vez."
 
+#: iot/templates/iot/device_form.html:29 iot/templates/iot/sensor_form.html:34
+#: locations/templates/locations/building_form.html:33
+#: locations/templates/locations/location_form.html:26
+#: machines/templates/machines/machine_form.html:28
+#: users/templates/auth/change_password.html:16
 msgid "Save"
 msgstr "Guardar"
 
+#: iot/templates/iot/device_list.html:7 iot/views.py:79
 msgid "New device"
 msgstr "Novo dispositivo"
 
+#: iot/templates/iot/device_list.html:12
+#: locations/templates/locations/location_list.html:11
+#: locations/templates/locations/location_list.html:13
+#: machines/templates/machines/machine_list.html:12
 msgid "Search"
 msgstr "Pesquisar"
 
+#: iot/templates/iot/device_list.html:13
 msgid "Search by serial number"
 msgstr "Pesquisar por número de série"
 
+#: iot/templates/iot/device_list.html:18
+#: machines/templates/machines/machine_list.html:27
 msgid "All statuses"
 msgstr "Todos os estados"
 
+#: iot/templates/iot/device_list.html:25
+#: machines/templates/machines/machine_list.html:34
+#: monitoring/templates/monitoring/monitoring.html:48
+#: monitoring/templates/monitoring/monitoring.html:158
 msgid "Filter"
 msgstr "Filtrar"
 
+#: iot/templates/iot/device_list.html:27
+#: machines/templates/machines/machine_list.html:36
 msgid "Clear filters"
 msgstr "Limpar filtros"
 
+#: iot/templates/iot/device_list.html:35
 msgid "Serial number"
 msgstr "Número de série"
 
+#: iot/templates/iot/device_list.html:52
+#: locations/templates/locations/location_list.html:45
+#: machines/templates/machines/machine_list.html:61
 msgid "View"
 msgstr "Ver"
 
+#: iot/templates/iot/device_list.html:62
+#: locations/templates/locations/location_list.html:55
+#: machines/templates/machines/machine_list.html:71
 msgid "Pagination"
 msgstr "Paginação"
 
+#: iot/templates/iot/device_list.html:65
+#: locations/templates/locations/location_list.html:58
+#: machines/templates/machines/machine_list.html:74
+#: monitoring/templates/monitoring/monitoring.html:104
+#: monitoring/templates/monitoring/monitoring.html:204
+#: notifications/templates/notifications/notifications.html:61
 msgid "Previous"
 msgstr "Anterior"
 
+#: iot/templates/iot/device_list.html:67
+#: locations/templates/locations/location_list.html:60
+#: machines/templates/machines/machine_list.html:76
 #, python-format
 msgid "Page %(page)s of %(total)s"
 msgstr "Página %(page)s de %(total)s"
 
+#: iot/templates/iot/device_list.html:69
+#: locations/templates/locations/location_list.html:62
+#: machines/templates/machines/machine_list.html:78
+#: monitoring/templates/monitoring/monitoring.html:108
+#: monitoring/templates/monitoring/monitoring.html:208
+#: notifications/templates/notifications/notifications.html:65
 msgid "Next"
 msgstr "Seguinte"
 
+#: iot/templates/iot/device_list.html:76
 msgid "No devices match your filters."
 msgstr "Nenhum dispositivo corresponde aos filtros."
 
+#: iot/templates/iot/device_list.html:76
 msgid "No devices yet. Register the first one."
 msgstr "Ainda não há dispositivos. Registe o primeiro."
 
+#: iot/templates/iot/sensor_confirm_delete.html:8
 #, python-format
 msgid ""
 "Are you sure you want to delete the sensor “%(name)s”? This cannot be "
@@ -276,75 +447,102 @@ msgstr ""
 "Tem a certeza de que pretende eliminar o sensor “%(name)s”? Esta ação não "
 "pode ser revertida."
 
+#: iot/views.py:87
 msgid "Device updated successfully."
 msgstr "Dispositivo atualizado com sucesso."
 
+#: iot/views.py:91
 msgid "Edit device"
 msgstr "Editar dispositivo"
 
+#: iot/views.py:105
 msgid "This device cannot be deleted because it still has sensors."
 msgstr "Este dispositivo não pode ser eliminado porque ainda tem sensores."
 
+#: iot/views.py:107
 #, python-format
 msgid "Device “%(name)s” was deleted."
 msgstr "Dispositivo “%(name)s” eliminado."
 
+#: iot/views.py:146
 msgid "Sensor created successfully."
 msgstr "Sensor criado com sucesso."
 
+#: iot/views.py:162
 msgid "Sensor updated successfully."
 msgstr "Sensor atualizado com sucesso."
 
+#: iot/views.py:169
 msgid "Edit sensor"
 msgstr "Editar sensor"
 
+#: iot/views.py:186
 msgid "This sensor cannot be deleted because other records still use it."
 msgstr ""
 "Este sensor não pode ser eliminado porque outros registos ainda o utilizam."
 
+#: iot/views.py:188
 #, python-format
 msgid "Sensor “%(name)s” was deleted."
 msgstr "Sensor “%(name)s” eliminado."
 
+#: iot/views.py:194
 msgid "Delete sensor"
 msgstr "Eliminar sensor"
 
+#: locations/apps.py:8 locations/templates/locations/building_form.html:7
+#: locations/templates/locations/location_detail.html:7
+#: locations/templates/locations/location_list.html:6 locations/views.py:32
+#: main/templates/main/navbar.html:19
 msgid "Locations"
 msgstr "Localizações"
 
+#: locations/forms.py:45
 msgid "A building with this code already exists in this location."
 msgstr "Já existe um edifício com este código nesta localização."
 
+#: locations/models.py:13
 msgid "Enter a valid time zone, for example Asia/Dili."
 msgstr "Introduza um fuso horário válido, por exemplo Asia/Dili."
 
+#: locations/models.py:17 locations/models.py:48 machines/models.py:37
 msgid "name"
 msgstr "nome"
 
+#: locations/models.py:18
 msgid "address"
 msgstr "morada"
 
+#: locations/models.py:20
 msgid "time zone"
 msgstr "fuso horário"
 
+#: locations/models.py:31 locations/models.py:46
 msgid "location"
 msgstr "localização"
 
+#: locations/models.py:32
 msgid "locations"
 msgstr "localizações"
 
+#: locations/models.py:49
 msgid "code"
 msgstr "código"
 
+#: locations/models.py:56 machines/models.py:35
 msgid "building"
 msgstr "edifício"
 
+#: locations/models.py:57
 msgid "buildings"
 msgstr "edifícios"
 
+#: locations/templates/locations/building_confirm_delete.html:7
+#: locations/views.py:164
 msgid "Delete building"
 msgstr "Eliminar edifício"
 
+#: locations/templates/locations/building_confirm_delete.html:8
 #, python-format
 msgid ""
 "Are you sure you want to delete the building “%(name)s”? This cannot be "
@@ -353,159 +551,218 @@ msgstr ""
 "Tem a certeza de que pretende eliminar o edifício “%(name)s”? Esta ação não "
 "pode ser revertida."
 
+#: locations/templates/locations/location_confirm_delete.html:7
 msgid "Delete location"
 msgstr "Eliminar localização"
 
+#: locations/templates/locations/location_confirm_delete.html:8
 #, python-format
 msgid "Are you sure you want to delete “%(name)s”? This cannot be undone."
 msgstr ""
 "Tem a certeza de que pretende eliminar “%(name)s”? Esta ação não pode ser "
 "revertida."
 
+#: locations/templates/locations/location_detail.html:23
+#: locations/templates/locations/location_list.html:23
 msgid "Address"
 msgstr "Morada"
 
+#: locations/templates/locations/location_detail.html:25
+#: locations/templates/locations/location_list.html:24
 msgid "Time zone"
 msgstr "Fuso horário"
 
+#: locations/templates/locations/location_detail.html:30
+#: locations/templates/locations/location_list.html:25
 msgid "Buildings"
 msgstr "Edifícios"
 
+#: locations/templates/locations/location_detail.html:31
+#: locations/views.py:115
 msgid "New building"
 msgstr "Novo edifício"
 
+#: locations/templates/locations/location_detail.html:39
 msgid "Code"
 msgstr "Código"
 
+#: locations/templates/locations/location_detail.html:40
+#: locations/templates/locations/location_list.html:22
+#: machines/templates/machines/machine_list.html:44
 msgid "Name"
 msgstr "Nome"
 
+#: locations/templates/locations/location_detail.html:61
 msgid "This location has no buildings yet."
 msgstr "Esta localização ainda não tem edifícios."
 
+#: locations/templates/locations/location_list.html:7 locations/views.py:56
 msgid "New location"
 msgstr "Nova localização"
 
+#: locations/templates/locations/location_list.html:12
 msgid "Search by name or address"
 msgstr "Pesquisar por nome ou morada"
 
+#: locations/templates/locations/location_list.html:14
 msgid "Clear"
 msgstr "Limpar"
 
+#: locations/templates/locations/location_list.html:69
 msgid "No locations match your search."
 msgstr "Nenhuma localização corresponde à pesquisa."
 
+#: locations/templates/locations/location_list.html:69
 msgid "No locations yet. Create the first one."
 msgstr "Ainda não há localizações. Crie a primeira."
 
+#: locations/views.py:52
 msgid "Location created successfully."
 msgstr "Localização criada com sucesso."
 
+#: locations/views.py:64
 msgid "Location updated successfully."
 msgstr "Localização atualizada com sucesso."
 
+#: locations/views.py:68
 msgid "Edit location"
 msgstr "Editar localização"
 
+#: locations/views.py:84
 msgid "This location cannot be deleted because it still has buildings."
 msgstr "Esta localização não pode ser eliminada porque ainda tem edifícios."
 
+#: locations/views.py:87
 #, python-format
 msgid "Location “%(name)s” was deleted."
 msgstr "Localização “%(name)s” eliminada."
 
+#: locations/views.py:95
 msgid "Building created successfully."
 msgstr "Edifício criado com sucesso."
 
+#: locations/views.py:124
 msgid "Building updated successfully."
 msgstr "Edifício atualizado com sucesso."
 
+#: locations/views.py:136
 msgid "Edit building"
 msgstr "Editar edifício"
 
+#: locations/views.py:156
 msgid "This building cannot be deleted because other records still use it."
 msgstr ""
 "Este edifício não pode ser eliminado porque outros registos ainda o "
 "utilizam."
 
+#: locations/views.py:159
 #, python-format
 msgid "Building “%(name)s” was deleted."
 msgstr "Edifício “%(name)s” eliminado."
 
+#: machines/apps.py:8 machines/templates/machines/machine_detail.html:7
+#: machines/templates/machines/machine_form.html:7
+#: machines/templates/machines/machine_list.html:6 machines/views.py:40
+#: main/templates/main/navbar.html:22
 msgid "Machines"
 msgstr "Máquinas"
 
+#: machines/forms.py:21 machines/templates/machines/machine_detail.html:23
+#: machines/templates/machines/machine_list.html:45
 msgid "Building"
 msgstr "Edifício"
 
+#: machines/forms.py:26 machines/templates/machines/machine_detail.html:31
 msgid "Responsible technicians"
 msgstr "Técnicos responsáveis"
 
+#: machines/forms.py:27
 msgid "Only users with the technician role are listed."
 msgstr "São listados apenas utilizadores com o papel de técnico."
 
+#: machines/models.py:12
 msgid "Generator"
 msgstr "Gerador"
 
+#: machines/models.py:13
 msgid "Pump"
 msgstr "Bomba"
 
+#: machines/models.py:14
 msgid "Compressor"
 msgstr "Compressor"
 
+#: machines/models.py:15
 msgid "Air conditioning / HVAC"
 msgstr "Ar condicionado / AVAC"
 
+#: machines/models.py:16
 msgid "Motor"
 msgstr "Motor"
 
+#: machines/models.py:17
 msgid "Lighting"
 msgstr "Iluminação"
 
+#: machines/models.py:22
 msgid "Running"
 msgstr "Em funcionamento"
 
+#: machines/models.py:23
 msgid "Idle"
 msgstr "Em espera"
 
+#: machines/models.py:24
 msgid "Stopped"
 msgstr "Parado"
 
+#: machines/models.py:25
 msgid "Under maintenance"
 msgstr "Em manutenção"
 
+#: machines/models.py:26
 msgid "Fault"
 msgstr "Avaria"
 
+#: machines/models.py:39
 msgid "machine type"
 msgstr "tipo de máquina"
 
+#: machines/models.py:45
 msgid "rated power (kW)"
 msgstr "potência nominal (kW)"
 
+#: machines/models.py:49
 msgid "Installed power of the machine."
 msgstr "Potência instalada da máquina."
 
+#: machines/models.py:56
 msgid "Set manually for now. Live status comes from IoT devices later."
 msgstr ""
 "Definido manualmente por agora. O estado em tempo real virá dos dispositivos"
 " IoT."
 
+#: machines/models.py:58
 msgid "installed on"
 msgstr "instalado em"
 
+#: machines/models.py:64
 msgid "responsible technicians"
 msgstr "técnicos responsáveis"
 
+#: machines/models.py:72
 msgid "machines"
 msgstr "máquinas"
 
+#: machines/models.py:77
 msgid "A machine with this name already exists in this building."
 msgstr "Já existe uma máquina com este nome neste edifício."
 
+#: machines/templates/machines/machine_confirm_delete.html:7
 msgid "Delete machine"
 msgstr "Eliminar máquina"
 
+#: machines/templates/machines/machine_confirm_delete.html:8
 #, python-format
 msgid ""
 "Are you sure you want to delete the machine “%(name)s”? This cannot be "
@@ -514,312 +771,563 @@ msgstr ""
 "Tem a certeza de que pretende eliminar a máquina “%(name)s”? Esta ação não "
 "pode ser revertida."
 
+#: machines/templates/machines/machine_detail.html:21
+#: machines/templates/machines/machine_list.html:16
+#: machines/templates/machines/machine_list.html:45 monitoring/views.py:112
 msgid "Location"
 msgstr "Localização"
 
+#: machines/templates/machines/machine_detail.html:25
+#: machines/templates/machines/machine_list.html:46
 msgid "Type"
 msgstr "Tipo"
 
+#: machines/templates/machines/machine_detail.html:27
 msgid "Rated power"
 msgstr "Potência nominal"
 
+#: machines/templates/machines/machine_detail.html:29
 msgid "Installed on"
 msgstr "Instalado em"
 
+#: machines/templates/machines/machine_detail.html:33
 msgid "None assigned."
 msgstr "Nenhum atribuído."
 
+#: machines/templates/machines/machine_list.html:7 machines/views.py:72
 msgid "New machine"
 msgstr "Nova máquina"
 
+#: machines/templates/machines/machine_list.html:13
 msgid "Search by machine name"
 msgstr "Pesquisar por nome da máquina"
 
+#: machines/templates/machines/machine_list.html:18
 msgid "All locations"
 msgstr "Todas as localizações"
 
+#: machines/templates/machines/machine_list.html:47
 msgid "Power (kW)"
 msgstr "Potência (kW)"
 
+#: machines/templates/machines/machine_list.html:85
 msgid "No machines match your filters."
 msgstr "Nenhuma máquina corresponde aos filtros."
 
+#: machines/templates/machines/machine_list.html:85
 msgid "No machines yet. Create the first one."
 msgstr "Ainda não há máquinas. Crie a primeira."
 
+#: machines/views.py:68
 msgid "Machine created successfully."
 msgstr "Máquina criada com sucesso."
 
+#: machines/views.py:80
 msgid "Machine updated successfully."
 msgstr "Máquina atualizada com sucesso."
 
+#: machines/views.py:91
 msgid "Edit machine"
 msgstr "Editar máquina"
 
+#: machines/views.py:105
 msgid "This machine cannot be deleted because other records still use it."
 msgstr ""
 "Esta máquina não pode ser eliminada porque outros registos ainda a utilizam."
 
+#: machines/views.py:107
 #, python-format
 msgid "Machine “%(name)s” was deleted."
 msgstr "Máquina “%(name)s” eliminada."
 
+#: main/apps.py:8
 msgid "Main"
 msgstr "Principal"
 
+#: main/templates/home/403.html:5
 msgid "You do not have permission to view this page."
 msgstr "Não tem permissão para ver esta página."
 
+#: main/templates/home/403.html:6 main/templates/home/404.html:6
+#: main/templates/home/500.html:6
+#: users/templates/auth/change_password_done.html:5
 msgid "Back to home"
 msgstr "Voltar à página inicial"
 
+#: main/templates/home/404.html:5
 msgid "The page you requested does not exist."
 msgstr "A página solicitada não existe."
 
+#: main/templates/home/500.html:5
 msgid "Something went wrong on our side. Please try again later."
 msgstr "Ocorreu um erro do nosso lado. Tente novamente mais tarde."
 
+#: main/templates/home/home.html:10
 #, python-format
 msgid "Welcome, %(name)s."
 msgstr "Bem-vindo(a), %(name)s."
 
+#: main/templates/home/home.html:12
 msgid "Welcome to SMEC"
 msgstr "Bem-vindo(a) ao SMEC"
 
+#: main/templates/home/home.html:14 main/templates/main/layout.html:40
 msgid "Smart Energy Monitoring and Control System"
 msgstr "Sistema de Monitorização e Controlo de Energia Inteligente"
 
+#: main/templates/home/home.html:17 main/templates/main/navbar.html:5
 msgid "SMEC logo"
 msgstr "Logótipo SMEC"
 
+#: main/templates/home/home.html:21 main/templates/main/navbar.html:61
+#: users/templates/auth/login.html:6 users/templates/auth/login.html:27
 msgid "Log in"
 msgstr "Iniciar sessão"
 
+#: main/templates/home/home.html:31
 msgid "Overview"
 msgstr "Visão geral"
 
+#: main/templates/home/home.html:32
 msgid "Energy widgets will be added in Phase 7."
 msgstr "Os widgets de energia serão adicionados na Fase 7."
 
+#: main/templates/main/language_switcher.html:2
 msgid "Select language"
 msgstr "Selecionar idioma"
 
+#: main/templates/main/layout.html:6 main/templates/main/layout.html:40
+#: main/templates/main/navbar.html:6
 msgid "SMEC"
 msgstr "SMEC"
 
+#: main/templates/main/layout.html:15
 msgid "Skip to main content"
 msgstr "Ir para o conteúdo principal"
 
+#: main/templates/main/layout.html:27
 msgid "Close"
 msgstr "Fechar"
 
+#: main/templates/main/navbar.html:3
 msgid "Main navigation"
 msgstr "Navegação principal"
 
+#: main/templates/main/navbar.html:8
 msgid "Toggle navigation"
 msgstr "Alternar navegação"
 
+#: main/templates/main/navbar.html:15
 msgid "Home"
 msgstr "Início"
 
+#: main/templates/main/navbar.html:32
+#: notifications/templates/notifications/notifications.html:52
+msgid "No notifications yet."
+msgstr "Ainda não há notificações."
+
+#: main/templates/main/navbar.html:32 notifications/apps.py:8
+#: notifications/views.py:27 notifications/views.py:28
+msgid "Notifications"
+msgstr "Notificações"
+
+#: main/templates/main/navbar.html:38
+msgid "See all notifications"
+msgstr "Ver todas as notificações"
+
+#: main/templates/main/navbar.html:51
+#: users/templates/auth/change_password.html:6
 msgid "Change password"
 msgstr "Alterar palavra-passe"
 
+#: main/templates/main/navbar.html:55
 msgid "Log out"
 msgstr "Terminar sessão"
 
+#: main/views.py:25
 msgid "Unsupported language."
 msgstr "Idioma não suportado."
 
+#: monitoring/api.py:31
 msgid "Invalid device credentials."
 msgstr "Credenciais do dispositivo inválidas."
 
-#| msgid "This device has no sensors yet."
+#: monitoring/api.py:33
 msgid "This device is disabled."
 msgstr "Este dispositivo está desativado."
 
+#: monitoring/api.py:73
 #, python-format
 msgid "Send a list named readings with 1 to %(max)s items."
 msgstr "Envie uma lista chamada readings com 1 a %(max)s itens."
 
+#: monitoring/api.py:88
 msgid "No active sensor of this type on this device."
 msgstr "Não há sensor ativo deste tipo neste dispositivo."
 
+#: monitoring/models.py:8
 msgid "Good"
 msgstr "Bom"
 
+#: monitoring/models.py:9
 msgid "Suspect"
 msgstr "Suspeito"
 
+#: monitoring/models.py:10
 msgid "Bad"
 msgstr "Mau"
 
-#| msgid "created at"
+#: monitoring/models.py:22
 msgid "measured at"
 msgstr "medido em"
 
-#| msgid "created at"
+#: monitoring/models.py:23
 msgid "received at"
 msgstr "recebido em"
 
+#: monitoring/models.py:25
 msgid "value"
 msgstr "valor"
 
+#: monitoring/models.py:27
 msgid "quality"
 msgstr "qualidade"
 
+#: monitoring/models.py:32
 msgid "reading"
 msgstr "leitura"
 
+#: monitoring/models.py:33
 msgid "readings"
 msgstr "leituras"
 
+#: monitoring/serializers.py:28
 msgid "Use ISO 8601 with a time zone, for example 2026-12-23T10:00:00Z."
 msgstr "Use ISO 8601 com fuso horário, por exemplo 2026-12-23T10:00:00Z."
 
+#: monitoring/serializers.py:31
 msgid "The measurement time is in the future."
 msgstr "A hora da medição está no futuro."
 
+#: monitoring/templates/monitoring/monitoring.html:6
+#: notifications/templates/notifications/notifications.html:6
 msgid "HOME"
 msgstr "INÍCIO"
 
+#: monitoring/templates/monitoring/monitoring.html:8
+#: monitoring/templates/monitoring/monitoring.html:11
 msgid "MONITORING"
 msgstr "MONITORIZAÇÃO"
 
-#| msgid "device"
+#: monitoring/templates/monitoring/monitoring.html:22
+#: monitoring/templates/monitoring/monitoring.html:63 monitoring/views.py:112
 msgid "Device"
 msgstr "Dispositivo"
 
-#| msgid "devices"
+#: monitoring/templates/monitoring/monitoring.html:24
 msgid "All devices"
 msgstr "Todos os dispositivos"
 
-#| msgid "sensor type"
+#: monitoring/templates/monitoring/monitoring.html:33
 msgid "All sensor types"
 msgstr "Todos os tipos de sensor"
 
+#: monitoring/templates/monitoring/monitoring.html:40
+#: monitoring/templates/monitoring/monitoring.html:154
 msgid "From"
 msgstr "De"
 
+#: monitoring/templates/monitoring/monitoring.html:44
+#: monitoring/templates/monitoring/monitoring.html:156
 msgid "To"
 msgstr "Até"
 
+#: monitoring/templates/monitoring/monitoring.html:55
 #, python-format
 msgid "Readings in range: %(total)s"
 msgstr "Leituras no período: %(total)s"
 
+#: monitoring/templates/monitoring/monitoring.html:56
+#: monitoring/templates/monitoring/monitoring.html:150
 msgid "Export CSV"
 msgstr "Exportar CSV"
 
+#: monitoring/templates/monitoring/monitoring.html:61
 msgid "No"
 msgstr "Nº"
 
-#| msgid "created at"
+#: monitoring/templates/monitoring/monitoring.html:62
+#: monitoring/templates/monitoring/monitoring.html:174
 msgid "Measured at"
 msgstr "Data da medição"
 
+#: monitoring/templates/monitoring/monitoring.html:66
+#: monitoring/templates/monitoring/monitoring.html:175 monitoring/views.py:113
 msgid "Value"
 msgstr "Valor"
 
+#: monitoring/templates/monitoring/monitoring.html:67
+#: monitoring/templates/monitoring/monitoring.html:176 monitoring/views.py:113
 msgid "Quality"
 msgstr "Qualidade"
 
+#: monitoring/templates/monitoring/monitoring.html:93
+#: monitoring/templates/monitoring/monitoring.html:197
 msgid "No readings in this period."
 msgstr "Sem leituras neste período."
 
+#: monitoring/templates/monitoring/monitoring.html:103
 msgid "First"
 msgstr "Primeira"
 
+#: monitoring/templates/monitoring/monitoring.html:106
+#: monitoring/templates/monitoring/monitoring.html:206
+#: notifications/templates/notifications/notifications.html:63
 #, python-format
-#| msgid "Page %(page)s of %(total)s"
 msgid "Page %(number)s of %(total)s."
 msgstr "Página %(number)s de %(total)s."
 
-#| msgid "Last seen"
+#: monitoring/templates/monitoring/monitoring.html:109
 msgid "Last"
 msgstr "Última"
 
+#: monitoring/templates/monitoring/monitoring.html:132
 msgid "Readings"
 msgstr "Leituras"
 
+#: monitoring/templates/monitoring/monitoring.html:135
 msgid "Minimum"
 msgstr "Mínimo"
 
+#: monitoring/templates/monitoring/monitoring.html:138
 msgid "Maximum"
 msgstr "Máximo"
 
+#: monitoring/templates/monitoring/monitoring.html:141
 msgid "Average"
 msgstr "Média"
 
+#: monitoring/templates/monitoring/monitoring.html:149
 msgid "Chart"
 msgstr "Gráfico"
 
+#: monitoring/templates/monitoring/monitoring.html:221
 msgid "Only the first 5000 points are shown. Narrow the dates to see all."
 msgstr ""
 "Só são mostrados os primeiros 5000 pontos. Restrinja as datas para ver tudo."
 
+#: monitoring/templates/monitoring/monitoring.html:222
 msgid "The chart could not be loaded. Try again."
 msgstr "Não foi possível carregar o gráfico. Tente novamente."
 
+#: monitoring/views.py:71 monitoring/views.py:72 monitoring/views.py:100
 msgid "Monitoring"
 msgstr "Monitorização"
 
+#: monitoring/views.py:112
 msgid "Measured at (local)"
 msgstr "Data da medição (local)"
 
+#: notifications/catalog.py:6
+msgid "Machine fault"
+msgstr "Falha na máquina"
+
+#: notifications/catalog.py:7
+msgid "Machine under maintenance"
+msgstr "Máquina em manutenção"
+
+#: notifications/catalog.py:8
+msgid "Device offline"
+msgstr "Dispositivo offline"
+
+#: notifications/catalog.py:12
+#, python-format
+msgid "%(machine)s at %(location)s is in fault state."
+msgstr "%(machine)s em %(location)s está em estado de falha."
+
+#: notifications/catalog.py:13
+#, python-format
+msgid "%(machine)s at %(location)s is under maintenance."
+msgstr "%(machine)s em %(location)s está em manutenção."
+
+#: notifications/catalog.py:14
+#, python-format
+msgid "Device %(serial)s has not sent data since %(last_seen)s."
+msgstr "O dispositivo %(serial)s não envia dados desde %(last_seen)s."
+
+#: notifications/models.py:8
+msgid "In the app"
+msgstr "Na aplicação"
+
+#: notifications/models.py:9
+msgid "Email"
+msgstr "E-mail"
+
+#: notifications/models.py:10
+msgid "Telegram"
+msgstr "Telegram"
+
+#: notifications/models.py:14
+msgid "Pending"
+msgstr "Pendente"
+
+#: notifications/models.py:15
+msgid "Sent"
+msgstr "Enviado"
+
+#: notifications/models.py:16
+msgid "Failed"
+msgstr "Falhou"
+
+#: notifications/models.py:24
+msgid "recipient"
+msgstr "destinatário"
+
+#: notifications/models.py:26
+msgid "channel"
+msgstr "canal"
+
+#: notifications/models.py:28
+msgid "title key"
+msgstr "chave do título"
+
+#: notifications/models.py:29
+msgid "message parameters"
+msgstr "parâmetros da mensagem"
+
+#: notifications/models.py:30
+msgid "link"
+msgstr "link"
+
+#: notifications/models.py:31
+msgid "language"
+msgstr "idioma"
+
+#: notifications/models.py:35
+msgid "sent at"
+msgstr "enviado em"
+
+#: notifications/models.py:36
+msgid "read at"
+msgstr "lido em"
+
+#: notifications/models.py:41
+msgid "notification"
+msgstr "notificação"
+
+#: notifications/models.py:42
+msgid "notifications"
+msgstr "notificações"
+
+#: notifications/templates/notifications/notifications.html:7
+msgid "NOTIFICATIONS"
+msgstr "NOTIFICAÇÕES"
+
+#: notifications/templates/notifications/notifications.html:13
+#, python-format
+msgid "Unread: %(unread)s"
+msgstr "Não lidas: %(unread)s"
+
+#: notifications/templates/notifications/notifications.html:17
+msgid "Mark all as read"
+msgstr "Marcar tudo como lido"
+
+#: notifications/templates/notifications/notifications.html:26
+msgid "Notification"
+msgstr "Notificação"
+
+#: notifications/templates/notifications/notifications.html:27
+msgid "Time"
+msgstr "Hora"
+
+#: notifications/templates/notifications/notifications.html:36
+msgid "Read"
+msgstr "Lido"
+
+#: notifications/templates/notifications/notifications.html:38
+msgid "New"
+msgstr "Novo"
+
+#: notifications/templates/notifications/notifications.html:47
+msgid "Open"
+msgstr "Abrir"
+
+#: simulator/apps.py:8
+msgid "Device simulator"
+msgstr "Simulador de dispositivo"
+
+#: smec/settings.py:140
 msgid "Tetun"
 msgstr "Tétum"
 
+#: smec/settings.py:141
 msgid "Bahasa Indonesia"
 msgstr "Bahasa Indonésia"
 
+#: smec/settings.py:142
 msgid "English"
 msgstr "Inglês"
 
+#: smec/settings.py:143
 msgid "Português"
 msgstr "Português"
 
+#: users/apps.py:8
 msgid "Users"
 msgstr "Utilizadores"
 
+#: users/forms.py:8
 msgid "Please enter a correct username and password."
 msgstr "Introduza um nome de utilizador e uma palavra-passe corretos."
 
+#: users/forms.py:9
 msgid "This account is inactive."
 msgstr "Esta conta está inativa."
 
+#: users/forms.py:14
 msgid "Username"
 msgstr "Nome de utilizador"
 
+#: users/forms.py:15
 msgid "Password"
 msgstr "Palavra-passe"
 
+#: users/models.py:7
 msgid "Administrator"
 msgstr "Administrador"
 
+#: users/models.py:8
 msgid "Manager"
 msgstr "Gestor"
 
+#: users/models.py:9
 msgid "Technician"
 msgstr "Técnico"
 
+#: users/models.py:10
 msgid "Operator"
 msgstr "Operador"
 
+#: users/models.py:16
 msgid "role"
 msgstr "função"
 
+#: users/models.py:19
 msgid "preferred language"
 msgstr "idioma preferido"
 
+#: users/models.py:23
 msgid "Language used across the interface after login."
 msgstr "Idioma usado em toda a interface após o início de sessão."
 
+#: users/models.py:27
 msgid "user"
 msgstr "utilizador"
 
+#: users/models.py:28
 msgid "users"
 msgstr "utilizadores"
 
+#: users/templates/auth/change_password_done.html:4
 msgid "Your password was changed."
 msgstr "A sua palavra-passe foi alterada."
